@@ -73,6 +73,29 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "testo-con-immagine": {
+      computed: {
+        imageUrl() {
+          const img = this.content.image && this.content.image[0];
+          return img ? img.url : null;
+        },
+        textPreview() {
+          return this.content.text || "Inserisci il testo...";
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-text-image" @click="open">
+          <div class="k-block-type-nm-text-image-text">
+            {{ textPreview }}
+          </div>
+          <div
+            class="k-block-type-nm-text-image-media"
+            :style="imageUrl ? { backgroundImage: 'url(' + imageUrl + ')' } : {}"
+          />
+        </div>
+      `
+    },
+
     button: {
       computed: {
         btnStyle() {

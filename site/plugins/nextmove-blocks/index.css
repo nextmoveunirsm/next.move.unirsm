@@ -115,6 +115,36 @@
   cursor: pointer;
 }
 
+/* Text + Image Block Preview */
+.k-block-type-nm-text-image {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 10px;
+  background-color: #FFFFFF;
+  cursor: pointer;
+  align-items: start;
+}
+
+.k-block-type-nm-text-image-text {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: #000000;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.k-block-type-nm-text-image-media {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  background-color: #D9D9D9;
+  background-size: cover;
+  background-position: center;
+  border-radius: 2px;
+}
+
 /* Button Block Preview */
 .k-block-type-nm-button {
   display: flex;

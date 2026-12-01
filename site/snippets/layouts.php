@@ -14,7 +14,7 @@ $layouts = $field->toLayouts();
       snippet('header');
       continue;
     }
-    $isFullBleed = in_array($firstBlockType, ['hero', 'striscia-viola'], true);
+    $isFullBleed = in_array($firstBlockType, ['hero', 'striscia-viola', 'testo-con-immagine'], true);
     ?>
     <section
       class="layout-section layout-section--<?= esc($bg, 'attr') ?><?= $isFullBleed ? ' layout-section--hero' : '' ?>"
