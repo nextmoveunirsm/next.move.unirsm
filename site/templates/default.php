@@ -12,5 +12,7 @@
   <main class="site-main">
     <?php snippet('layouts', ['field' => $page->layout()]) ?>
   </main>
+
+  <?= js('assets/js/hero-fit.js', ['defer' => true]) ?>
 </body>
 </html>

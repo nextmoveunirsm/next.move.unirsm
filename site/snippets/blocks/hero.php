@@ -8,6 +8,6 @@ $title = $block->title();
   <?php endif ?>
 
   <?php if ($title->isNotEmpty()): ?>
-    <h1 class="nm-hero__title"><?= $title->esc() ?></h1>
+    <h1 class="nm-hero__title"><span class="nm-hero__title-text"><?= $title->esc() ?></span></h1>
   <?php endif ?>
 </div>
