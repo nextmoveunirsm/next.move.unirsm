@@ -80,14 +80,17 @@ panel.plugin("nextmove/blocks", {
           return img ? img.url : null;
         },
         textPreview() {
-          return this.content.text || "Inserisci il testo...";
+          const raw = this.content.text || "Inserisci il testo...";
+          const escaped = raw
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+          return escaped.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
         }
       },
       template: `
         <div class="k-block-type-nm-text-image" @click="open">
-          <div class="k-block-type-nm-text-image-text">
-            {{ textPreview }}
-          </div>
+          <div class="k-block-type-nm-text-image-text" v-html="textPreview" />
           <div
             class="k-block-type-nm-text-image-media"
             :style="imageUrl ? { backgroundImage: 'url(' + imageUrl + ')' } : {}"
