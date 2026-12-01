@@ -1,0 +1,176 @@
+/* ==========================================================================
+   NEXT MOVE — Kirby Panel Custom Block Previews
+   ========================================================================== */
+
+/* Hero Block Preview */
+.k-block-type-nm-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  min-height: 140px;
+  max-height: 280px;
+  background-color: #D9D9D9;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 16px;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.k-block-type-nm-hero.is-has-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 60%);
+  pointer-events: none;
+}
+
+.k-block-type-nm-hero-title {
+  position: relative;
+  z-index: 1;
+  color: #FFFFFF;
+  font-size: clamp(1.5rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* Button Block Preview */
+.k-block-type-nm-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.k-block-type-nm-button-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.k-block-type-nm-button-pill.is-green {
+  background-color: #C6FF00;
+  color: #000000;
+}
+
+.k-block-type-nm-button-pill.is-purple {
+  background-color: #9D00FF;
+  color: #FFFFFF;
+}
+
+.k-block-type-nm-button-pill.is-black {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+.k-block-type-nm-button-link {
+  font-size: 0.8rem;
+  color: #606060;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Card Block Preview */
+.k-block-type-nm-card {
+  border: 2px solid #000000;
+  background-color: #FFFFFF;
+  color: #000000;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.k-block-type-nm-card.is-purple {
+  background-color: #9D00FF;
+  color: #FFFFFF;
+  border-color: #9D00FF;
+}
+
+.k-block-type-nm-card.is-black {
+  background-color: #000000;
+  color: #FFFFFF;
+  border-color: #C6FF00;
+}
+
+.k-block-type-nm-card.is-green-light {
+  background-color: rgba(198, 255, 0, 0.2);
+  color: #000000;
+}
+
+.k-block-type-nm-card.is-purple-light {
+  background-color: rgba(157, 0, 255, 0.2);
+  color: #000000;
+  border-color: #9D00FF;
+}
+
+.k-block-type-nm-card-media {
+  aspect-ratio: 16 / 9;
+  max-height: 180px;
+  overflow: hidden;
+  background-color: #D9D9D9;
+}
+
+.k-block-type-nm-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.k-block-type-nm-card-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.k-block-type-nm-card-badge {
+  align-self: flex-start;
+  background-color: #C6FF00;
+  color: #000000;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 8px;
+}
+
+.k-block-type-nm-card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.k-block-type-nm-card-subtitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.k-block-type-nm-card-text {
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.k-block-type-nm-card-link {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #9D00FF;
+}
+
+.k-block-type-nm-card.is-purple .k-block-type-nm-card-link,
+.k-block-type-nm-card.is-black .k-block-type-nm-card-link {
+  color: #C6FF00;
+}

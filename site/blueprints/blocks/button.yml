@@ -1,5 +1,6 @@
 name: Pulsante CTA
 icon: url
+preview: button
 fields:
   label:
     label: Testo del pulsante

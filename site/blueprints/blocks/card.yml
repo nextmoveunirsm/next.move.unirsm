@@ -1,5 +1,6 @@
 name: Card Evento / Contenuto
 icon: box
+preview: card
 fields:
   image:
     label: Immagine

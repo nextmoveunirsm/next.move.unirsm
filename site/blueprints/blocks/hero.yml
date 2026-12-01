@@ -1,5 +1,6 @@
 name: Apertura Pagina (Hero)
 icon: image
+preview: hero
 fields:
   title:
     label: Titolo
