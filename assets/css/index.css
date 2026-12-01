@@ -27,10 +27,10 @@
 
   /* Layout */
   --header-height: 80px;
-  --container-max: 1440px;
+  --page-margin: 2.604vw;
   --gutter: 24px;
   --section-padding-y: 64px;
-  --container-padding-x: 40px;
+  --container-padding-x: var(--page-margin);
 }
 
 /* ==========================================================================
@@ -259,7 +259,7 @@ iframe {
 }
 
 .layout-grid {
-  max-width: var(--container-max);
+  width: 100%;
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -273,12 +273,6 @@ iframe {
   flex-direction: column;
   gap: 20px;
   min-width: 0;
-}
-
-.page-empty {
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding: var(--section-padding-y) var(--container-padding-x);
 }
 
 /* ==========================================================================
@@ -411,7 +405,7 @@ iframe {
   display: flex;
   align-items: flex-end;
   justify-content: flex-start;
-  padding: 32px var(--container-padding-x);
+  padding: var(--page-margin);
   overflow: hidden;
 }
 
@@ -437,10 +431,6 @@ iframe {
   position: relative;
   z-index: 1;
   margin: 0;
-  color: var(--color-black);
-}
-
-.nm-hero--has-image .nm-hero__title {
   color: var(--color-white);
 }
 
@@ -609,12 +599,7 @@ iframe {
 
 @media (max-width: 900px) {
   :root {
-    --container-padding-x: 20px;
     --section-padding-y: 44px;
-  }
-
-  .site-header {
-    padding: 0 20px;
   }
 
   .site-menu ul {
