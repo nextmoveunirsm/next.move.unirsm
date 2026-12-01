@@ -24,6 +24,9 @@
 
   /* Typography */
   --font-family: "ABC Schengen", sans-serif;
+  --font-size-description: clamp(15px, 1.05vw, 18px);
+  --line-height-description: 1.45;
+  --letter-spacing-description: -0.01em;
 
   /* Layout */
   --header-height: 80px;
@@ -432,14 +435,15 @@ iframe {
   align-items: start;
 }
 
+.nm-description,
 .nm-text-image__text {
   width: 100%;
   font-family: var(--font-family);
   font-weight: 400;
   font-variation-settings: "wdth" 100, "wght" 400, "slnt" 0;
-  font-size: clamp(15px, 1.05vw, 18px);
-  line-height: 1.45;
-  letter-spacing: -0.01em;
+  font-size: var(--font-size-description);
+  line-height: var(--line-height-description);
+  letter-spacing: var(--letter-spacing-description);
   color: var(--color-black);
 }
 
