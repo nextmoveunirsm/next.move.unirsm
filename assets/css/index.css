@@ -437,8 +437,9 @@ iframe {
   font-family: var(--font-family);
   font-weight: 400;
   font-variation-settings: "wdth" 100, "wght" 400, "slnt" 0;
-  font-size: clamp(16px, 1.458vw, 28px);
-  line-height: 1.3;
+  font-size: clamp(15px, 1.146vw, 22px);
+  line-height: 1.273;
+  letter-spacing: -0.02em;
   color: var(--color-black);
 }
 
