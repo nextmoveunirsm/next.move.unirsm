@@ -385,27 +385,38 @@ iframe {
   border: 0;
 }
 
-/* Custom Block: Hero / Apertura Pagina */
+/* Custom Block: Hero / Apertura Pagina & Full-bleed Strips */
 .layout-section--hero,
-.layout-section:has(.block-hero) {
+.layout-section:has(.block-hero),
+.layout-section:has(.block-striscia-viola) {
   margin: 0;
   padding: 0;
 }
 
 .layout-section--hero .layout-grid,
-.layout-section:has(.block-hero) .layout-grid {
+.layout-section:has(.block-hero) .layout-grid,
+.layout-section:has(.block-striscia-viola) .layout-grid {
   max-width: none;
   gap: 0;
 }
 
 .layout-section--hero .layout-column,
-.layout-section:has(.block-hero) .layout-column {
+.layout-section:has(.block-hero) .layout-column,
+.layout-section:has(.block-striscia-viola) .layout-column {
   gap: 0;
 }
 
-.block-hero {
+.block-hero,
+.block-striscia-viola {
   margin: 0;
   padding: 0;
+}
+
+.nm-purple-strip {
+  display: block;
+  width: 100%;
+  height: var(--page-margin);
+  background-color: var(--color-purple);
 }
 
 .nm-hero {

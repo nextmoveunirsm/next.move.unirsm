@@ -14,10 +14,10 @@ $layouts = $field->toLayouts();
       snippet('header');
       continue;
     }
-    $isHeroOnly = $firstBlockType === 'hero';
+    $isFullBleed = in_array($firstBlockType, ['hero', 'striscia-viola'], true);
     ?>
     <section
-      class="layout-section layout-section--<?= esc($bg, 'attr') ?><?= $isHeroOnly ? ' layout-section--hero' : '' ?>"
+      class="layout-section layout-section--<?= esc($bg, 'attr') ?><?= $isFullBleed ? ' layout-section--hero' : '' ?>"
       <?= $sectionId ? 'id="' . esc($sectionId, 'attr') . '"' : '' ?>
     >
       <div class="layout-grid">

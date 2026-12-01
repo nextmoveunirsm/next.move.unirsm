@@ -1,0 +1,8 @@
+name: Blocco striscia viola
+icon: divider
+preview: striscia-viola
+fields:
+  info:
+    label: Blocco striscia viola
+    type: info
+    text: Rettangolo viola (#9D00FF) a piena larghezza (100%) e alto il 2,604% della larghezza della pagina.

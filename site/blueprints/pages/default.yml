@@ -37,6 +37,7 @@ tabs:
         fieldsets:
           - header
           - hero
+          - striscia-viola
           - heading
           - text
           - image

@@ -67,6 +67,12 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "striscia-viola": {
+      template: `
+        <div class="k-block-type-nm-purple-strip" @click="open"></div>
+      `
+    },
+
     button: {
       computed: {
         btnStyle() {
