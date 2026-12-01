@@ -7,7 +7,20 @@
   <?= css('assets/css/index.css?v=' . filemtime(kirby()->root('index') . '/assets/css/index.css')) ?>
 </head>
 <body>
-  <?php snippet('header') ?>
+  <?php
+  $hasHeaderBlock = false;
+  foreach ($page->layout()->toLayouts() as $layout) {
+    foreach ($layout->columns() as $col) {
+      if ($col->blocks()->filterBy('type', 'header')->isNotEmpty()) {
+        $hasHeaderBlock = true;
+        break 2;
+      }
+    }
+  }
+  if (!$hasHeaderBlock) {
+    snippet('header');
+  }
+  ?>
 
   <main class="site-main">
     <?php snippet('layouts', ['field' => $page->layout()]) ?>

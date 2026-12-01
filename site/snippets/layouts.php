@@ -7,9 +7,14 @@ $layouts = $field->toLayouts();
     $bg = $layout->attrs()->background()->or('white')->value();
     $sectionId = $layout->attrs()->id()->value();
     $columns = $layout->columns();
-    $isHeroOnly = $columns->count() === 1
-      && $columns->first()->blocks()->count() === 1
-      && $columns->first()->blocks()->first()->type() === 'hero';
+    $firstBlockType = $columns->count() === 1 && $columns->first()->blocks()->count() === 1
+      ? $columns->first()->blocks()->first()->type()
+      : null;
+    if ($firstBlockType === 'header') {
+      snippet('header');
+      continue;
+    }
+    $isHeroOnly = $firstBlockType === 'hero';
     ?>
     <section
       class="layout-section layout-section--<?= esc($bg, 'attr') ?><?= $isHeroOnly ? ' layout-section--hero' : '' ?>"

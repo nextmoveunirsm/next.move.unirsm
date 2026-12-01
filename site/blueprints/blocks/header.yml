@@ -1,0 +1,8 @@
+name: Header
+icon: bars
+preview: header
+fields:
+  info:
+    label: Header del sito
+    type: info
+    text: Questo blocco mostra l'header fisso con il logo (gestibile dalla tab **Impostazioni** del sito) e le voci del menu (gestibili dalla tab **Menu** del sito).

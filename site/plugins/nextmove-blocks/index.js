@@ -1,46 +1,50 @@
 panel.plugin("nextmove/blocks", {
-  fields: {
-    "nm-header-preview": {
-      props: {
-        label: String,
-        siteTitle: String,
-        logoUrl: String,
-        menuItems: {
-          type: Array,
-          default: () => []
+  blocks: {
+    header: {
+      data() {
+        return {
+          siteTitle: "NEXT MOVE",
+          logoUrl: null,
+          menuItems: []
+        };
+      },
+      async created() {
+        try {
+          const data = await this.$api.get("nextmove/header");
+          this.siteTitle = data.siteTitle || "NEXT MOVE";
+          this.logoUrl = data.logoUrl || null;
+          this.menuItems = data.menuItems || [];
+        } catch (e) {
+          // fallback to defaults
         }
       },
       template: `
-        <k-field :label="label" class="k-nm-header-preview-field">
-          <div class="k-nm-header-preview">
-            <div class="k-nm-header-preview-logo">
-              <span
-                v-if="logoUrl"
-                class="k-nm-header-preview-logo-mask"
-                :style="{ '--logo-url': 'url(' + logoUrl + ')' }"
-              >
-                <img :src="logoUrl" :alt="siteTitle || 'NEXT MOVE'" />
-              </span>
-              <span v-else class="k-nm-header-preview-logo-fallback">
-                {{ siteTitle || "NEXT MOVE" }}
-              </span>
-            </div>
-            <nav v-if="menuItems && menuItems.length" class="k-nm-header-preview-menu">
-              <span
-                v-for="(itemLabel, idx) in menuItems"
-                :key="idx"
-                class="k-nm-header-preview-item"
-              >
-                {{ itemLabel }}
-              </span>
-            </nav>
+        <div class="k-block-type-nm-header" @click="open">
+          <div class="k-block-type-nm-header-logo">
+            <span
+              v-if="logoUrl"
+              class="k-block-type-nm-header-logo-mask"
+              :style="{ '--logo-url': 'url(' + logoUrl + ')' }"
+            >
+              <img :src="logoUrl" :alt="siteTitle" />
+            </span>
+            <span v-else class="k-block-type-nm-header-logo-fallback">
+              {{ siteTitle }}
+            </span>
           </div>
-        </k-field>
+          <nav v-if="menuItems.length" class="k-block-type-nm-header-menu">
+            <span
+              v-for="(itemLabel, idx) in menuItems"
+              :key="idx"
+              class="k-block-type-nm-header-item"
+            >
+              {{ itemLabel }}
+            </span>
+          </nav>
+        </div>
       `
-    }
-  },
+    },
 
-  blocks: {
     hero: {
       computed: {
         imageUrl() {

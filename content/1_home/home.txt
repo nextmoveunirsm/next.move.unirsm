@@ -2,7 +2,7 @@ Title: HOME
 
 ----
 
-Layout: [{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{"image":[],"title":"DEATHMATCH"},"id":"hero-home-deathmatch","isHidden":false,"type":"hero"}],"id":"col-hero-home","width":"1/1"}],"id":"row-hero-home"}]
+Layout: [{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{},"id":"header-home","isHidden":false,"type":"header"}],"id":"col-header-home","width":"1/1"}],"id":"row-header-home"},{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{"image":[],"title":"DEATHMATCH"},"id":"hero-home-deathmatch","isHidden":false,"type":"hero"}],"id":"col-hero-home","width":"1/1"}],"id":"row-hero-home"}]
 
 ----
 
