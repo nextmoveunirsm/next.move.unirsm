@@ -1,6 +1,69 @@
 /* ==========================================================================
-   NEXT MOVE — Kirby Panel Custom Block Previews
+   NEXT MOVE — Kirby Panel Custom Block & Header Previews
    ========================================================================== */
+
+/* Header Preview Section */
+.k-nm-header-preview {
+  width: 100%;
+  min-height: 56px;
+  background-color: #9D00FF;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 2.604%;
+  border-radius: 2px;
+}
+
+.k-nm-header-preview-logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.k-nm-header-preview-logo-mask {
+  display: inline-block;
+  height: 28px;
+  background-color: #C6FF00;
+  -webkit-mask-image: var(--logo-url);
+  mask-image: var(--logo-url);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: left center;
+  mask-position: left center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.k-nm-header-preview-logo-mask img {
+  height: 28px;
+  width: auto;
+  opacity: 0;
+  display: block;
+}
+
+.k-nm-header-preview-logo-fallback {
+  color: #C6FF00;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 1rem;
+}
+
+.k-nm-header-preview-menu {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.k-nm-header-preview-item {
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
 
 /* Hero Block Preview */
 .k-block-type-nm-hero {

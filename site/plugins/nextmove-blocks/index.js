@@ -1,4 +1,45 @@
 panel.plugin("nextmove/blocks", {
+  fields: {
+    "nm-header-preview": {
+      props: {
+        label: String,
+        siteTitle: String,
+        logoUrl: String,
+        menuItems: {
+          type: Array,
+          default: () => []
+        }
+      },
+      template: `
+        <k-field :label="label" class="k-nm-header-preview-field">
+          <div class="k-nm-header-preview">
+            <div class="k-nm-header-preview-logo">
+              <span
+                v-if="logoUrl"
+                class="k-nm-header-preview-logo-mask"
+                :style="{ '--logo-url': 'url(' + logoUrl + ')' }"
+              >
+                <img :src="logoUrl" :alt="siteTitle || 'NEXT MOVE'" />
+              </span>
+              <span v-else class="k-nm-header-preview-logo-fallback">
+                {{ siteTitle || "NEXT MOVE" }}
+              </span>
+            </div>
+            <nav v-if="menuItems && menuItems.length" class="k-nm-header-preview-menu">
+              <span
+                v-for="(itemLabel, idx) in menuItems"
+                :key="idx"
+                class="k-nm-header-preview-item"
+              >
+                {{ itemLabel }}
+              </span>
+            </nav>
+          </div>
+        </k-field>
+      `
+    }
+  },
+
   blocks: {
     hero: {
       computed: {

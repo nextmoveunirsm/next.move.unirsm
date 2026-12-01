@@ -5,6 +5,9 @@ tabs:
     label: Contenuto
     icon: document
     fields:
+      headerPreview:
+        label: Anteprima Header
+        type: nm-header-preview
       layout:
         label: Layout pagina
         type: layout
