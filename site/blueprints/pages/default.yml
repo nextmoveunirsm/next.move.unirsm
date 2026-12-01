@@ -35,6 +35,7 @@ tabs:
               type: slug
               help: Facoltativo, utile per i link interni alla sezione.
         fieldsets:
+          - hero
           - heading
           - text
           - image

@@ -6,9 +6,13 @@ $layouts = $field->toLayouts();
     <?php
     $bg = $layout->attrs()->background()->or('white')->value();
     $sectionId = $layout->attrs()->id()->value();
+    $columns = $layout->columns();
+    $isHeroOnly = $columns->count() === 1
+      && $columns->first()->blocks()->count() === 1
+      && $columns->first()->blocks()->first()->type() === 'hero';
     ?>
     <section
-      class="layout-section layout-section--<?= esc($bg, 'attr') ?>"
+      class="layout-section layout-section--<?= esc($bg, 'attr') ?><?= $isHeroOnly ? ' layout-section--hero' : '' ?>"
       <?= $sectionId ? 'id="' . esc($sectionId, 'attr') . '"' : '' ?>
     >
       <div class="layout-grid">

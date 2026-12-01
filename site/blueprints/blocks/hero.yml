@@ -1,0 +1,16 @@
+name: Apertura Pagina (Hero)
+icon: image
+fields:
+  title:
+    label: Titolo
+    type: text
+    required: true
+    default: DEATHMATCH
+    placeholder: DEATHMATCH
+  image:
+    label: Immagine di sfondo
+    type: files
+    multiple: false
+    uploads:
+      accept: image/*
+    help: Facoltativa. Se non viene caricata un'immagine, viene mostrato il rettangolo grigio chiaro (#D9D9D9).
