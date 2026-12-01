@@ -1,5 +1,33 @@
 title: Site
 
-fields:
+tabs:
   pages:
-    type: pagelist
+    label: Pagine
+    icon: page
+    fields:
+      pages:
+        label: Pagine del sito
+        type: pagelist
+
+  menu:
+    label: Menu
+    icon: bars
+    fields:
+      menu:
+        label: Voci del menu
+        type: structure
+        columns:
+          page:
+            label: Pagina
+          label:
+            label: Etichetta personalizzata
+        fields:
+          page:
+            label: Pagina
+            type: pages
+            multiple: false
+            required: true
+          label:
+            label: Etichetta personalizzata
+            type: text
+            help: Facoltativa. Se lasciata vuota verrà usato il titolo della pagina selezionata.
