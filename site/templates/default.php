@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= $page->title()->esc() ?> | <?= $site->title()->esc() ?></title>
-  <?= css('assets/css/index.css') ?>
+  <?= css('assets/css/index.css?v=' . filemtime(kirby()->root('index') . '/assets/css/index.css')) ?>
 </head>
 <body>
   <?php snippet('header') ?>
@@ -13,6 +13,6 @@
     <?php snippet('layouts', ['field' => $page->layout()]) ?>
   </main>
 
-  <?= js('assets/js/hero-fit.js', ['defer' => true]) ?>
+  <?= js('assets/js/hero-fit.js?v=' . filemtime(kirby()->root('index') . '/assets/js/hero-fit.js'), ['defer' => true]) ?>
 </body>
 </html>

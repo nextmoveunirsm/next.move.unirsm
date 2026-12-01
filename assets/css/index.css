@@ -224,6 +224,8 @@ iframe {
    ========================================================================== */
 
 .site-main {
+  margin: 0;
+  padding: 0;
   min-height: calc(100vh - var(--header-height));
 }
 
@@ -384,17 +386,26 @@ iframe {
 }
 
 /* Custom Block: Hero / Apertura Pagina */
-.layout-section--hero {
+.layout-section--hero,
+.layout-section:has(.block-hero) {
+  margin: 0;
   padding: 0;
 }
 
-.layout-section--hero .layout-grid {
+.layout-section--hero .layout-grid,
+.layout-section:has(.block-hero) .layout-grid {
   max-width: none;
   gap: 0;
 }
 
-.layout-section--hero .layout-column {
+.layout-section--hero .layout-column,
+.layout-section:has(.block-hero) .layout-column {
   gap: 0;
+}
+
+.block-hero {
+  margin: 0;
+  padding: 0;
 }
 
 .nm-hero {
