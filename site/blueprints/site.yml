@@ -31,3 +31,15 @@ tabs:
             label: Etichetta personalizzata
             type: text
             help: Facoltativa. Se lasciata vuota verrà usato il titolo della pagina selezionata.
+
+  settings:
+    label: Impostazioni
+    icon: cog
+    fields:
+      logo:
+        label: Logo del sito
+        type: files
+        multiple: false
+        uploads:
+          accept: image/*
+        help: Carica o seleziona l'immagine del logo da mostrare nell'header del sito.
