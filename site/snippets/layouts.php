@@ -24,8 +24,4 @@ $layouts = $field->toLayouts();
       </div>
     </section>
   <?php endforeach ?>
-<?php else: ?>
-  <section class="page-empty">
-    <h1><?= $page->title()->esc() ?></h1>
-  </section>
 <?php endif ?>

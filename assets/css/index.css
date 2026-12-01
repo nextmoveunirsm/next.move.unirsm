@@ -215,7 +215,9 @@ iframe {
 
 .site-menu a:hover,
 .site-menu a[aria-current="page"] {
-  color: var(--color-green);
+  color: var(--color-white);
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }
 
 /* ==========================================================================
