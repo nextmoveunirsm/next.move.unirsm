@@ -1,0 +1,41 @@
+name: Card Evento / Contenuto
+icon: box
+fields:
+  image:
+    label: Immagine
+    type: files
+    multiple: false
+    uploads:
+      accept: image/*
+  badge:
+    label: Tag / Data
+    type: text
+    placeholder: es. 15 DICEMBRE • TORNEO FPS
+  title:
+    label: Titolo
+    type: text
+    required: true
+  subtitle:
+    label: Sottotitolo
+    type: text
+  text:
+    label: Descrizione
+    type: writer
+    inline: false
+  linkLabel:
+    label: Testo link
+    type: text
+    placeholder: Scopri di più
+  link:
+    label: Link
+    type: link
+  style:
+    label: Stile card
+    type: select
+    default: white
+    options:
+      white: Bianco
+      purple: Viola
+      black: Nero
+      green-light: Verde chiaro
+      purple-light: Viola chiaro

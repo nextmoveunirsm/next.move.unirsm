@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= $page->title()->esc() ?> | <?= $site->title()->esc() ?></title>
+  <?= css('assets/css/index.css') ?>
 </head>
 <body>
   <?php snippet('header') ?>
 
-  <main>
-    <h1><?= $page->title()->esc() ?></h1>
+  <main class="site-main">
+    <?php snippet('layouts', ['field' => $page->layout()]) ?>
   </main>
 </body>
 </html>

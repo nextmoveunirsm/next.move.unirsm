@@ -1,0 +1,24 @@
+name: Pulsante CTA
+icon: url
+fields:
+  label:
+    label: Testo del pulsante
+    type: text
+    required: true
+    placeholder: Scopri l'evento
+  link:
+    label: Destinazione
+    type: link
+    required: true
+  style:
+    label: Stile colore
+    type: select
+    default: green
+    options:
+      green: Verde (#C6FF00)
+      purple: Viola (#9D00FF)
+      black: Nero (#000000)
+  newTab:
+    label: Apri in una nuova scheda
+    type: toggle
+    default: false

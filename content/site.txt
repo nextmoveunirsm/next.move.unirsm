@@ -2,4 +2,25 @@ Title: Site Title
 
 ----
 
-Logo: - logo.png
+Menu:
+
+-
+  page:
+    - 'page://nmr3oz1rok707lxb'
+  label: DEATHMATCH
+-
+  page:
+    - 'page://nmr3oz1rok707lxb'
+  label: 'TORNEI PASSATI'
+-
+  page:
+    - 'page://nmr3oz1rok707lxb'
+  label: RISMA
+-
+  page:
+    - 'page://nmr3oz1rok707lxb'
+  label: ABOUT
+
+----
+
+Logo: - 'file://rdwk9ocfni0v1plj'
