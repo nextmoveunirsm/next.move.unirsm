@@ -618,17 +618,22 @@ iframe {
   padding: 0.38em 0.45em 0.38em 0.78em;
   gap: 0.55em;
   flex-shrink: 0;
-  transition: opacity 0.18s ease;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 a.nm-scopri-btn:hover {
-  opacity: 0.9;
+  background-color: var(--color-purple-light);
+}
+
+a.nm-scopri-btn:hover .nm-scopri-btn__label {
+  color: var(--color-purple);
 }
 
 .nm-scopri-btn__label {
   display: inline-flex;
   align-items: center;
   color: var(--color-white);
+  transition: color 0.18s ease;
 }
 
 .nm-scopri-btn__arrow {
