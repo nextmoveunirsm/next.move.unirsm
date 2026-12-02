@@ -8,20 +8,19 @@
       if (!availableWidth) return;
 
       const originalText = span.textContent;
-      title.style.fontSize = '100px';
+      const originalWhiteSpace = title.style.whiteSpace;
 
-      // Reference size based on "DEATHMATCH" filling 100% of available width
+      // Measure "DEATHMATCH" on a single line at 100px as the universal reference size
+      title.style.whiteSpace = 'nowrap';
+      title.style.fontSize = '100px';
       span.textContent = 'DEATHMATCH';
       const refWidth = span.getBoundingClientRect().width;
       const refSize = refWidth > 0 ? (availableWidth / refWidth) * 100 : 100;
 
-      // Restore actual title and prevent overflow for longer words
+      // Restore actual title and apply the exact universal reference size to every page
       span.textContent = originalText;
-      const actualWidth = span.getBoundingClientRect().width;
-      const maxFitSize = actualWidth > 0 ? (availableWidth / actualWidth) * 100 : refSize;
-
-      const fittedSize = Math.min(refSize, maxFitSize);
-      title.style.fontSize = `${fittedSize}px`;
+      title.style.whiteSpace = originalWhiteSpace;
+      title.style.fontSize = `${refSize}px`;
       document.documentElement.style.setProperty('--hero-title-size', `${refSize}px`);
     });
   }
