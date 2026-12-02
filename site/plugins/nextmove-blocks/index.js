@@ -196,6 +196,36 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "colonne-testo": {
+      computed: {
+        previewCols() {
+          return Array.isArray(this.content.columns) && this.content.columns.length
+            ? this.content.columns
+            : Array.from({ length: 4 }, (_, i) => ({ heading: "Colonna " + (i + 1), text: "" }));
+        }
+      },
+      methods: {
+        formatText(text) {
+          if (!text) return "";
+          return text
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-four-cols" @click="open">
+          <div class="k-block-type-nm-four-cols-grid">
+            <div v-for="(col, idx) in previewCols" :key="idx" class="k-block-type-nm-four-cols-item">
+              <div class="k-block-type-nm-four-cols-heading">{{ col.heading || "Titolo" }}</div>
+              <div v-if="col.text" class="k-block-type-nm-four-cols-text" v-html="formatText(col.text)" />
+            </div>
+          </div>
+        </div>
+      `
+    },
+
     "cta-banner": {
       data() {
         return {

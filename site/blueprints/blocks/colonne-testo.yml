@@ -1,0 +1,19 @@
+name: Blocco 4 colonne testo
+icon: grid
+preview: colonne-testo
+fields:
+  columns:
+    label: Colonne (4 colonne)
+    type: structure
+    columns:
+      heading:
+        label: Titolo
+    fields:
+      heading:
+        label: Titolo (B Bold viola)
+        type: text
+        required: true
+      text:
+        label: Testo (default nero, usa **parola** per il grassetto)
+        type: textarea
+        required: true
