@@ -2,7 +2,7 @@ Title: TORNEI PASSATI
 
 ----
 
-Text: 
+Layout: [{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{},"id":"header-tornei-passati","isHidden":false,"type":"header"}],"id":"col-header-tornei-passati","width":"1/1"}],"id":"row-header-tornei-passati"},{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{"backLabel":"HOME","backLink":"","currentLabel":""},"id":"breadcrumb-tornei-passati","isHidden":false,"type":"breadcrumb"}],"id":"col-breadcrumb-tornei-passati","width":"1/1"}],"id":"row-breadcrumb-tornei-passati"},{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{},"id":"striscia-viola-gradiente-tornei-passati","isHidden":false,"type":"striscia-viola-gradiente"}],"id":"col-striscia-viola-gradiente-tornei-passati","width":"1/1"}],"id":"row-striscia-viola-gradiente-tornei-passati"},{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{"image":[],"title":"TORNEI PASSATI"},"id":"hero-tornei-passati","isHidden":false,"type":"hero"}],"id":"col-hero-tornei-passati","width":"1/1"}],"id":"row-hero-tornei-passati"}]
 
 ----
 
