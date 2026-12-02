@@ -245,6 +245,28 @@
   background-size: cover;
   background-position: center;
   border-radius: 2px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.k-block-type-nm-match-grid-heading {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #606060;
+  line-height: 1.15;
+}
+
+.k-block-type-nm-match-grid-text {
+  font-size: 0.55rem;
+  color: #000000;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* CTA Banner Block Preview */

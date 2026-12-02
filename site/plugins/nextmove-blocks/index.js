@@ -169,11 +169,14 @@ panel.plugin("nextmove/blocks", {
           <div class="k-block-type-nm-match-grid-subtitle">{{ subtitleText }}</div>
           <div class="k-block-type-nm-match-grid-cols">
             <div v-for="(item, idx) in previewItems" :key="idx" class="k-block-type-nm-match-grid-item">
-              <div class="k-block-type-nm-match-grid-date">{{ item.date || "02/12/2026" }}</div>
+              <div class="k-block-type-nm-match-grid-date">{{ item.date || "17/12" }}</div>
               <div
                 class="k-block-type-nm-match-grid-box"
                 :style="getImageUrl(item) ? { backgroundImage: 'url(' + getImageUrl(item) + ')' } : {}"
-              />
+              >
+                <div v-if="item.heading" class="k-block-type-nm-match-grid-heading">{{ item.heading }}</div>
+                <div v-if="item.text" class="k-block-type-nm-match-grid-text">{{ item.text }}</div>
+              </div>
             </div>
           </div>
         </div>

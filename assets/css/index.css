@@ -614,17 +614,54 @@ iframe {
 }
 
 .nm-match-grid__box {
+  position: relative;
   width: 100%;
-  height: 27vw;
+  min-height: 27vw;
   background-color: var(--color-gray-light);
+  padding: 1.302vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
   overflow: hidden;
 }
 
-.nm-match-grid__box img {
+.nm-match-grid__img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  z-index: 0;
+}
+
+.nm-match-grid__box-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9vw;
+}
+
+.nm-match-grid__heading {
+  margin: 0;
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-variation-settings: "wdth" 112.5, "wght" 700, "slnt" 0;
+  font-size: clamp(18px, 1.55vw, 30px);
+  line-height: 1.15;
+  color: var(--color-gray-dark);
+}
+
+.nm-match-grid__text {
+  margin: 0;
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-variation-settings: "wdth" 100, "wght" 400, "slnt" 0;
+  font-size: var(--font-size-description);
+  line-height: var(--line-height-description);
+  letter-spacing: var(--letter-spacing-description);
+  color: var(--color-black);
 }
 
 /* Custom Block: Blocco CTA iscrizione */

@@ -13,19 +13,24 @@ fields:
     columns:
       date:
         label: Data
-      image:
-        label: Immagine
+      heading:
+        label: Titolo box
     fields:
       date:
         label: Data
         type: text
-        default: 02/12/2026
-        placeholder: GG/MM/AAAA
+        default: 17/12
+        placeholder: GG/MM
         required: true
+      heading:
+        label: Titolo interno (B Bold grigio scuro)
+        type: text
+      text:
+        label: Testo interno (default nero)
+        type: textarea
       image:
-        label: Immagine
+        label: Immagine di sfondo (facoltativa)
         type: files
         multiple: false
         uploads:
           accept: image/*
-        help: Facoltativa. Se vuota viene mostrato il rettangolo grigio chiaro (#D9D9D9).
