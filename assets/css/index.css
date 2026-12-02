@@ -217,9 +217,13 @@ iframe {
   transition: color 0.18s ease;
 }
 
-.site-menu a:hover,
-.site-menu a[aria-current="page"] {
+.site-menu a:hover {
   color: var(--color-white);
+  text-decoration: none;
+}
+
+.site-menu a[aria-current="page"] {
+  color: var(--color-green);
   text-decoration: none;
 }
 

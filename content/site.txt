@@ -6,19 +6,19 @@ Menu:
 
 -
   page:
-    - 'page://nmr3oz1rok707lxb'
+    - 'page://mxhzg4cb1eddxesh'
   label: DEATHMATCH
 -
   page:
-    - 'page://nmr3oz1rok707lxb'
+    - 'page://t9zqjiq2v5ma8i9b'
   label: 'TORNEI PASSATI'
 -
   page:
-    - 'page://nmr3oz1rok707lxb'
+    - 'page://lq8gh865ma7n8jgo'
   label: RISMA
 -
   page:
-    - 'page://nmr3oz1rok707lxb'
+    - 'page://pc8qwgqg3ey1gz6c'
   label: ABOUT
 
 ----

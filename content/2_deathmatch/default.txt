@@ -2,7 +2,7 @@ Title: DEATHMATCH
 
 ----
 
-Text: 
+Layout: [{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{},"id":"header-deathmatch","isHidden":false,"type":"header"}],"id":"col-header-deathmatch","width":"1/1"}],"id":"row-header-deathmatch"}]
 
 ----
 
