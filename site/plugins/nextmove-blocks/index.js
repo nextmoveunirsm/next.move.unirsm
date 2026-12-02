@@ -303,6 +303,49 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "risma-griglia": {
+      computed: {
+        img1Url() {
+          const img = this.content.image1 && this.content.image1[0];
+          return img ? img.url : null;
+        },
+        img2Url() {
+          const img = this.content.image2 && this.content.image2[0];
+          return img ? img.url : null;
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-risma-grid" @click="open">
+          <div class="k-block-type-nm-risma-layout">
+            <div class="k-block-type-nm-risma-col">
+              <div class="k-block-type-nm-four-cols-heading">{{ content.col1Heading || "Risma" }}</div>
+              <div class="k-block-type-nm-four-cols-text">{{ content.col1Text || "" }}</div>
+            </div>
+            <div class="k-block-type-nm-risma-col">
+              <div class="k-block-type-nm-four-cols-heading">{{ content.col2Heading || "Incontri" }}</div>
+              <div class="k-block-type-nm-four-cols-text">{{ content.col2Text || "" }}</div>
+            </div>
+            <div
+              class="k-block-type-nm-risma-media"
+              :style="img1Url ? { backgroundImage: 'url(' + img1Url + ')' } : {}"
+            />
+            <div
+              class="k-block-type-nm-risma-media"
+              :style="img2Url ? { backgroundImage: 'url(' + img2Url + ')' } : {}"
+            />
+            <div class="k-block-type-nm-risma-col">
+              <div class="k-block-type-nm-four-cols-heading">{{ content.col3Heading || "Mostre" }}</div>
+              <div class="k-block-type-nm-four-cols-text">{{ content.col3Text || "" }}</div>
+            </div>
+            <div class="k-block-type-nm-risma-col">
+              <div class="k-block-type-nm-four-cols-heading">{{ content.col4Heading || "Workshop" }}</div>
+              <div class="k-block-type-nm-four-cols-text">{{ content.col4Text || "" }}</div>
+            </div>
+          </div>
+        </div>
+      `
+    },
+
     "colonne-testo": {
       computed: {
         previewCols() {

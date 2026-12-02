@@ -461,6 +461,36 @@
   line-height: 0.9;
 }
 
+/* Risma 4x2 Grid Preview */
+.k-block-type-nm-risma-grid {
+  padding: 10px;
+  background-color: #FFFFFF;
+  cursor: pointer;
+}
+
+.k-block-type-nm-risma-layout {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  align-items: stretch;
+}
+
+.k-block-type-nm-risma-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.k-block-type-nm-risma-media {
+  grid-column: span 2;
+  min-height: 75px;
+  background-color: #D9D9D9;
+  background-size: cover;
+  background-position: center;
+  border-radius: 2px;
+}
+
 /* Four Columns Text Block Preview */
 .k-block-type-nm-four-cols {
   padding: 12px;

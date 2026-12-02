@@ -400,6 +400,7 @@ iframe {
 .layout-section:has(.block-tabella-match),
 .layout-section:has(.block-griglia-box),
 .layout-section:has(.block-archivio-tornei),
+.layout-section:has(.block-risma-griglia),
 .layout-section:has(.block-colonne-testo),
 .layout-section:has(.block-cta-banner),
 .layout-section:has(.block-footer) {
@@ -433,6 +434,7 @@ iframe {
 .layout-section:has(.block-tabella-match) .layout-grid,
 .layout-section:has(.block-griglia-box) .layout-grid,
 .layout-section:has(.block-archivio-tornei) .layout-grid,
+.layout-section:has(.block-risma-griglia) .layout-grid,
 .layout-section:has(.block-colonne-testo) .layout-grid,
 .layout-section:has(.block-cta-banner) .layout-grid,
 .layout-section:has(.block-footer) .layout-grid {
@@ -450,6 +452,7 @@ iframe {
 .layout-section:has(.block-tabella-match) .layout-column,
 .layout-section:has(.block-griglia-box) .layout-column,
 .layout-section:has(.block-archivio-tornei) .layout-column,
+.layout-section:has(.block-risma-griglia) .layout-column,
 .layout-section:has(.block-colonne-testo) .layout-column,
 .layout-section:has(.block-cta-banner) .layout-column,
 .layout-section:has(.block-footer) .layout-column {
@@ -465,6 +468,7 @@ iframe {
 .block-tabella-match,
 .block-griglia-box,
 .block-archivio-tornei,
+.block-risma-griglia,
 .block-colonne-testo,
 .block-cta-banner,
 .block-footer {
@@ -1030,6 +1034,42 @@ a.nm-archive-grid__tile:hover {
 
 .nm-four-cols__text p {
   margin: 0;
+}
+
+/* Custom Block: Blocco griglia RISMA (4x2) */
+.nm-risma-grid {
+  padding: var(--page-margin);
+  background-color: var(--color-white);
+}
+
+.nm-risma-grid__layout {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--page-margin);
+  align-items: stretch;
+}
+
+.nm-risma-grid__text-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9vw;
+  min-width: 0;
+}
+
+.nm-risma-grid__media {
+  grid-column: span 2;
+  width: 100%;
+  min-height: 25vw;
+  height: 100%;
+  background-color: var(--color-gray-light);
+  overflow: hidden;
+}
+
+.nm-risma-grid__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* Custom Block: Blocco CTA iscrizione */

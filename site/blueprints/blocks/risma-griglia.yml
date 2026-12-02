@@ -1,0 +1,52 @@
+name: Blocco griglia RISMA (4x2)
+icon: grid
+preview: risma-griglia
+fields:
+  col1Heading:
+    label: Riga 1 — Colonna 1 Titolo
+    type: text
+    default: Risma
+    width: 1/2
+  col2Heading:
+    label: Riga 1 — Colonna 2 Titolo
+    type: text
+    default: Incontri
+    width: 1/2
+  col1Text:
+    label: Riga 1 — Colonna 1 Testo
+    type: textarea
+    width: 1/2
+  col2Text:
+    label: Riga 1 — Colonna 2 Testo
+    type: textarea
+    width: 1/2
+  image1:
+    label: Riga 1 — Immagine destra (colonne 3-4)
+    type: files
+    multiple: false
+    uploads:
+      accept: image/*
+  image2:
+    label: Riga 2 — Immagine sinistra (colonne 1-2)
+    type: files
+    multiple: false
+    uploads:
+      accept: image/*
+  col3Heading:
+    label: Riga 2 — Colonna 3 Titolo
+    type: text
+    default: Mostre
+    width: 1/2
+  col4Heading:
+    label: Riga 2 — Colonna 4 Titolo
+    type: text
+    default: Workshop
+    width: 1/2
+  col3Text:
+    label: Riga 2 — Colonna 3 Testo
+    type: textarea
+    width: 1/2
+  col4Text:
+    label: Riga 2 — Colonna 4 Testo
+    type: textarea
+    width: 1/2
