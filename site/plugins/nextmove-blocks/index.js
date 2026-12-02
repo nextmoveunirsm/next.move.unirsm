@@ -286,7 +286,7 @@ panel.plugin("nextmove/blocks", {
           return Array.isArray(this.content.items) && this.content.items.length
             ? this.content.items
             : Array.from({ length: 12 }, (_, idx) => ({
-                month: idx === 0 ? "GEN" : "MTH",
+                month: idx === 0 ? "FEB" : "MTH",
                 year: idx === 0 ? "2027" : "0000"
               }));
         }

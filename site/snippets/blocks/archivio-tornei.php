@@ -13,7 +13,7 @@ if ($items->isNotEmpty()) {
 } else {
   for ($i = 0; $i < 12; $i++) {
     $tiles[] = [
-      'month' => $i === 0 ? 'GEN' : 'MTH',
+      'month' => $i === 0 ? 'FEB' : 'MTH',
       'year'  => $i === 0 ? '2027' : '0000',
       'url'   => null,
     ];
