@@ -1,0 +1,8 @@
+name: Blocco striscia viola gradiente
+icon: divider
+preview: striscia-viola-gradiente
+fields:
+  info:
+    label: Blocco striscia viola gradiente
+    type: info
+    text: Rettangolo a piena larghezza con sfumatura dal viola (#9D00FF) in alto fino a trasparente in basso, posizionato dietro al breadcrumb per renderlo sempre leggibile anche su sfondo bianco.

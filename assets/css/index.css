@@ -392,6 +392,7 @@ iframe {
 /* Custom Block: Hero / Apertura Pagina & Full-bleed Strips */
 .layout-section--hero,
 .layout-section:has(.block-breadcrumb),
+.layout-section:has(.block-striscia-viola-gradiente),
 .layout-section:has(.block-hero),
 .layout-section:has(.block-striscia-viola),
 .layout-section:has(.block-testo-con-immagine),
@@ -412,8 +413,17 @@ iframe {
   background-color: transparent;
 }
 
+.layout-section:has(.block-striscia-viola-gradiente) {
+  position: relative;
+  height: 0;
+  overflow: visible;
+  z-index: 15;
+  background-color: transparent;
+}
+
 .layout-section--hero .layout-grid,
 .layout-section:has(.block-breadcrumb) .layout-grid,
+.layout-section:has(.block-striscia-viola-gradiente) .layout-grid,
 .layout-section:has(.block-hero) .layout-grid,
 .layout-section:has(.block-striscia-viola) .layout-grid,
 .layout-section:has(.block-testo-con-immagine) .layout-grid,
@@ -428,6 +438,7 @@ iframe {
 
 .layout-section--hero .layout-column,
 .layout-section:has(.block-breadcrumb) .layout-column,
+.layout-section:has(.block-striscia-viola-gradiente) .layout-column,
 .layout-section:has(.block-hero) .layout-column,
 .layout-section:has(.block-striscia-viola) .layout-column,
 .layout-section:has(.block-testo-con-immagine) .layout-column,
@@ -440,6 +451,7 @@ iframe {
 }
 
 .block-breadcrumb,
+.block-striscia-viola-gradiente,
 .block-hero,
 .block-striscia-viola,
 .block-testo-con-immagine,
@@ -450,6 +462,18 @@ iframe {
 .block-footer {
   margin: 0;
   padding: 0;
+}
+
+/* Custom Block: Blocco striscia viola gradiente */
+.nm-purple-gradient-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8.5vw;
+  min-height: 90px;
+  background: linear-gradient(to bottom, var(--color-purple) 0%, rgba(157, 0, 255, 0) 100%);
+  pointer-events: none;
 }
 
 /* Custom Block: Blocco breadcrumb */

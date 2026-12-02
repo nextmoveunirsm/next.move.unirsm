@@ -63,6 +63,12 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "striscia-viola-gradiente": {
+      template: `
+        <div class="k-block-type-nm-purple-gradient-strip" @click="open"></div>
+      `
+    },
+
     hero: {
       computed: {
         imageUrl() {

@@ -94,6 +94,15 @@
   padding: 2px 6px;
 }
 
+/* Purple Gradient Strip Block Preview */
+.k-block-type-nm-purple-gradient-strip {
+  width: 100%;
+  height: 24px;
+  background: linear-gradient(to bottom, #9D00FF 0%, rgba(157, 0, 255, 0) 100%);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
 /* Hero Block Preview */
 .k-block-type-nm-hero {
   position: relative;
