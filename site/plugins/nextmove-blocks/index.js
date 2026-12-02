@@ -196,6 +196,62 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "footer": {
+      computed: {
+        contactsTitle() {
+          return this.content.contactsTitle || "Contatti";
+        },
+        phone() {
+          return this.content.phone || "+378 0549 883 633";
+        },
+        email() {
+          return this.content.email || "next.move.unirsm@gmail.com";
+        },
+        locationTitle() {
+          return this.content.locationTitle || "Posizione";
+        },
+        addressLine1() {
+          return this.content.addressLine1 || "Via Eugippo 6,";
+        },
+        addressLine2() {
+          return this.content.addressLine2 || "Città di San Marino";
+        },
+        socialTitle() {
+          return this.content.socialTitle || "Social";
+        },
+        socialLines() {
+          const raw = this.content.socials || "IG → @next.move.unirsm\nFB → @Next Move Unirsm\nYT → @NextMoveUnirsm\nTT → @next.move.unirsm";
+          return raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-footer" @click="open">
+          <div class="k-block-type-nm-footer-col">
+            <span class="k-block-type-nm-footer-logo-mask">
+              <img src="/assets/images/logo-footer.png" alt="NEXT MOVE" />
+            </span>
+          </div>
+          <div class="k-block-type-nm-footer-col"></div>
+          <div class="k-block-type-nm-footer-col">
+            <div class="k-block-type-nm-footer-heading">{{ contactsTitle }}</div>
+            <div class="k-block-type-nm-footer-line">{{ phone }}</div>
+            <div class="k-block-type-nm-footer-line">{{ email }}</div>
+          </div>
+          <div class="k-block-type-nm-footer-col">
+            <div class="k-block-type-nm-footer-heading">{{ locationTitle }}</div>
+            <div class="k-block-type-nm-footer-line">{{ addressLine1 }}</div>
+            <div class="k-block-type-nm-footer-line">{{ addressLine2 }}</div>
+          </div>
+          <div class="k-block-type-nm-footer-col">
+            <div class="k-block-type-nm-footer-heading">{{ socialTitle }}</div>
+            <div v-for="(line, idx) in socialLines" :key="idx" class="k-block-type-nm-footer-line">
+              {{ line }}
+            </div>
+          </div>
+        </div>
+      `
+    },
+
     button: {
       computed: {
         btnStyle() {

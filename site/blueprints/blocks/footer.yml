@@ -1,0 +1,47 @@
+name: Footer
+icon: bars
+preview: footer
+fields:
+  contactsTitle:
+    label: Titolo colonna Contatti
+    type: text
+    default: Contatti
+    width: 1/3
+  locationTitle:
+    label: Titolo colonna Posizione
+    type: text
+    default: Posizione
+    width: 1/3
+  socialTitle:
+    label: Titolo colonna Social
+    type: text
+    default: Social
+    width: 1/3
+  phone:
+    label: Telefono
+    type: text
+    default: "+378 0549 883 633"
+    width: 1/2
+  email:
+    label: Email
+    type: text
+    default: next.move.unirsm@gmail.com
+    width: 1/2
+  addressLine1:
+    label: Indirizzo (riga 1)
+    type: text
+    default: "Via Eugippo 6,"
+    width: 1/2
+  addressLine2:
+    label: Indirizzo (riga 2)
+    type: text
+    default: Città di San Marino
+    width: 1/2
+  socials:
+    label: Social (una riga per social)
+    type: textarea
+    default: |
+      IG → @next.move.unirsm
+      FB → @Next Move Unirsm
+      YT → @NextMoveUnirsm
+      TT → @next.move.unirsm
