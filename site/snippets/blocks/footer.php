@@ -25,28 +25,30 @@ $socialLines = array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $social
     <div class="nm-footer__col nm-footer__col--empty" aria-hidden="true"></div>
     <div class="nm-footer__col nm-footer__col--empty" aria-hidden="true"></div>
 
-    <div class="nm-footer__col">
-      <div class="nm-footer__heading"><?= $contactsTitle->esc() ?></div>
-      <div class="nm-footer__lines">
-        <a href="tel:<?= esc(preg_replace('/\s+/', '', $phone->value()), 'attr') ?>"><?= $phone->esc() ?></a>
-        <a href="mailto:<?= esc($email->value(), 'attr') ?>"><?= $email->esc() ?></a>
+    <div class="nm-footer__info">
+      <div class="nm-footer__col">
+        <div class="nm-footer__heading"><?= $contactsTitle->esc() ?></div>
+        <div class="nm-footer__lines">
+          <a href="tel:<?= esc(preg_replace('/\s+/', '', $phone->value()), 'attr') ?>"><?= $phone->esc() ?></a>
+          <a href="mailto:<?= esc($email->value(), 'attr') ?>"><?= $email->esc() ?></a>
+        </div>
       </div>
-    </div>
 
-    <div class="nm-footer__col">
-      <div class="nm-footer__heading"><?= $locationTitle->esc() ?></div>
-      <div class="nm-footer__lines">
-        <span><?= $addressLine1->esc() ?></span>
-        <span><?= $addressLine2->esc() ?></span>
+      <div class="nm-footer__col">
+        <div class="nm-footer__heading"><?= $locationTitle->esc() ?></div>
+        <div class="nm-footer__lines">
+          <span><?= $addressLine1->esc() ?></span>
+          <span><?= $addressLine2->esc() ?></span>
+        </div>
       </div>
-    </div>
 
-    <div class="nm-footer__col">
-      <div class="nm-footer__heading"><?= $socialTitle->esc() ?></div>
-      <div class="nm-footer__lines">
-        <?php foreach ($socialLines as $line): ?>
-          <span><?= esc($line) ?></span>
-        <?php endforeach ?>
+      <div class="nm-footer__col">
+        <div class="nm-footer__heading"><?= $socialTitle->esc() ?></div>
+        <div class="nm-footer__lines">
+          <?php foreach ($socialLines as $line): ?>
+            <span><?= esc($line) ?></span>
+          <?php endforeach ?>
+        </div>
       </div>
     </div>
   </div>

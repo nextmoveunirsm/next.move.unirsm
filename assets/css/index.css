@@ -686,11 +686,24 @@ a.nm-cta-banner__button:hover {
   align-items: start;
 }
 
+.nm-footer__info {
+  grid-column: 4 / 7;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--page-margin);
+  width: 100%;
+}
+
 .nm-footer__col {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
+}
+
+.nm-footer__info .nm-footer__col {
+  flex: 0 0 auto;
 }
 
 .nm-footer__logo {
