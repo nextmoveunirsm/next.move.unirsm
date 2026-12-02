@@ -596,7 +596,7 @@ iframe {
   font-weight: 700;
   font-variation-settings: "wdth" 112.5, "wght" 700, "slnt" 0;
   font-size: var(--font-size-subtitle);
-  line-height: 1;
+  line-height: 0.82;
   text-transform: uppercase;
   color: var(--color-purple);
 }
@@ -612,11 +612,11 @@ iframe {
   font-family: var(--font-family);
   font-weight: 600;
   font-variation-settings: "wdth" 100, "wght" 600, "slnt" 0;
-  font-size: clamp(13px, 1vw, 18px);
+  font-size: clamp(12px, 0.88vw, 15px);
   line-height: 1;
   letter-spacing: 0.02em;
-  padding: 0.45em 0.55em 0.45em 0.9em;
-  gap: 0.65em;
+  padding: 0.38em 0.45em 0.38em 0.78em;
+  gap: 0.55em;
   flex-shrink: 0;
   transition: opacity 0.18s ease;
 }
