@@ -1,0 +1,23 @@
+name: Blocco griglia 4 box
+icon: grid
+preview: griglia-box
+fields:
+  subtitle:
+    label: Sottotitolo
+    type: text
+    default: STATISTICHE
+    required: true
+  items:
+    label: Box (4 colonne)
+    type: structure
+    columns:
+      image:
+        label: Immagine
+    fields:
+      image:
+        label: Immagine (facoltativa)
+        type: files
+        multiple: false
+        uploads:
+          accept: image/*
+        help: Se vuota viene mostrato il rettangolo grigio chiaro (#D9D9D9).

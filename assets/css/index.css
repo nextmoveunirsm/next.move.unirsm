@@ -398,6 +398,7 @@ iframe {
 .layout-section:has(.block-testo-con-immagine),
 .layout-section:has(.block-classifica),
 .layout-section:has(.block-tabella-match),
+.layout-section:has(.block-griglia-box),
 .layout-section:has(.block-colonne-testo),
 .layout-section:has(.block-cta-banner),
 .layout-section:has(.block-footer) {
@@ -429,6 +430,7 @@ iframe {
 .layout-section:has(.block-testo-con-immagine) .layout-grid,
 .layout-section:has(.block-classifica) .layout-grid,
 .layout-section:has(.block-tabella-match) .layout-grid,
+.layout-section:has(.block-griglia-box) .layout-grid,
 .layout-section:has(.block-colonne-testo) .layout-grid,
 .layout-section:has(.block-cta-banner) .layout-grid,
 .layout-section:has(.block-footer) .layout-grid {
@@ -444,6 +446,7 @@ iframe {
 .layout-section:has(.block-testo-con-immagine) .layout-column,
 .layout-section:has(.block-classifica) .layout-column,
 .layout-section:has(.block-tabella-match) .layout-column,
+.layout-section:has(.block-griglia-box) .layout-column,
 .layout-section:has(.block-colonne-testo) .layout-column,
 .layout-section:has(.block-cta-banner) .layout-column,
 .layout-section:has(.block-footer) .layout-column {
@@ -457,6 +460,7 @@ iframe {
 .block-testo-con-immagine,
 .block-classifica,
 .block-tabella-match,
+.block-griglia-box,
 .block-colonne-testo,
 .block-cta-banner,
 .block-footer {
@@ -844,6 +848,38 @@ a.nm-scopri-btn:hover {
 
 .nm-match-grid__item--purple .nm-match-grid__text {
   color: var(--color-white);
+}
+
+/* Custom Block: Blocco griglia 4 box */
+.nm-box-grid {
+  padding: var(--page-margin);
+  background-color: var(--color-white);
+}
+
+.nm-box-grid__subtitle {
+  margin: 0 0 var(--page-margin);
+  color: var(--color-purple);
+}
+
+.nm-box-grid__cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--page-margin);
+  align-items: start;
+}
+
+.nm-box-grid__box {
+  width: 100%;
+  height: 27vw;
+  background-color: var(--color-gray-light);
+  overflow: hidden;
+}
+
+.nm-box-grid__box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* Custom Block: Blocco 4 colonne testo */
