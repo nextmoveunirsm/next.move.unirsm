@@ -645,6 +645,19 @@ a.nm-scopri-btn:hover {
   background-color: rgba(157, 0, 255, 0.5);
 }
 
+a.nm-scopri-btn:active {
+  background-color: var(--color-green);
+}
+
+a.nm-scopri-btn:active .nm-scopri-btn__label {
+  color: var(--color-purple);
+}
+
+a.nm-scopri-btn:active .nm-scopri-btn__arrow {
+  background-color: var(--color-purple);
+  color: var(--color-green);
+}
+
 .nm-scopri-btn__label {
   display: inline-flex;
   align-items: center;
