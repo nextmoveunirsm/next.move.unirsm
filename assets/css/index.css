@@ -752,6 +752,10 @@ iframe {
   color: var(--color-black);
 }
 
+.nm-four-cols__text p {
+  margin: 0;
+}
+
 /* Custom Block: Blocco CTA iscrizione */
 .nm-cta-banner {
   position: relative;

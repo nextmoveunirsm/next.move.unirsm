@@ -7,7 +7,7 @@ $columns = $block->columns()->toStructure();
     <?php foreach ($columns as $col): ?>
       <div class="nm-four-cols__item">
         <?php if ($col->heading()->isNotEmpty()): ?>
-          <h4 class="nm-four-cols__heading"><?= $col->heading()->esc() ?></h4>
+          <h4 class="nm-four-cols__heading"><?= nl2br($col->heading()->esc()) ?></h4>
         <?php endif ?>
         <?php if ($col->text()->isNotEmpty()): ?>
           <div class="nm-four-cols__text"><?= $col->text()->kt() ?></div>

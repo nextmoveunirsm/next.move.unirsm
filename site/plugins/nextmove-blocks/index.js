@@ -218,7 +218,7 @@ panel.plugin("nextmove/blocks", {
         <div class="k-block-type-nm-four-cols" @click="open">
           <div class="k-block-type-nm-four-cols-grid">
             <div v-for="(col, idx) in previewCols" :key="idx" class="k-block-type-nm-four-cols-item">
-              <div class="k-block-type-nm-four-cols-heading">{{ col.heading || "Titolo" }}</div>
+              <div class="k-block-type-nm-four-cols-heading" style="white-space: pre-line;">{{ col.heading || "Titolo" }}</div>
               <div v-if="col.text" class="k-block-type-nm-four-cols-text" v-html="formatText(col.text)" />
             </div>
           </div>
