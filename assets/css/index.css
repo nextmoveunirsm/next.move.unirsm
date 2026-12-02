@@ -622,11 +622,7 @@ iframe {
 }
 
 a.nm-scopri-btn:hover {
-  background-color: var(--color-purple-light);
-}
-
-a.nm-scopri-btn:hover .nm-scopri-btn__label {
-  color: var(--color-purple);
+  background-color: rgba(157, 0, 255, 0.5);
 }
 
 .nm-scopri-btn__label {
