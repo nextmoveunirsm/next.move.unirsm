@@ -13,6 +13,7 @@
       if (measuredWidth > 0) {
         const fittedSize = (availableWidth / measuredWidth) * 100;
         title.style.fontSize = `${fittedSize}px`;
+        document.documentElement.style.setProperty('--hero-title-size', `${fittedSize}px`);
       }
     });
   }
