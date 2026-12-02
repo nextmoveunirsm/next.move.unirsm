@@ -411,6 +411,44 @@
   text-overflow: ellipsis;
 }
 
+/* Archive Grid (6x2) Preview */
+.k-block-type-nm-archive-grid {
+  padding: 10px;
+  background-color: #FFFFFF;
+  cursor: pointer;
+}
+
+.k-block-type-nm-archive-cols {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.k-block-type-nm-archive-tile {
+  background-color: #C6FF00;
+  color: #9D00FF;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 2px;
+}
+
+.k-block-type-nm-archive-month {
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.k-block-type-nm-archive-year {
+  font-size: 0.54rem;
+  font-weight: 700;
+  line-height: 0.9;
+}
+
 /* Four Columns Text Block Preview */
 .k-block-type-nm-four-cols {
   padding: 12px;

@@ -1,0 +1,33 @@
+name: Blocco archivio tornei (6x2)
+icon: calendar
+preview: archivio-tornei
+fields:
+  items:
+    label: Tornei (12 card — 6 colonne x 2 righe)
+    type: structure
+    columns:
+      month:
+        label: Mese
+        width: 1/3
+      year:
+        label: Anno
+        width: 1/3
+      link:
+        label: Pagina torneo
+        width: 1/3
+    fields:
+      month:
+        label: Mese (3 lettere, es. GEN)
+        type: text
+        default: MTH
+        required: true
+        width: 1/2
+      year:
+        label: Anno (es. 2027)
+        type: text
+        default: "0000"
+        required: true
+        width: 1/2
+      link:
+        label: Link alla pagina del torneo (facoltativo)
+        type: link

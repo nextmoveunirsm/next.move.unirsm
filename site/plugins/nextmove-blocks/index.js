@@ -277,6 +277,29 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "archivio-tornei": {
+      computed: {
+        previewTiles() {
+          return Array.isArray(this.content.items) && this.content.items.length
+            ? this.content.items
+            : Array.from({ length: 12 }, (_, idx) => ({
+                month: idx === 0 ? "GEN" : "MTH",
+                year: idx === 0 ? "2027" : "0000"
+              }));
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-archive-grid" @click="open">
+          <div class="k-block-type-nm-archive-cols">
+            <div v-for="(tile, idx) in previewTiles" :key="idx" class="k-block-type-nm-archive-tile">
+              <div class="k-block-type-nm-archive-month">{{ tile.month || "MTH" }}</div>
+              <div class="k-block-type-nm-archive-year">{{ tile.year || "0000" }}</div>
+            </div>
+          </div>
+        </div>
+      `
+    },
+
     "colonne-testo": {
       computed: {
         previewCols() {
