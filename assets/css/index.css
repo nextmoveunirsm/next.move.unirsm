@@ -577,11 +577,21 @@ iframe {
   flex-direction: column;
   align-items: flex-start;
   margin-bottom: 1.302vw;
+  width: 100%;
+}
+
+.nm-classifica__title-row {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--page-margin);
+  margin-bottom: 0.35em;
 }
 
 .nm-subtitle,
 .nm-classifica__subtitle {
-  margin: 0 0 0.25em;
+  margin: 0;
   font-family: var(--font-family);
   font-weight: 700;
   font-variation-settings: "wdth" 112.5, "wght" 700, "slnt" 0;
@@ -589,6 +599,47 @@ iframe {
   line-height: 1;
   text-transform: uppercase;
   color: var(--color-purple);
+}
+
+/* Custom Block: Blocco scopri di più */
+.nm-scopri-btn {
+  display: inline-flex;
+  align-items: stretch;
+  background-color: var(--color-purple);
+  color: var(--color-white);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-variation-settings: "wdth" 100, "wght" 600, "slnt" 0;
+  font-size: clamp(13px, 1vw, 18px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  padding: 4px;
+  gap: 4px;
+  flex-shrink: 0;
+  transition: opacity 0.18s ease;
+}
+
+a.nm-scopri-btn:hover {
+  opacity: 0.9;
+}
+
+.nm-scopri-btn__label {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55em 0.9em;
+  color: var(--color-white);
+}
+
+.nm-scopri-btn__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-white);
+  color: var(--color-purple);
+  font-family: var(--font-family);
+  padding: 0.55em 0.7em;
 }
 
 .nm-classifica__date {

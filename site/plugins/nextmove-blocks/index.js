@@ -148,7 +148,13 @@ panel.plugin("nextmove/blocks", {
       template: `
         <div class="k-block-type-nm-classifica" @click="open">
           <div class="k-block-type-nm-classifica-head">
-            <div class="k-block-type-nm-classifica-subtitle">{{ subtitleText }}</div>
+            <div class="k-block-type-nm-classifica-top-row">
+              <div class="k-block-type-nm-classifica-subtitle">{{ subtitleText }}</div>
+              <span v-if="content.ctaLabel" class="k-block-type-nm-scopri-btn is-mini">
+                <span class="k-block-type-nm-scopri-label">{{ content.ctaLabel }}</span>
+                <span class="k-block-type-nm-scopri-arrow">→</span>
+              </span>
+            </div>
             <div class="k-block-type-nm-classifica-date">{{ dateText }}</div>
           </div>
           <div class="k-block-type-nm-classifica-rows">
@@ -246,6 +252,22 @@ panel.plugin("nextmove/blocks", {
               <div v-if="col.text" class="k-block-type-nm-four-cols-text" v-html="formatText(col.text)" />
             </div>
           </div>
+        </div>
+      `
+    },
+
+    "scopri-di-piu": {
+      computed: {
+        labelText() {
+          return this.content.label || "SCOPRI DI PIÙ";
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-scopri-wrap" @click="open">
+          <span class="k-block-type-nm-scopri-btn">
+            <span class="k-block-type-nm-scopri-label">{{ labelText }}</span>
+            <span class="k-block-type-nm-scopri-arrow">→</span>
+          </span>
         </div>
       `
     },

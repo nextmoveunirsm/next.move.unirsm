@@ -191,6 +191,45 @@
   margin-bottom: 8px;
 }
 
+.k-block-type-nm-classifica-top-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Scopri di più Block Preview */
+.k-block-type-nm-scopri-wrap {
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.k-block-type-nm-scopri-btn {
+  display: inline-flex;
+  align-items: stretch;
+  background-color: #9D00FF;
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px;
+  gap: 2px;
+}
+
+.k-block-type-nm-scopri-btn.is-mini {
+  font-size: 0.56rem;
+}
+
+.k-block-type-nm-scopri-label {
+  padding: 4px 8px;
+}
+
+.k-block-type-nm-scopri-arrow {
+  background-color: #FFFFFF;
+  color: #9D00FF;
+  padding: 4px 6px;
+}
+
 .k-block-type-nm-classifica-subtitle {
   font-size: 0.9rem;
   font-weight: 700;

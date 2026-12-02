@@ -12,6 +12,15 @@ fields:
     type: text
     default: 02/12/2026
     placeholder: GG/MM/AAAA
+  ctaLabel:
+    label: Pulsante Scopri di più (facoltativo)
+    type: text
+    placeholder: SCOPRI DI PIÙ
+    width: 1/2
+  ctaLink:
+    label: Link pulsante Scopri di più
+    type: link
+    width: 1/2
   rows:
     label: Righe classifica (10 giocatori)
     type: structure

@@ -1,6 +1,8 @@
 <?php
 $subtitle = $block->subtitle()->or('CLASSIFICA ULTIMO TORNEO');
 $date = $block->date()->or('02/12/2026');
+$ctaLabel = $block->ctaLabel();
+$ctaUrl = $block->ctaLink()->toUrl();
 $rows = $block->rows()->toStructure();
 
 // Fallback to 10 provisional rows if none are entered yet
@@ -49,7 +51,22 @@ if ($rows->isNotEmpty()) {
 ?>
 <div class="nm-classifica">
   <div class="nm-classifica__header">
-    <h3 class="nm-classifica__subtitle"><?= $subtitle->esc() ?></h3>
+    <div class="nm-classifica__title-row">
+      <h3 class="nm-subtitle nm-classifica__subtitle"><?= $subtitle->esc() ?></h3>
+      <?php if ($ctaLabel->isNotEmpty()): ?>
+        <?php if ($ctaUrl): ?>
+          <a class="nm-scopri-btn" href="<?= esc($ctaUrl, 'attr') ?>">
+            <span class="nm-scopri-btn__label"><?= $ctaLabel->esc() ?></span>
+            <span class="nm-scopri-btn__arrow" aria-hidden="true">→</span>
+          </a>
+        <?php else: ?>
+          <span class="nm-scopri-btn">
+            <span class="nm-scopri-btn__label"><?= $ctaLabel->esc() ?></span>
+            <span class="nm-scopri-btn__arrow" aria-hidden="true">→</span>
+          </span>
+        <?php endif ?>
+      <?php endif ?>
+    </div>
     <?php if ($date->isNotEmpty()): ?>
       <div class="nm-classifica__date"><?= $date->esc() ?></div>
     <?php endif ?>

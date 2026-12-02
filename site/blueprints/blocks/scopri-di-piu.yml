@@ -1,0 +1,13 @@
+name: Blocco scopri di più
+icon: angle-right
+preview: scopri-di-piu
+fields:
+  label:
+    label: Testo pulsante
+    type: text
+    default: SCOPRI DI PIÙ
+    required: true
+  link:
+    label: Destinazione
+    type: link
+    help: Facoltativo. Pagina o URL a cui porta il pulsante.
