@@ -403,6 +403,7 @@ iframe {
 .layout-section:has(.block-risma-griglia),
 .layout-section:has(.block-risma-vetrina),
 .layout-section:has(.block-risma-bookshop),
+.layout-section:has(.block-risma-negozio),
 .layout-section:has(.block-colonne-testo),
 .layout-section:has(.block-cta-banner),
 .layout-section:has(.block-footer) {
@@ -439,6 +440,7 @@ iframe {
 .layout-section:has(.block-risma-griglia) .layout-grid,
 .layout-section:has(.block-risma-vetrina) .layout-grid,
 .layout-section:has(.block-risma-bookshop) .layout-grid,
+.layout-section:has(.block-risma-negozio) .layout-grid,
 .layout-section:has(.block-colonne-testo) .layout-grid,
 .layout-section:has(.block-cta-banner) .layout-grid,
 .layout-section:has(.block-footer) .layout-grid {
@@ -459,6 +461,7 @@ iframe {
 .layout-section:has(.block-risma-griglia) .layout-column,
 .layout-section:has(.block-risma-vetrina) .layout-column,
 .layout-section:has(.block-risma-bookshop) .layout-column,
+.layout-section:has(.block-risma-negozio) .layout-column,
 .layout-section:has(.block-colonne-testo) .layout-column,
 .layout-section:has(.block-cta-banner) .layout-column,
 .layout-section:has(.block-footer) .layout-column {
@@ -477,6 +480,7 @@ iframe {
 .block-risma-griglia,
 .block-risma-vetrina,
 .block-risma-bookshop,
+.block-risma-negozio,
 .block-colonne-testo,
 .block-cta-banner,
 .block-footer {
@@ -1242,6 +1246,52 @@ a.nm-archive-grid__tile:hover {
 }
 
 .nm-bookshop__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Custom Block: Blocco Negozio (4 oggetti orizzontali) */
+.nm-negozio {
+  width: 100%;
+  padding: var(--page-margin);
+  background-color: var(--color-purple-light);
+}
+
+.nm-negozio__grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--page-margin);
+  align-items: start;
+}
+
+.nm-negozio__card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-decoration: none;
+  color: var(--color-black);
+}
+
+.nm-negozio__frame {
+  width: 100%;
+  aspect-ratio: 30.5 / 17.7;
+  background-color: var(--color-purple);
+  padding: 0 var(--page-margin);
+  display: flex;
+  overflow: hidden;
+}
+
+.nm-negozio__media {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-gray-light);
+  overflow: hidden;
+}
+
+.nm-negozio__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;

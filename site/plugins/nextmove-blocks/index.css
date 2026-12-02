@@ -583,6 +583,16 @@
   margin-bottom: 4px;
 }
 
+/* Risma Negozio (4 Horizontal Objects) Preview */
+.k-block-type-nm-negozio-frame {
+  width: 100%;
+  aspect-ratio: 30.5 / 17.7;
+  padding: 0 8px;
+  background-color: #9D00FF;
+  display: flex;
+  margin-bottom: 4px;
+}
+
 /* Four Columns Text Block Preview */
 .k-block-type-nm-four-cols {
   padding: 12px;
