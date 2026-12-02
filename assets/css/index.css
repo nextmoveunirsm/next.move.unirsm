@@ -574,7 +574,7 @@ iframe {
 .nm-cta-banner {
   position: relative;
   width: 100%;
-  height: 76.25vw;
+  height: 50vw;
   background-color: var(--color-gray-light);
   display: flex;
   align-items: center;

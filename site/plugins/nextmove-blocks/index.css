@@ -207,7 +207,7 @@
 /* CTA Banner Block Preview */
 .k-block-type-nm-cta-banner {
   width: 100%;
-  aspect-ratio: 100 / 76.25;
+  aspect-ratio: 2 / 1;
   max-height: 240px;
   background-color: #D9D9D9;
   background-size: cover;
