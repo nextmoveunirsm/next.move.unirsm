@@ -567,6 +567,22 @@
   line-height: 1.2;
 }
 
+/* Risma Bookshop (6 Books) Preview */
+.k-block-type-nm-bookshop-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.k-block-type-nm-bookshop-frame {
+  width: 100%;
+  aspect-ratio: 12.6 / 16.4;
+  padding: 5px;
+  background-color: #C6FF00;
+  display: flex;
+  margin-bottom: 4px;
+}
+
 /* Four Columns Text Block Preview */
 .k-block-type-nm-four-cols {
   padding: 12px;

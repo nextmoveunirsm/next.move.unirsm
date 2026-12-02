@@ -402,6 +402,7 @@ iframe {
 .layout-section:has(.block-archivio-tornei),
 .layout-section:has(.block-risma-griglia),
 .layout-section:has(.block-risma-vetrina),
+.layout-section:has(.block-risma-bookshop),
 .layout-section:has(.block-colonne-testo),
 .layout-section:has(.block-cta-banner),
 .layout-section:has(.block-footer) {
@@ -437,6 +438,7 @@ iframe {
 .layout-section:has(.block-archivio-tornei) .layout-grid,
 .layout-section:has(.block-risma-griglia) .layout-grid,
 .layout-section:has(.block-risma-vetrina) .layout-grid,
+.layout-section:has(.block-risma-bookshop) .layout-grid,
 .layout-section:has(.block-colonne-testo) .layout-grid,
 .layout-section:has(.block-cta-banner) .layout-grid,
 .layout-section:has(.block-footer) .layout-grid {
@@ -456,6 +458,7 @@ iframe {
 .layout-section:has(.block-archivio-tornei) .layout-column,
 .layout-section:has(.block-risma-griglia) .layout-column,
 .layout-section:has(.block-risma-vetrina) .layout-column,
+.layout-section:has(.block-risma-bookshop) .layout-column,
 .layout-section:has(.block-colonne-testo) .layout-column,
 .layout-section:has(.block-cta-banner) .layout-column,
 .layout-section:has(.block-footer) .layout-column {
@@ -473,6 +476,7 @@ iframe {
 .block-archivio-tornei,
 .block-risma-griglia,
 .block-risma-vetrina,
+.block-risma-bookshop,
 .block-colonne-testo,
 .block-cta-banner,
 .block-footer {
@@ -1185,6 +1189,53 @@ a.nm-archive-grid__tile:hover {
   font-weight: 400;
   font-variation-settings: "wdth" 100, "wght" 400, "slnt" 0;
   color: var(--color-purple);
+}
+
+/* Custom Block: Blocco Bookshop (6 libri) */
+.nm-bookshop {
+  width: 100%;
+  padding: var(--page-margin);
+  background-color: var(--color-green-light);
+}
+
+.nm-bookshop__grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, 12.6vw);
+  justify-content: space-between;
+  align-items: start;
+  gap: 1.302vw;
+}
+
+.nm-bookshop__card {
+  display: flex;
+  flex-direction: column;
+  width: 12.6vw;
+  text-decoration: none;
+  color: var(--color-black);
+}
+
+.nm-bookshop__frame {
+  width: 100%;
+  height: 16.4vw;
+  background-color: var(--color-green);
+  padding: 1.302vw;
+  display: flex;
+  overflow: hidden;
+}
+
+.nm-bookshop__cover {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-gray-light);
+  overflow: hidden;
+}
+
+.nm-bookshop__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* Custom Block: Blocco CTA iscrizione */

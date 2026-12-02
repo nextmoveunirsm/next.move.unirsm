@@ -397,6 +397,57 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "risma-bookshop": {
+      computed: {
+        headingText() {
+          return this.content.heading || "Bookshop";
+        },
+        bgClass() {
+          return "is-" + (this.content.background || "green-light");
+        },
+        previewCards() {
+          return Array.isArray(this.content.items) && this.content.items.length
+            ? this.content.items
+            : Array.from({ length: 6 }, () => ({
+                image: [],
+                author: "Autore",
+                bookTitle: "Titolo del libro",
+                price: "€ 20,00"
+              }));
+        }
+      },
+      methods: {
+        getImageUrl(item) {
+          const img = item.image && item.image[0];
+          return img ? img.url : null;
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-vetrina" :class="bgClass" @click="open">
+          <div class="k-block-type-nm-classifica-top-row" style="margin-bottom: 10px;">
+            <div class="k-block-type-nm-vetrina-heading">{{ headingText }}</div>
+            <span v-if="content.ctaLabel" class="k-block-type-nm-scopri-btn is-mini">
+              <span class="k-block-type-nm-scopri-label">{{ content.ctaLabel }}</span>
+              <span class="k-block-type-nm-scopri-arrow">→</span>
+            </span>
+          </div>
+          <div class="k-block-type-nm-bookshop-grid">
+            <div v-for="(card, idx) in previewCards" :key="idx" class="k-block-type-nm-vetrina-card">
+              <div class="k-block-type-nm-bookshop-frame">
+                <div
+                  class="k-block-type-nm-vetrina-poster-inner"
+                  :style="getImageUrl(card) ? { backgroundImage: 'url(' + getImageUrl(card) + ')' } : {}"
+                />
+              </div>
+              <div class="k-block-type-nm-vetrina-title">{{ card.author || "Autore" }}</div>
+              <div v-if="card.bookTitle" class="k-block-type-nm-vetrina-detail">{{ card.bookTitle }}</div>
+              <div v-if="card.price" class="k-block-type-nm-vetrina-date">{{ card.price }}</div>
+            </div>
+          </div>
+        </div>
+      `
+    },
+
     "colonne-testo": {
       computed: {
         previewCols() {
