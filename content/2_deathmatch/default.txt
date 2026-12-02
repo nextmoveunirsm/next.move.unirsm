@@ -2,7 +2,7 @@ Title: DEATHMATCH
 
 ----
 
-Layout: [{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{},"id":"header-deathmatch","isHidden":false,"type":"header"}],"id":"col-header-deathmatch","width":"1/1"}],"id":"row-header-deathmatch"},{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{"image":[],"title":"DEATHMATCH"},"id":"hero-deathmatch","isHidden":false,"type":"hero"}],"id":"col-hero-deathmatch","width":"1/1"}],"id":"row-hero-deathmatch"}]
+Layout: [{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{},"id":"header-deathmatch","isHidden":false,"type":"header"}],"id":"col-header-deathmatch","width":"1/1"}],"id":"row-header-deathmatch"},{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{"image":[],"title":"DEATHMATCH"},"id":"hero-deathmatch","isHidden":false,"type":"hero"}],"id":"col-hero-deathmatch","width":"1/1"}],"id":"row-hero-deathmatch"},{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{"items":[{"date":"02/12/2026","image":[]},{"date":"02/12/2026","image":[]},{"date":"02/12/2026","image":[]},{"date":"02/12/2026","image":[]}],"subtitle":"TABELLA MATCH"},"id":"tabella-match-deathmatch","isHidden":false,"type":"tabella-match"}],"id":"col-tabella-match-deathmatch","width":"1/1"}],"id":"row-tabella-match-deathmatch"}]
 
 ----
 

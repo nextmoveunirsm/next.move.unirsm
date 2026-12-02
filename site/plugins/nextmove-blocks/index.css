@@ -204,6 +204,49 @@
   white-space: nowrap;
 }
 
+/* Tabella Match Block Preview */
+.k-block-type-nm-match-grid {
+  padding: 12px;
+  background-color: #FFFFFF;
+  cursor: pointer;
+}
+
+.k-block-type-nm-match-grid-subtitle {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #9D00FF;
+  margin-bottom: 10px;
+  line-height: 1.1;
+}
+
+.k-block-type-nm-match-grid-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.k-block-type-nm-match-grid-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.k-block-type-nm-match-grid-date {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #9D00FF;
+}
+
+.k-block-type-nm-match-grid-box {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background-color: #D9D9D9;
+  background-size: cover;
+  background-position: center;
+  border-radius: 2px;
+}
+
 /* CTA Banner Block Preview */
 .k-block-type-nm-cta-banner {
   width: 100%;

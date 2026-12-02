@@ -146,6 +146,40 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "tabella-match": {
+      computed: {
+        subtitleText() {
+          return this.content.subtitle || "TABELLA MATCH";
+        },
+        previewItems() {
+          const items = Array.isArray(this.content.items) && this.content.items.length
+            ? this.content.items
+            : Array.from({ length: 4 }, () => ({ date: "02/12/2026", image: [] }));
+          return items;
+        }
+      },
+      methods: {
+        getImageUrl(item) {
+          const img = item.image && item.image[0];
+          return img ? img.url : null;
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-match-grid" @click="open">
+          <div class="k-block-type-nm-match-grid-subtitle">{{ subtitleText }}</div>
+          <div class="k-block-type-nm-match-grid-cols">
+            <div v-for="(item, idx) in previewItems" :key="idx" class="k-block-type-nm-match-grid-item">
+              <div class="k-block-type-nm-match-grid-date">{{ item.date || "02/12/2026" }}</div>
+              <div
+                class="k-block-type-nm-match-grid-box"
+                :style="getImageUrl(item) ? { backgroundImage: 'url(' + getImageUrl(item) + ')' } : {}"
+              />
+            </div>
+          </div>
+        </div>
+      `
+    },
+
     "cta-banner": {
       data() {
         return {

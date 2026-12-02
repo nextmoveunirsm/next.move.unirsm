@@ -1,0 +1,31 @@
+name: Blocco tabella match
+icon: grid
+preview: tabella-match
+fields:
+  subtitle:
+    label: Sottotitolo
+    type: text
+    default: TABELLA MATCH
+    required: true
+  items:
+    label: Match (4 colonne)
+    type: structure
+    columns:
+      date:
+        label: Data
+      image:
+        label: Immagine
+    fields:
+      date:
+        label: Data
+        type: text
+        default: 02/12/2026
+        placeholder: GG/MM/AAAA
+        required: true
+      image:
+        label: Immagine
+        type: files
+        multiple: false
+        uploads:
+          accept: image/*
+        help: Facoltativa. Se vuota viene mostrato il rettangolo grigio chiaro (#D9D9D9).

@@ -395,6 +395,7 @@ iframe {
 .layout-section:has(.block-striscia-viola),
 .layout-section:has(.block-testo-con-immagine),
 .layout-section:has(.block-classifica),
+.layout-section:has(.block-tabella-match),
 .layout-section:has(.block-cta-banner),
 .layout-section:has(.block-footer) {
   margin: 0;
@@ -406,6 +407,7 @@ iframe {
 .layout-section:has(.block-striscia-viola) .layout-grid,
 .layout-section:has(.block-testo-con-immagine) .layout-grid,
 .layout-section:has(.block-classifica) .layout-grid,
+.layout-section:has(.block-tabella-match) .layout-grid,
 .layout-section:has(.block-cta-banner) .layout-grid,
 .layout-section:has(.block-footer) .layout-grid {
   max-width: none;
@@ -417,6 +419,7 @@ iframe {
 .layout-section:has(.block-striscia-viola) .layout-column,
 .layout-section:has(.block-testo-con-immagine) .layout-column,
 .layout-section:has(.block-classifica) .layout-column,
+.layout-section:has(.block-tabella-match) .layout-column,
 .layout-section:has(.block-cta-banner) .layout-column,
 .layout-section:has(.block-footer) .layout-column {
   gap: 0;
@@ -426,6 +429,7 @@ iframe {
 .block-striscia-viola,
 .block-testo-con-immagine,
 .block-classifica,
+.block-tabella-match,
 .block-cta-banner,
 .block-footer {
   margin: 0;
@@ -572,6 +576,54 @@ iframe {
 
 .nm-classifica__row--head .nm-classifica__cell--player {
   text-align: left;
+}
+
+/* Custom Block: Blocco tabella match */
+.nm-match-grid {
+  padding: var(--page-margin);
+  background-color: var(--color-white);
+}
+
+.nm-match-grid__subtitle {
+  margin: 0 0 var(--page-margin);
+  color: var(--color-purple);
+}
+
+.nm-match-grid__cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--page-margin);
+  align-items: start;
+}
+
+.nm-match-grid__item {
+  display: flex;
+  flex-direction: column;
+  gap: 1.302vw;
+  min-width: 0;
+}
+
+.nm-match-grid__date {
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-variation-settings: "wdth" 112.5, "wght" 700, "slnt" 0;
+  font-size: var(--font-size-description);
+  line-height: 1.2;
+  color: var(--color-purple);
+}
+
+.nm-match-grid__box {
+  width: 100%;
+  height: 27vw;
+  background-color: var(--color-gray-light);
+  overflow: hidden;
+}
+
+.nm-match-grid__box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* Custom Block: Blocco CTA iscrizione */
