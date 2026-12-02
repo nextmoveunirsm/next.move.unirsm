@@ -394,7 +394,8 @@ iframe {
 .layout-section:has(.block-hero),
 .layout-section:has(.block-striscia-viola),
 .layout-section:has(.block-testo-con-immagine),
-.layout-section:has(.block-classifica) {
+.layout-section:has(.block-classifica),
+.layout-section:has(.block-cta-banner) {
   margin: 0;
   padding: 0;
 }
@@ -403,7 +404,8 @@ iframe {
 .layout-section:has(.block-hero) .layout-grid,
 .layout-section:has(.block-striscia-viola) .layout-grid,
 .layout-section:has(.block-testo-con-immagine) .layout-grid,
-.layout-section:has(.block-classifica) .layout-grid {
+.layout-section:has(.block-classifica) .layout-grid,
+.layout-section:has(.block-cta-banner) .layout-grid {
   max-width: none;
   gap: 0;
 }
@@ -412,14 +414,16 @@ iframe {
 .layout-section:has(.block-hero) .layout-column,
 .layout-section:has(.block-striscia-viola) .layout-column,
 .layout-section:has(.block-testo-con-immagine) .layout-column,
-.layout-section:has(.block-classifica) .layout-column {
+.layout-section:has(.block-classifica) .layout-column,
+.layout-section:has(.block-cta-banner) .layout-column {
   gap: 0;
 }
 
 .block-hero,
 .block-striscia-viola,
 .block-testo-con-immagine,
-.block-classifica {
+.block-classifica,
+.block-cta-banner {
   margin: 0;
   padding: 0;
 }
@@ -564,6 +568,98 @@ iframe {
 
 .nm-classifica__row--head .nm-classifica__cell--player {
   text-align: left;
+}
+
+/* Custom Block: Blocco CTA iscrizione */
+.nm-cta-banner {
+  position: relative;
+  width: 100%;
+  height: 76.25vw;
+  background-color: var(--color-gray-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--page-margin);
+  overflow: hidden;
+}
+
+.nm-cta-banner__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.nm-cta-banner__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--page-margin);
+  text-align: center;
+}
+
+.nm-cta-banner__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nm-cta-banner__logo-mask {
+  display: inline-block;
+  height: 5vw;
+  background-color: var(--color-green);
+  -webkit-mask-image: var(--logo-url);
+  mask-image: var(--logo-url);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.nm-cta-banner__logo-mask img {
+  height: 5vw;
+  width: auto;
+  opacity: 0;
+  display: block;
+}
+
+.nm-cta-banner__logo-fallback {
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-variation-settings: "wdth" 112.5, "wght" 600, "slnt" 0;
+  font-size: 5vw;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-green);
+}
+
+.nm-cta-banner__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-green);
+  color: var(--color-purple);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-variation-settings: "wdth" 100, "wght" 600, "slnt" 0;
+  font-size: clamp(14px, 1.15vw, 22px);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  padding: 1.1vw 2.2vw;
+  transition: transform 0.18s ease;
+}
+
+a.nm-cta-banner__button:hover {
+  transform: scale(1.02);
 }
 
 .nm-hero {

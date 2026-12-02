@@ -146,6 +146,56 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "cta-banner": {
+      data() {
+        return {
+          siteTitle: "NEXT MOVE",
+          logoUrl: null
+        };
+      },
+      async created() {
+        try {
+          const data = await this.$api.get("nextmove/header");
+          this.siteTitle = data.siteTitle || "NEXT MOVE";
+          this.logoUrl = data.logoUrl || null;
+        } catch (e) {
+          // fallback to defaults
+        }
+      },
+      computed: {
+        bgUrl() {
+          const img = this.content.image && this.content.image[0];
+          return img ? img.url : null;
+        },
+        buttonText() {
+          return this.content.buttonLabel || "ISCRIVITI AL PROSSIMO DEATHMATCH";
+        }
+      },
+      template: `
+        <div
+          class="k-block-type-nm-cta-banner"
+          :style="bgUrl ? { backgroundImage: 'url(' + bgUrl + ')' } : {}"
+          @click="open"
+        >
+          <div class="k-block-type-nm-cta-banner-inner">
+            <span
+              v-if="logoUrl"
+              class="k-block-type-nm-cta-banner-logo-mask"
+              :style="{ '--logo-url': 'url(' + logoUrl + ')' }"
+            >
+              <img :src="logoUrl" :alt="siteTitle" />
+            </span>
+            <span v-else class="k-block-type-nm-cta-banner-logo-fallback">
+              {{ siteTitle }}
+            </span>
+            <span class="k-block-type-nm-cta-banner-btn">
+              {{ buttonText }}
+            </span>
+          </div>
+        </div>
+      `
+    },
+
     button: {
       computed: {
         btnStyle() {

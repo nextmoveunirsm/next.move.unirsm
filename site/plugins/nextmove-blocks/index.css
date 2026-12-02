@@ -204,6 +204,68 @@
   white-space: nowrap;
 }
 
+/* CTA Banner Block Preview */
+.k-block-type-nm-cta-banner {
+  width: 100%;
+  aspect-ratio: 100 / 76.25;
+  max-height: 240px;
+  background-color: #D9D9D9;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.k-block-type-nm-cta-banner-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.k-block-type-nm-cta-banner-logo-mask {
+  display: inline-block;
+  height: 20px;
+  background-color: #C6FF00;
+  -webkit-mask-image: var(--logo-url);
+  mask-image: var(--logo-url);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.k-block-type-nm-cta-banner-logo-mask img {
+  height: 20px;
+  width: auto;
+  opacity: 0;
+  display: block;
+}
+
+.k-block-type-nm-cta-banner-logo-fallback {
+  color: #C6FF00;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.k-block-type-nm-cta-banner-btn {
+  display: inline-block;
+  background-color: #C6FF00;
+  color: #9D00FF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  text-align: center;
+}
+
 /* Button Block Preview */
 .k-block-type-nm-button {
   display: flex;

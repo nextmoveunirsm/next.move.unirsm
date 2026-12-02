@@ -1,0 +1,20 @@
+name: Blocco CTA iscrizione
+icon: star
+preview: cta-banner
+fields:
+  buttonLabel:
+    label: Testo pulsante
+    type: text
+    default: ISCRIVITI AL PROSSIMO DEATHMATCH
+    required: true
+  link:
+    label: Link pulsante
+    type: link
+    help: Facoltativo. Seleziona la pagina o URL di destinazione del pulsante.
+  image:
+    label: Immagine di sfondo
+    type: files
+    multiple: false
+    uploads:
+      accept: image/*
+    help: Facoltativa. Se vuota viene mostrato lo sfondo grigio chiaro (#D9D9D9).
