@@ -68,6 +68,32 @@
   white-space: nowrap;
 }
 
+/* Breadcrumb Block Preview */
+.k-block-type-nm-breadcrumb {
+  width: 100%;
+  background-color: #D9D9D9;
+  padding: 8px 12px;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.k-block-type-nm-breadcrumb-back,
+.k-block-type-nm-breadcrumb-arrow {
+  color: #FFFFFF;
+}
+
+.k-block-type-nm-breadcrumb-current {
+  background-color: #C6FF00;
+  color: #9D00FF;
+  padding: 2px 6px;
+}
+
 /* Hero Block Preview */
 .k-block-type-nm-hero {
   position: relative;

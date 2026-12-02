@@ -36,6 +36,7 @@ tabs:
               help: Facoltativo, utile per i link interni alla sezione.
         fieldsets:
           - header
+          - breadcrumb
           - hero
           - striscia-viola
           - testo-con-immagine

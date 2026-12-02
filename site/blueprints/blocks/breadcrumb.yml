@@ -1,0 +1,17 @@
+name: Blocco breadcrumb
+icon: angle-left
+preview: breadcrumb
+fields:
+  backLabel:
+    label: Testo pagina precedente
+    type: text
+    default: HOME
+    required: true
+  backLink:
+    label: Pagina precedente
+    type: link
+    help: Facoltativo. Se lasciato vuoto rimanda alla Homepage.
+  currentLabel:
+    label: Nome pagina corrente (facoltativo)
+    type: text
+    help: Se lasciato vuoto viene mostrato automaticamente il titolo della pagina in cui ti trovi.

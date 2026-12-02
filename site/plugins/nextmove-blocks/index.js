@@ -45,6 +45,24 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    breadcrumb: {
+      computed: {
+        backText() {
+          return this.content.backLabel || "HOME";
+        },
+        currentText() {
+          return this.content.currentLabel || (this.$panel && this.$panel.view && this.$panel.view.title) || "PAGINA CORRENTE";
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-breadcrumb" @click="open">
+          <span class="k-block-type-nm-breadcrumb-back">{{ backText }}</span>
+          <span class="k-block-type-nm-breadcrumb-arrow">→</span>
+          <span class="k-block-type-nm-breadcrumb-current">{{ currentText }}</span>
+        </div>
+      `
+    },
+
     hero: {
       computed: {
         imageUrl() {

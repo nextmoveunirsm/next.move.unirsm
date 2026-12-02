@@ -391,6 +391,7 @@ iframe {
 
 /* Custom Block: Hero / Apertura Pagina & Full-bleed Strips */
 .layout-section--hero,
+.layout-section:has(.block-breadcrumb),
 .layout-section:has(.block-hero),
 .layout-section:has(.block-striscia-viola),
 .layout-section:has(.block-testo-con-immagine),
@@ -403,7 +404,16 @@ iframe {
   padding: 0;
 }
 
+.layout-section:has(.block-breadcrumb) {
+  position: relative;
+  height: 0;
+  overflow: visible;
+  z-index: 20;
+  background-color: transparent;
+}
+
 .layout-section--hero .layout-grid,
+.layout-section:has(.block-breadcrumb) .layout-grid,
 .layout-section:has(.block-hero) .layout-grid,
 .layout-section:has(.block-striscia-viola) .layout-grid,
 .layout-section:has(.block-testo-con-immagine) .layout-grid,
@@ -417,6 +427,7 @@ iframe {
 }
 
 .layout-section--hero .layout-column,
+.layout-section:has(.block-breadcrumb) .layout-column,
 .layout-section:has(.block-hero) .layout-column,
 .layout-section:has(.block-striscia-viola) .layout-column,
 .layout-section:has(.block-testo-con-immagine) .layout-column,
@@ -428,6 +439,7 @@ iframe {
   gap: 0;
 }
 
+.block-breadcrumb,
 .block-hero,
 .block-striscia-viola,
 .block-testo-con-immagine,
@@ -438,6 +450,46 @@ iframe {
 .block-footer {
   margin: 0;
   padding: 0;
+}
+
+/* Custom Block: Blocco breadcrumb */
+.nm-breadcrumb {
+  position: absolute;
+  top: var(--page-margin);
+  left: var(--page-margin);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7vw;
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-variation-settings: "wdth" 100, "wght" 600, "slnt" 0;
+  font-size: clamp(14px, 1vw, 18px);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.nm-breadcrumb__back {
+  color: var(--color-white);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.nm-breadcrumb__back:hover {
+  color: var(--color-green);
+}
+
+.nm-breadcrumb__arrow {
+  color: var(--color-white);
+  font-family: var(--font-family);
+}
+
+.nm-breadcrumb__current {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--color-green);
+  color: var(--color-purple);
+  padding: 0.35em 0.7em;
 }
 
 .nm-purple-strip {
