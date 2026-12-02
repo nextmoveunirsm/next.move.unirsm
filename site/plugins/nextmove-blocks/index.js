@@ -361,7 +361,7 @@ panel.plugin("nextmove/blocks", {
                 image: [],
                 title: "Titolo evento",
                 detail: "Tipologia / Ospite",
-                date: "03/01/2027"
+                date: "11/02/2027"
               }));
         }
       },

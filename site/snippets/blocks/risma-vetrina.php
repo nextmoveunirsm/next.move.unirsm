@@ -12,7 +12,7 @@ if ($items->isNotEmpty()) {
       'image'  => $item->image()->toFile(),
       'title'  => $item->title()->or('Titolo evento')->value(),
       'detail' => $item->detail()->or('Tipologia / Ospite')->value(),
-      'date'   => $item->date()->or('03/01/2027')->value(),
+      'date'   => $item->date()->or('11/02/2027')->value(),
       'url'    => $item->link()->toUrl(),
     ];
   }
@@ -22,7 +22,7 @@ if ($items->isNotEmpty()) {
       'image'  => null,
       'title'  => 'Titolo evento',
       'detail' => 'Tipologia / Ospite',
-      'date'   => '03/01/2027',
+      'date'   => '11/02/2027',
       'url'    => null,
     ];
   }

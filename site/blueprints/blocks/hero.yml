@@ -11,7 +11,7 @@ fields:
   date:
     label: Data sotto al titolo (facoltativa)
     type: text
-    placeholder: es. 03/01/2027
+    placeholder: es. 11/02/2027
     help: Se inserita, appare subito sotto al titolo con la stessa dimensione e lo stesso font.
   titleColor:
     label: Colore titolo
