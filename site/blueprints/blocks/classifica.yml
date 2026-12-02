@@ -1,0 +1,106 @@
+name: Blocco classifica
+icon: list-numbers
+preview: classifica
+fields:
+  subtitle:
+    label: Sottotitolo
+    type: text
+    default: CLASSIFICA ULTIMO TORNEO
+    required: true
+  date:
+    label: Data
+    type: text
+    default: 02/12/2026
+    placeholder: GG/MM/AAAA
+  rows:
+    label: Righe classifica (10 giocatori)
+    type: structure
+    columns:
+      rank:
+        label: "#"
+        width: 1/12
+      player:
+        label: Player
+        width: 3/12
+      kill:
+        label: Kill
+        width: 2/12
+      death:
+        label: Death
+        width: 2/12
+      kd:
+        label: K/D
+        width: 2/12
+      win:
+        label: Win
+        width: 2/12
+    fields:
+      rank:
+        label: "#"
+        type: text
+        width: 1/4
+      player:
+        label: Player
+        type: text
+        default: nome player
+        width: 3/4
+      kill:
+        label: Kill
+        type: text
+        default: "00"
+        width: 1/4
+      death:
+        label: Death
+        type: text
+        default: "00"
+        width: 1/4
+      kd:
+        label: K/D
+        type: text
+        default: "0.00"
+        width: 1/4
+      bestScore:
+        label: Best Score
+        type: text
+        default: "000.000"
+        width: 1/4
+      meleKill:
+        label: Mele Kill
+        type: text
+        default: "00"
+        width: 1/4
+      avgLife:
+        label: Avg. Life
+        type: text
+        default: "00:00"
+        width: 1/4
+      streak:
+        label: Streak
+        type: text
+        default: "00"
+        width: 1/4
+      damage:
+        label: Damage
+        type: text
+        default: "00.000"
+        width: 1/4
+      acc:
+        label: Acc.
+        type: text
+        default: "00%"
+        width: 1/4
+      critAcc:
+        label: Crit. Acc
+        type: text
+        default: "00%"
+        width: 1/4
+      weapon:
+        label: Weapon
+        type: text
+        default: AK-47
+        width: 1/4
+      win:
+        label: Win
+        type: text
+        default: "0"
+        width: 1/4

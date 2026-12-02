@@ -99,6 +99,53 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "classifica": {
+      computed: {
+        subtitleText() {
+          return this.content.subtitle || "CLASSIFICA ULTIMO TORNEO";
+        },
+        dateText() {
+          return this.content.date || "02/12/2026";
+        },
+        previewRows() {
+          const rows = Array.isArray(this.content.rows) && this.content.rows.length
+            ? this.content.rows
+            : Array.from({ length: 10 }, (_, idx) => ({
+                rank: String(idx + 1),
+                player: "nome player",
+                kill: "00",
+                death: "00",
+                kd: "0.00",
+                win: "0"
+              }));
+          return rows;
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-classifica" @click="open">
+          <div class="k-block-type-nm-classifica-head">
+            <div class="k-block-type-nm-classifica-subtitle">{{ subtitleText }}</div>
+            <div class="k-block-type-nm-classifica-date">{{ dateText }}</div>
+          </div>
+          <div class="k-block-type-nm-classifica-rows">
+            <div
+              v-for="(row, idx) in previewRows"
+              :key="idx"
+              class="k-block-type-nm-classifica-row"
+              :class="idx < 3 ? 'is-top' : 'is-rest'"
+            >
+              <span class="is-rank">{{ row.rank || (idx + 1) }}</span>
+              <span class="is-player">{{ row.player || "nome player" }}</span>
+              <span>{{ row.kill || "00" }}</span>
+              <span>{{ row.death || "00" }}</span>
+              <span>{{ row.kd || "0.00" }}</span>
+              <span>{{ row.win || "0" }}</span>
+            </div>
+          </div>
+        </div>
+      `
+    },
+
     button: {
       computed: {
         btnStyle() {

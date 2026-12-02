@@ -145,6 +145,65 @@
   border-radius: 2px;
 }
 
+/* Classifica Block Preview */
+.k-block-type-nm-classifica {
+  padding: 12px;
+  background-color: #FFFFFF;
+  cursor: pointer;
+}
+
+.k-block-type-nm-classifica-head {
+  margin-bottom: 8px;
+}
+
+.k-block-type-nm-classifica-subtitle {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #000000;
+  line-height: 1.15;
+}
+
+.k-block-type-nm-classifica-date {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #000000;
+}
+
+.k-block-type-nm-classifica-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.k-block-type-nm-classifica-row {
+  display: grid;
+  grid-template-columns: 18px 1fr repeat(4, 28px);
+  gap: 4px;
+  padding: 4px 6px;
+  font-size: 0.68rem;
+  color: #000000;
+  align-items: center;
+}
+
+.k-block-type-nm-classifica-row.is-top {
+  background-color: rgba(157, 0, 255, 0.5);
+}
+
+.k-block-type-nm-classifica-row.is-rest {
+  background-color: rgba(157, 0, 255, 0.2);
+}
+
+.k-block-type-nm-classifica-row .is-rank {
+  font-weight: 700;
+}
+
+.k-block-type-nm-classifica-row .is-player {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Button Block Preview */
 .k-block-type-nm-button {
   display: flex;
