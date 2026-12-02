@@ -2,7 +2,7 @@ Title: DEATHMATCH
 
 ----
 
-Layout: [{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{},"id":"header-deathmatch","isHidden":false,"type":"header"}],"id":"col-header-deathmatch","width":"1/1"}],"id":"row-header-deathmatch"}]
+Layout: [{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{},"id":"header-deathmatch","isHidden":false,"type":"header"}],"id":"col-header-deathmatch","width":"1/1"}],"id":"row-header-deathmatch"},{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{"image":[],"title":"DEATHMATCH"},"id":"hero-deathmatch","isHidden":false,"type":"hero"}],"id":"col-hero-deathmatch","width":"1/1"}],"id":"row-hero-deathmatch"}]
 
 ----
 
