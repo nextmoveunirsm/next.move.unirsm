@@ -7,14 +7,22 @@
       const availableWidth = title.clientWidth;
       if (!availableWidth) return;
 
-      // Measure at a clean reference size, then scale proportionally to fill 100% width
+      const originalText = span.textContent;
       title.style.fontSize = '100px';
-      const measuredWidth = span.getBoundingClientRect().width;
-      if (measuredWidth > 0) {
-        const fittedSize = (availableWidth / measuredWidth) * 100;
-        title.style.fontSize = `${fittedSize}px`;
-        document.documentElement.style.setProperty('--hero-title-size', `${fittedSize}px`);
-      }
+
+      // Reference size based on "DEATHMATCH" filling 100% of available width
+      span.textContent = 'DEATHMATCH';
+      const refWidth = span.getBoundingClientRect().width;
+      const refSize = refWidth > 0 ? (availableWidth / refWidth) * 100 : 100;
+
+      // Restore actual title and prevent overflow for longer words
+      span.textContent = originalText;
+      const actualWidth = span.getBoundingClientRect().width;
+      const maxFitSize = actualWidth > 0 ? (availableWidth / actualWidth) * 100 : refSize;
+
+      const fittedSize = Math.min(refSize, maxFitSize);
+      title.style.fontSize = `${fittedSize}px`;
+      document.documentElement.style.setProperty('--hero-title-size', `${refSize}px`);
     });
   }
 
