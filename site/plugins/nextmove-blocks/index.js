@@ -131,6 +131,10 @@ panel.plugin("nextmove/blocks", {
         dateText() {
           return this.content.date || "02/12/2026";
         },
+        topCount() {
+          const n = Number(this.content.topRows);
+          return Number.isFinite(n) && this.content.topRows !== "" && this.content.topRows !== undefined ? n : 3;
+        },
         previewRows() {
           const rows = Array.isArray(this.content.rows) && this.content.rows.length
             ? this.content.rows
@@ -162,7 +166,7 @@ panel.plugin("nextmove/blocks", {
               v-for="(row, idx) in previewRows"
               :key="idx"
               class="k-block-type-nm-classifica-row"
-              :class="idx < 3 ? 'is-top' : 'is-rest'"
+              :class="idx < topCount ? 'is-top' : 'is-rest'"
             >
               <span class="is-rank">{{ row.rank || (idx + 1) }}</span>
               <span class="is-player">{{ row.player || "nome player" }}</span>

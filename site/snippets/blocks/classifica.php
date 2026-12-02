@@ -1,6 +1,7 @@
 <?php
 $subtitle = $block->subtitle()->or('CLASSIFICA ULTIMO TORNEO');
 $date = $block->date()->or('02/12/2026');
+$topRows = $block->topRows()->isNotEmpty() ? $block->topRows()->toInt() : 3;
 $ctaLabel = $block->ctaLabel();
 $ctaUrl = $block->ctaLink()->toUrl();
 $rows = $block->rows()->toStructure();
@@ -93,7 +94,7 @@ if ($rows->isNotEmpty()) {
 
       <?php foreach ($items as $index => $item): ?>
         <div
-          class="nm-classifica__row <?= $index < 3 ? 'nm-classifica__row--top' : 'nm-classifica__row--rest' ?>"
+          class="nm-classifica__row <?= $index < $topRows ? 'nm-classifica__row--top' : 'nm-classifica__row--rest' ?>"
           role="row"
         >
           <div class="nm-classifica__cell nm-classifica__cell--rank" role="cell"><?= esc($item['rank']) ?></div>

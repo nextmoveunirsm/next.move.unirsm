@@ -12,6 +12,13 @@ fields:
     type: text
     default: 02/12/2026
     placeholder: GG/MM/AAAA
+    width: 1/2
+  topRows:
+    label: Righe evidenziate in viola 50% (es. 3 o 6)
+    type: number
+    default: 3
+    min: 0
+    width: 1/2
   ctaLabel:
     label: Pulsante Scopri di più (facoltativo)
     type: text
