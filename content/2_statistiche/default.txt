@@ -2,7 +2,7 @@ Title: STATISTICHE
 
 ----
 
-Layout: [{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{},"id":"header-statistiche","isHidden":false,"type":"header"}],"id":"col-header-statistiche","width":"1/1"}],"id":"row-header-statistiche"},{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{"items":[{"image":[]},{"image":[]},{"image":[]},{"image":[]}],"subtitle":"STATISTICHE"},"id":"griglia-box-statistiche","isHidden":false,"type":"griglia-box"}],"id":"col-griglia-box-statistiche","width":"1/1"}],"id":"row-griglia-box-statistiche"}]
+Layout: [{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{},"id":"header-statistiche","isHidden":false,"type":"header"}],"id":"col-header-statistiche","width":"1/1"}],"id":"row-header-statistiche"},{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{"items":[{"caption":"Player con più kill","image":[],"title":"BABA YAGA"},{"caption":"Player con più kill","image":[],"title":"BABA YAGA"},{"caption":"Player con più kill","image":[],"title":"BABA YAGA"},{"caption":"Player con più kill","image":[],"title":"BABA YAGA"}],"subtitle":"RICONOSCIMENTI"},"id":"griglia-box-statistiche","isHidden":false,"type":"griglia-box"}],"id":"col-griglia-box-statistiche","width":"1/1"}],"id":"row-griglia-box-statistiche"}]
 
 ----
 

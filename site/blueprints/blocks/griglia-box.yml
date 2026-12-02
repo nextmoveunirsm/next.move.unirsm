@@ -1,18 +1,20 @@
-name: Blocco griglia 4 box
-icon: grid
+name: Blocco riconoscimenti (4 box)
+icon: award
 preview: griglia-box
 fields:
   subtitle:
     label: Sottotitolo
     type: text
-    default: STATISTICHE
+    default: RICONOSCIMENTI
     required: true
   items:
-    label: Box (4 colonne)
+    label: Riconoscimenti (4 colonne)
     type: structure
     columns:
-      image:
-        label: Immagine
+      title:
+        label: Titolo
+      caption:
+        label: Descrizione breve
     fields:
       image:
         label: Immagine (facoltativa)
@@ -20,4 +22,12 @@ fields:
         multiple: false
         uploads:
           accept: image/*
-        help: Se vuota viene mostrato il rettangolo grigio chiaro (#D9D9D9).
+        help: Se vuota viene mostrato il rettangolo grigio chiaro (#D9D9D9) dentro al box verde.
+      title:
+        label: Titolo nero (es. BABA YAGA)
+        type: text
+        default: BABA YAGA
+      caption:
+        label: Sottotitolo viola (1 riga, es. Player con più kill)
+        type: text
+        default: Player con più kill

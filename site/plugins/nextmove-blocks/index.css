@@ -368,6 +368,41 @@
   color: #FFFFFF;
 }
 
+/* Award Cards (Riconoscimenti) Preview */
+.k-block-type-nm-award-box {
+  background-color: #C6FF00;
+  padding: 6px;
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  aspect-ratio: 3 / 4;
+}
+
+.k-block-type-nm-award-media {
+  width: 100%;
+  flex: 1 1 auto;
+  background-color: #D9D9D9;
+  background-size: cover;
+  background-position: center;
+}
+
+.k-block-type-nm-award-title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #000000;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+.k-block-type-nm-award-caption {
+  font-size: 0.52rem;
+  color: #9D00FF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* Four Columns Text Block Preview */
 .k-block-type-nm-four-cols {
   padding: 12px;

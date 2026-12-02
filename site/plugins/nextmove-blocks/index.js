@@ -233,12 +233,12 @@ panel.plugin("nextmove/blocks", {
     "griglia-box": {
       computed: {
         subtitleText() {
-          return this.content.subtitle || "STATISTICHE";
+          return this.content.subtitle || "RICONOSCIMENTI";
         },
         previewItems() {
           return Array.isArray(this.content.items) && this.content.items.length
             ? this.content.items
-            : Array.from({ length: 4 }, () => ({ image: [] }));
+            : Array.from({ length: 4 }, () => ({ image: [], title: "BABA YAGA", caption: "Player con più kill" }));
         }
       },
       methods: {
@@ -251,11 +251,13 @@ panel.plugin("nextmove/blocks", {
         <div class="k-block-type-nm-match-grid" @click="open">
           <div class="k-block-type-nm-match-grid-subtitle">{{ subtitleText }}</div>
           <div class="k-block-type-nm-match-grid-cols">
-            <div v-for="(item, idx) in previewItems" :key="idx" class="k-block-type-nm-match-grid-item">
+            <div v-for="(item, idx) in previewItems" :key="idx" class="k-block-type-nm-award-box">
               <div
-                class="k-block-type-nm-match-grid-box"
+                class="k-block-type-nm-award-media"
                 :style="getImageUrl(item) ? { backgroundImage: 'url(' + getImageUrl(item) + ')' } : {}"
               />
+              <div class="k-block-type-nm-award-title">{{ item.title || "BABA YAGA" }}</div>
+              <div class="k-block-type-nm-award-caption">{{ item.caption || "Player con più kill" }}</div>
             </div>
           </div>
         </div>
