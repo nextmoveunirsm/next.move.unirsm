@@ -1,0 +1,52 @@
+name: Blocco vetrina eventi (4 poster)
+icon: images
+preview: risma-vetrina
+fields:
+  heading:
+    label: Titolo sezione (B Semibold nero)
+    type: text
+    default: EVENTI
+    required: true
+    width: 1/2
+  background:
+    label: Colore di sfondo
+    type: select
+    default: purple-light
+    width: 1/2
+    options:
+      purple-light: Viola chiaro (#9D00FF 20%)
+      green-light: Verde chiaro (#C6FF00 20%)
+      white: Bianco (#FFFFFF)
+  items:
+    label: Elementi (4 colonne)
+    type: structure
+    columns:
+      title:
+        label: Titolo
+      detail:
+        label: Dettaglio
+      date:
+        label: Data / Nota viola
+    fields:
+      image:
+        label: Immagine / Poster (facoltativa)
+        type: files
+        multiple: false
+        uploads:
+          accept: image/*
+      title:
+        label: Riga 1 — Titolo (grassetto nero)
+        type: text
+        default: Titolo evento
+        required: true
+      detail:
+        label: Riga 2 — Specifiche (nero)
+        type: text
+        default: Tipologia / Ospite
+      date:
+        label: Riga 3 — Data o prezzo (viola)
+        type: text
+        default: 03/01/2027
+      link:
+        label: Link (facoltativo)
+        type: link

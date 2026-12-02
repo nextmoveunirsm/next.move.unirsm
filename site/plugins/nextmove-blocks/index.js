@@ -346,6 +346,49 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "risma-vetrina": {
+      computed: {
+        headingText() {
+          return this.content.heading || "EVENTI";
+        },
+        bgClass() {
+          return "is-" + (this.content.background || "purple-light");
+        },
+        previewCards() {
+          return Array.isArray(this.content.items) && this.content.items.length
+            ? this.content.items
+            : Array.from({ length: 4 }, () => ({
+                image: [],
+                title: "Titolo evento",
+                detail: "Tipologia / Ospite",
+                date: "03/01/2027"
+              }));
+        }
+      },
+      methods: {
+        getImageUrl(item) {
+          const img = item.image && item.image[0];
+          return img ? img.url : null;
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-vetrina" :class="bgClass" @click="open">
+          <div class="k-block-type-nm-vetrina-heading">{{ headingText }}</div>
+          <div class="k-block-type-nm-vetrina-grid">
+            <div v-for="(card, idx) in previewCards" :key="idx" class="k-block-type-nm-vetrina-card">
+              <div
+                class="k-block-type-nm-vetrina-poster"
+                :style="getImageUrl(card) ? { backgroundImage: 'url(' + getImageUrl(card) + ')' } : {}"
+              />
+              <div class="k-block-type-nm-vetrina-title">{{ card.title || "Titolo evento" }}</div>
+              <div v-if="card.detail" class="k-block-type-nm-vetrina-detail">{{ card.detail }}</div>
+              <div v-if="card.date" class="k-block-type-nm-vetrina-date">{{ card.date }}</div>
+            </div>
+          </div>
+        </div>
+      `
+    },
+
     "colonne-testo": {
       computed: {
         previewCols() {

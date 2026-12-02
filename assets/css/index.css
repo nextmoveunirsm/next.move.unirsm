@@ -401,6 +401,7 @@ iframe {
 .layout-section:has(.block-griglia-box),
 .layout-section:has(.block-archivio-tornei),
 .layout-section:has(.block-risma-griglia),
+.layout-section:has(.block-risma-vetrina),
 .layout-section:has(.block-colonne-testo),
 .layout-section:has(.block-cta-banner),
 .layout-section:has(.block-footer) {
@@ -435,6 +436,7 @@ iframe {
 .layout-section:has(.block-griglia-box) .layout-grid,
 .layout-section:has(.block-archivio-tornei) .layout-grid,
 .layout-section:has(.block-risma-griglia) .layout-grid,
+.layout-section:has(.block-risma-vetrina) .layout-grid,
 .layout-section:has(.block-colonne-testo) .layout-grid,
 .layout-section:has(.block-cta-banner) .layout-grid,
 .layout-section:has(.block-footer) .layout-grid {
@@ -453,6 +455,7 @@ iframe {
 .layout-section:has(.block-griglia-box) .layout-column,
 .layout-section:has(.block-archivio-tornei) .layout-column,
 .layout-section:has(.block-risma-griglia) .layout-column,
+.layout-section:has(.block-risma-vetrina) .layout-column,
 .layout-section:has(.block-colonne-testo) .layout-column,
 .layout-section:has(.block-cta-banner) .layout-column,
 .layout-section:has(.block-footer) .layout-column {
@@ -469,6 +472,7 @@ iframe {
 .block-griglia-box,
 .block-archivio-tornei,
 .block-risma-griglia,
+.block-risma-vetrina,
 .block-colonne-testo,
 .block-cta-banner,
 .block-footer {
@@ -1070,6 +1074,92 @@ a.nm-archive-grid__tile:hover {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* Custom Block: Blocco vetrina eventi (4 poster) */
+.nm-vetrina {
+  width: 100%;
+  padding: var(--page-margin);
+  background-color: var(--color-purple-light);
+}
+
+.nm-vetrina--green-light {
+  background-color: var(--color-green-light);
+}
+
+.nm-vetrina--white {
+  background-color: var(--color-white);
+}
+
+.nm-vetrina__heading {
+  margin: 0 0 var(--page-margin);
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-variation-settings: "wdth" 112.5, "wght" 600, "slnt" 0;
+  font-size: var(--font-size-subtitle);
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: var(--color-black);
+}
+
+.nm-vetrina__grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 17.7vw);
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--page-margin);
+}
+
+.nm-vetrina__card {
+  display: flex;
+  flex-direction: column;
+  width: 17.7vw;
+  text-decoration: none;
+  color: var(--color-black);
+}
+
+.nm-vetrina__poster {
+  width: 100%;
+  height: 30.5vw;
+  background-color: var(--color-gray-light);
+  overflow: hidden;
+}
+
+.nm-vetrina__poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nm-vetrina__info {
+  margin-top: 0.7vw;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family);
+  font-size: var(--font-size-description);
+  line-height: 1.3;
+  letter-spacing: var(--letter-spacing-description);
+}
+
+.nm-vetrina__title {
+  font-weight: 500;
+  font-variation-settings: "wdth" 100, "wght" 500, "slnt" 0;
+  color: var(--color-black);
+}
+
+.nm-vetrina__detail {
+  font-weight: 400;
+  font-variation-settings: "wdth" 100, "wght" 400, "slnt" 0;
+  color: var(--color-black);
+}
+
+.nm-vetrina__date {
+  margin-top: 0.55em;
+  font-weight: 400;
+  font-variation-settings: "wdth" 100, "wght" 400, "slnt" 0;
+  color: var(--color-purple);
 }
 
 /* Custom Block: Blocco CTA iscrizione */
