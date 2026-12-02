@@ -604,7 +604,7 @@ iframe {
 /* Custom Block: Blocco scopri di più */
 .nm-scopri-btn {
   display: inline-flex;
-  align-items: stretch;
+  align-items: center;
   background-color: var(--color-purple);
   color: var(--color-white);
   text-decoration: none;
@@ -615,8 +615,8 @@ iframe {
   font-size: clamp(13px, 1vw, 18px);
   line-height: 1;
   letter-spacing: 0.02em;
-  padding: 4px;
-  gap: 4px;
+  padding: 0.45em 0.55em 0.45em 0.9em;
+  gap: 0.65em;
   flex-shrink: 0;
   transition: opacity 0.18s ease;
 }
@@ -628,7 +628,6 @@ a.nm-scopri-btn:hover {
 .nm-scopri-btn__label {
   display: inline-flex;
   align-items: center;
-  padding: 0.55em 0.9em;
   color: var(--color-white);
 }
 
@@ -639,7 +638,8 @@ a.nm-scopri-btn:hover {
   background-color: var(--color-white);
   color: var(--color-purple);
   font-family: var(--font-family);
-  padding: 0.55em 0.7em;
+  font-size: 0.85em;
+  padding: 0.25em 0.38em;
 }
 
 .nm-classifica__date {
