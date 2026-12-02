@@ -2,7 +2,7 @@ Title: RISMA
 
 ----
 
-Text: 
+Layout: [{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{},"id":"header-risma","isHidden":false,"type":"header"}],"id":"col-header-risma","width":"1/1"}],"id":"row-header-risma"},{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{"backLabel":"HOME","backLink":"","currentLabel":""},"id":"breadcrumb-risma","isHidden":false,"type":"breadcrumb"}],"id":"col-breadcrumb-risma","width":"1/1"}],"id":"row-breadcrumb-risma"},{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{},"id":"striscia-viola-gradiente-risma","isHidden":false,"type":"striscia-viola-gradiente"}],"id":"col-striscia-viola-gradiente-risma","width":"1/1"}],"id":"row-striscia-viola-gradiente-risma"},{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{"date":"","image":[],"title":"RISMA","titleColor":"purple"},"id":"hero-risma","isHidden":false,"type":"hero"}],"id":"col-hero-risma","width":"1/1"}],"id":"row-hero-risma"},{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{},"id":"striscia-viola-hero-risma","isHidden":false,"type":"striscia-viola"}],"id":"col-striscia-viola-hero-risma","width":"1/1"}],"id":"row-striscia-viola-hero-risma"}]
 
 ----
 

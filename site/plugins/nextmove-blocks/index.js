@@ -87,12 +87,15 @@ panel.plugin("nextmove/blocks", {
         },
         dateText() {
           return this.content.date || "";
+        },
+        titleColorClass() {
+          return "is-title-" + (this.content.titleColor || "white");
         }
       },
       template: `
         <div
           class="k-block-type-nm-hero"
-          :class="{ 'is-has-image': !!imageUrl }"
+          :class="[{ 'is-has-image': !!imageUrl }, titleColorClass]"
           :style="imageUrl ? { backgroundImage: 'url(' + imageUrl + ')' } : {}"
           @click="open"
         >

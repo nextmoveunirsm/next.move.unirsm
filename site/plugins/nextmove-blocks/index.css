@@ -149,6 +149,18 @@
   text-transform: uppercase;
 }
 
+.k-block-type-nm-hero.is-title-purple .k-block-type-nm-hero-title {
+  color: #9D00FF;
+}
+
+.k-block-type-nm-hero.is-title-green .k-block-type-nm-hero-title {
+  color: #C6FF00;
+}
+
+.k-block-type-nm-hero.is-title-black .k-block-type-nm-hero-title {
+  color: #000000;
+}
+
 /* Purple Strip Block Preview */
 .k-block-type-nm-purple-strip {
   width: 100%;

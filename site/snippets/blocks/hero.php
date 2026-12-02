@@ -2,8 +2,9 @@
 $image = $block->image()->toFile();
 $title = $block->title();
 $date = $block->date();
+$titleColor = $block->titleColor()->or('white')->value();
 ?>
-<div class="nm-hero<?= $image ? ' nm-hero--has-image' : '' ?>">
+<div class="nm-hero nm-hero--title-<?= esc($titleColor, 'attr') ?><?= $image ? ' nm-hero--has-image' : '' ?>">
   <?php if ($image): ?>
     <img class="nm-hero__image" src="<?= $image->url() ?>" alt="<?= $image->alt()->or($title)->esc() ?>">
   <?php endif ?>

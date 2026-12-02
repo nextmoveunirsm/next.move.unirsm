@@ -1293,6 +1293,21 @@ a.nm-cta-banner__button:hover {
   white-space: nowrap;
 }
 
+.nm-hero--title-purple .nm-hero__title,
+.nm-hero--title-purple .nm-hero__date {
+  color: var(--color-purple);
+}
+
+.nm-hero--title-green .nm-hero__title,
+.nm-hero--title-green .nm-hero__date {
+  color: var(--color-green);
+}
+
+.nm-hero--title-black .nm-hero__title,
+.nm-hero--title-black .nm-hero__date {
+  color: var(--color-black);
+}
+
 /* Custom Block: Button */
 .block-button-wrap {
   display: flex;

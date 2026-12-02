@@ -13,6 +13,15 @@ fields:
     type: text
     placeholder: es. 03/01/2027
     help: Se inserita, appare subito sotto al titolo con la stessa dimensione e lo stesso font.
+  titleColor:
+    label: Colore titolo
+    type: select
+    default: white
+    options:
+      white: Bianco (#FFFFFF)
+      purple: Viola (#9D00FF)
+      green: Verde (#C6FF00)
+      black: Nero (#000000)
   image:
     label: Immagine di sfondo
     type: files
