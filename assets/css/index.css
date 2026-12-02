@@ -642,18 +642,14 @@ iframe {
 }
 
 a.nm-scopri-btn:hover {
-  background-color: rgba(157, 0, 255, 0.5);
-}
-
-a.nm-scopri-btn:active {
   background-color: var(--color-green);
 }
 
-a.nm-scopri-btn:active .nm-scopri-btn__label {
+a.nm-scopri-btn:hover .nm-scopri-btn__label {
   color: var(--color-purple);
 }
 
-a.nm-scopri-btn:active .nm-scopri-btn__arrow {
+a.nm-scopri-btn:hover .nm-scopri-btn__arrow {
   background-color: var(--color-purple);
   color: var(--color-green);
 }
@@ -674,6 +670,7 @@ a.nm-scopri-btn:active .nm-scopri-btn__arrow {
   font-family: var(--font-family);
   font-size: 0.85em;
   padding: 0.25em 0.38em;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 .nm-classifica__date {
