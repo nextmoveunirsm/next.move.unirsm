@@ -3,14 +3,24 @@ icon: angle-left
 preview: breadcrumb
 fields:
   backLabel:
-    label: Testo pagina precedente
+    label: Primo livello (es. HOME)
     type: text
     default: HOME
     required: true
+    width: 1/2
   backLink:
-    label: Pagina precedente
+    label: Link primo livello
     type: link
     help: Facoltativo. Se lasciato vuoto rimanda alla Homepage.
+    width: 1/2
+  middleLabel:
+    label: Secondo livello (facoltativo, es. TORNEI PASSATI)
+    type: text
+    width: 1/2
+  middleLink:
+    label: Link secondo livello
+    type: link
+    width: 1/2
   currentLabel:
     label: Nome pagina corrente (facoltativo)
     type: text

@@ -50,6 +50,9 @@ panel.plugin("nextmove/blocks", {
         backText() {
           return this.content.backLabel || "HOME";
         },
+        middleText() {
+          return this.content.middleLabel || "";
+        },
         currentText() {
           return this.content.currentLabel || (this.$panel && this.$panel.view && this.$panel.view.title) || "PAGINA CORRENTE";
         }
@@ -58,6 +61,10 @@ panel.plugin("nextmove/blocks", {
         <div class="k-block-type-nm-breadcrumb" @click="open">
           <span class="k-block-type-nm-breadcrumb-back">{{ backText }}</span>
           <span class="k-block-type-nm-breadcrumb-arrow">→</span>
+          <template v-if="middleText">
+            <span class="k-block-type-nm-breadcrumb-back">{{ middleText }}</span>
+            <span class="k-block-type-nm-breadcrumb-arrow">→</span>
+          </template>
           <span class="k-block-type-nm-breadcrumb-current">{{ currentText }}</span>
         </div>
       `

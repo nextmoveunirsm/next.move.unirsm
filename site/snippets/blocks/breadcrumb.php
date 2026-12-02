@@ -1,6 +1,8 @@
 <?php
 $backLabel = $block->backLabel()->or('HOME');
 $backUrl = $block->backLink()->toUrl() ?: $site->url();
+$middleLabel = $block->middleLabel();
+$middleUrl = $block->middleLink()->toUrl();
 $currentLabel = $block->currentLabel()->isNotEmpty()
   ? $block->currentLabel()
   : $page->title();
@@ -10,6 +12,16 @@ $currentLabel = $block->currentLabel()->isNotEmpty()
     <?= $backLabel->esc() ?>
   </a>
   <span class="nm-breadcrumb__arrow" aria-hidden="true">→</span>
+  <?php if ($middleLabel->isNotEmpty()): ?>
+    <?php if ($middleUrl): ?>
+      <a class="nm-breadcrumb__back" href="<?= esc($middleUrl, 'attr') ?>">
+        <?= $middleLabel->esc() ?>
+      </a>
+    <?php else: ?>
+      <span class="nm-breadcrumb__back"><?= $middleLabel->esc() ?></span>
+    <?php endif ?>
+    <span class="nm-breadcrumb__arrow" aria-hidden="true">→</span>
+  <?php endif ?>
   <span class="nm-breadcrumb__current" aria-current="page">
     <?= $currentLabel->esc() ?>
   </span>
