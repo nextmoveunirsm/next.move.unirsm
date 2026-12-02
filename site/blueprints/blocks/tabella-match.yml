@@ -23,11 +23,19 @@ fields:
         placeholder: GG/MM
         required: true
       heading:
-        label: Titolo interno (B Bold grigio scuro)
+        label: Titolo interno (B Bold)
         type: text
       text:
-        label: Testo interno (default nero)
+        label: Testo interno (usa **parola** per il grassetto)
         type: textarea
+      theme:
+        label: Stile colore
+        type: select
+        default: gray
+        options:
+          gray: Grigio (data e titolo grigio scuro, box grigio chiaro, testo nero)
+          green: Verde (data e titolo viola, box verde, testo nero)
+          purple: Viola (data viola, box viola, titolo verde, testo bianco)
       image:
         label: Immagine di sfondo (facoltativa)
         type: files

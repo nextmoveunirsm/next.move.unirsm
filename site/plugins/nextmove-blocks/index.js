@@ -162,20 +162,33 @@ panel.plugin("nextmove/blocks", {
         getImageUrl(item) {
           const img = item.image && item.image[0];
           return img ? img.url : null;
+        },
+        formatText(text) {
+          if (!text) return "";
+          return text
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
         }
       },
       template: `
         <div class="k-block-type-nm-match-grid" @click="open">
           <div class="k-block-type-nm-match-grid-subtitle">{{ subtitleText }}</div>
           <div class="k-block-type-nm-match-grid-cols">
-            <div v-for="(item, idx) in previewItems" :key="idx" class="k-block-type-nm-match-grid-item">
+            <div
+              v-for="(item, idx) in previewItems"
+              :key="idx"
+              class="k-block-type-nm-match-grid-item"
+              :class="'is-' + (item.theme || 'gray')"
+            >
               <div class="k-block-type-nm-match-grid-date">{{ item.date || "17/12" }}</div>
               <div
                 class="k-block-type-nm-match-grid-box"
                 :style="getImageUrl(item) ? { backgroundImage: 'url(' + getImageUrl(item) + ')' } : {}"
               >
                 <div v-if="item.heading" class="k-block-type-nm-match-grid-heading">{{ item.heading }}</div>
-                <div v-if="item.text" class="k-block-type-nm-match-grid-text">{{ item.text }}</div>
+                <div v-if="item.text" class="k-block-type-nm-match-grid-text" v-html="formatText(item.text)" />
               </div>
             </div>
           </div>

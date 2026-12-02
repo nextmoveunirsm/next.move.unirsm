@@ -235,7 +235,7 @@
 .k-block-type-nm-match-grid-date {
   font-size: 0.65rem;
   font-weight: 700;
-  color: #9D00FF;
+  color: #606060;
 }
 
 .k-block-type-nm-match-grid-box {
@@ -267,6 +267,31 @@
   -webkit-line-clamp: 5;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.k-block-type-nm-match-grid-item.is-green .k-block-type-nm-match-grid-date,
+.k-block-type-nm-match-grid-item.is-green .k-block-type-nm-match-grid-heading {
+  color: #9D00FF;
+}
+
+.k-block-type-nm-match-grid-item.is-green .k-block-type-nm-match-grid-box {
+  background-color: #C6FF00;
+}
+
+.k-block-type-nm-match-grid-item.is-purple .k-block-type-nm-match-grid-date {
+  color: #9D00FF;
+}
+
+.k-block-type-nm-match-grid-item.is-purple .k-block-type-nm-match-grid-box {
+  background-color: #9D00FF;
+}
+
+.k-block-type-nm-match-grid-item.is-purple .k-block-type-nm-match-grid-heading {
+  color: #C6FF00;
+}
+
+.k-block-type-nm-match-grid-item.is-purple .k-block-type-nm-match-grid-text {
+  color: #FFFFFF;
 }
 
 /* CTA Banner Block Preview */
