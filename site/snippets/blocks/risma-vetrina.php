@@ -1,6 +1,8 @@
 <?php
-$heading = $block->heading()->or('EVENTI');
+$heading = $block->heading()->or('Eventi');
 $bg = $block->background()->or('purple-light')->value();
+$ctaLabel = $block->ctaLabel();
+$ctaUrl = $block->ctaLink()->toUrl();
 $items = $block->items()->toStructure();
 
 $cards = [];
@@ -27,16 +29,37 @@ if ($items->isNotEmpty()) {
 }
 ?>
 <div class="nm-vetrina nm-vetrina--<?= esc($bg, 'attr') ?>">
-  <h3 class="nm-vetrina__heading"><?= $heading->esc() ?></h3>
+  <div class="nm-vetrina__header">
+    <h3 class="nm-vetrina__heading"><?= $heading->esc() ?></h3>
+
+    <?php if ($ctaLabel->isNotEmpty()): ?>
+      <?php if ($ctaUrl): ?>
+        <a class="nm-scopri-btn" href="<?= esc($ctaUrl, 'attr') ?>">
+          <span class="nm-scopri-btn__label"><?= $ctaLabel->esc() ?></span>
+          <span class="nm-scopri-btn__arrow" aria-hidden="true">→</span>
+        </a>
+      <?php else: ?>
+        <span class="nm-scopri-btn">
+          <span class="nm-scopri-btn__label"><?= $ctaLabel->esc() ?></span>
+          <span class="nm-scopri-btn__arrow" aria-hidden="true">→</span>
+        </span>
+      <?php endif ?>
+    <?php endif ?>
+  </div>
 
   <div class="nm-vetrina__grid">
-    <?php foreach ($cards as $card): ?>
-      <?php $tag = $card['url'] ? 'a' : 'article'; ?>
+    <?php foreach ($cards as $index => $card): ?>
+      <?php
+      $tag = $card['url'] ? 'a' : 'article';
+      $frameClass = ($index % 2 === 0) ? 'nm-vetrina__poster--purple' : 'nm-vetrina__poster--green';
+      ?>
       <<?= $tag ?> class="nm-vetrina__card" <?= $card['url'] ? 'href="' . esc($card['url'], 'attr') . '"' : '' ?>>
-        <div class="nm-vetrina__poster">
-          <?php if ($card['image']): ?>
-            <img src="<?= $card['image']->url() ?>" alt="<?= $card['image']->alt()->or($card['title'])->esc() ?>">
-          <?php endif ?>
+        <div class="nm-vetrina__poster <?= $frameClass ?>">
+          <div class="nm-vetrina__poster-inner">
+            <?php if ($card['image']): ?>
+              <img src="<?= $card['image']->url() ?>" alt="<?= $card['image']->alt()->or($card['title'])->esc() ?>">
+            <?php endif ?>
+          </div>
         </div>
 
         <div class="nm-vetrina__info">

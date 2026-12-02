@@ -349,7 +349,7 @@ panel.plugin("nextmove/blocks", {
     "risma-vetrina": {
       computed: {
         headingText() {
-          return this.content.heading || "EVENTI";
+          return this.content.heading || "Eventi";
         },
         bgClass() {
           return "is-" + (this.content.background || "purple-light");
@@ -373,13 +373,21 @@ panel.plugin("nextmove/blocks", {
       },
       template: `
         <div class="k-block-type-nm-vetrina" :class="bgClass" @click="open">
-          <div class="k-block-type-nm-vetrina-heading">{{ headingText }}</div>
+          <div class="k-block-type-nm-classifica-top-row" style="margin-bottom: 10px;">
+            <div class="k-block-type-nm-vetrina-heading">{{ headingText }}</div>
+            <span v-if="content.ctaLabel" class="k-block-type-nm-scopri-btn is-mini">
+              <span class="k-block-type-nm-scopri-label">{{ content.ctaLabel }}</span>
+              <span class="k-block-type-nm-scopri-arrow">→</span>
+            </span>
+          </div>
           <div class="k-block-type-nm-vetrina-grid">
             <div v-for="(card, idx) in previewCards" :key="idx" class="k-block-type-nm-vetrina-card">
-              <div
-                class="k-block-type-nm-vetrina-poster"
-                :style="getImageUrl(card) ? { backgroundImage: 'url(' + getImageUrl(card) + ')' } : {}"
-              />
+              <div class="k-block-type-nm-vetrina-poster" :class="idx % 2 === 0 ? 'is-purple' : 'is-green'">
+                <div
+                  class="k-block-type-nm-vetrina-poster-inner"
+                  :style="getImageUrl(card) ? { backgroundImage: 'url(' + getImageUrl(card) + ')' } : {}"
+                />
+              </div>
               <div class="k-block-type-nm-vetrina-title">{{ card.title || "Titolo evento" }}</div>
               <div v-if="card.detail" class="k-block-type-nm-vetrina-detail">{{ card.detail }}</div>
               <div v-if="card.date" class="k-block-type-nm-vetrina-date">{{ card.date }}</div>

@@ -5,7 +5,7 @@ fields:
   heading:
     label: Titolo sezione (B Semibold nero)
     type: text
-    default: EVENTI
+    default: Eventi
     required: true
     width: 1/2
   background:
@@ -17,6 +17,15 @@ fields:
       purple-light: Viola chiaro (#9D00FF 20%)
       green-light: Verde chiaro (#C6FF00 20%)
       white: Bianco (#FFFFFF)
+  ctaLabel:
+    label: Pulsante Scopri di più (facoltativo)
+    type: text
+    default: SCOPRI DI PIÙ
+    width: 1/2
+  ctaLink:
+    label: Link pulsante Scopri di più
+    type: link
+    width: 1/2
   items:
     label: Elementi (4 colonne)
     type: structure

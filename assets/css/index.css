@@ -1091,14 +1091,22 @@ a.nm-archive-grid__tile:hover {
   background-color: var(--color-white);
 }
 
+.nm-vetrina__header {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--page-margin);
+  margin-bottom: var(--page-margin);
+}
+
 .nm-vetrina__heading {
-  margin: 0 0 var(--page-margin);
+  margin: 0;
   font-family: var(--font-family);
   font-weight: 600;
   font-variation-settings: "wdth" 112.5, "wght" 600, "slnt" 0;
   font-size: var(--font-size-subtitle);
-  line-height: 0.9;
-  text-transform: uppercase;
+  line-height: 0.82;
   color: var(--color-black);
 }
 
@@ -1122,11 +1130,28 @@ a.nm-archive-grid__tile:hover {
 .nm-vetrina__poster {
   width: 100%;
   height: 30.5vw;
+  padding: var(--page-margin) 0;
+  background-color: var(--color-purple);
+  display: flex;
+  overflow: hidden;
+}
+
+.nm-vetrina__poster--purple {
+  background-color: var(--color-purple);
+}
+
+.nm-vetrina__poster--green {
+  background-color: var(--color-green);
+}
+
+.nm-vetrina__poster-inner {
+  width: 100%;
+  height: 100%;
   background-color: var(--color-gray-light);
   overflow: hidden;
 }
 
-.nm-vetrina__poster img {
+.nm-vetrina__poster-inner img {
   width: 100%;
   height: 100%;
   object-fit: cover;
