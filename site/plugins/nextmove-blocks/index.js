@@ -77,6 +77,9 @@ panel.plugin("nextmove/blocks", {
         },
         titleText() {
           return this.content.title || "DEATHMATCH";
+        },
+        dateText() {
+          return this.content.date || "";
         }
       },
       template: `
@@ -86,7 +89,10 @@ panel.plugin("nextmove/blocks", {
           :style="imageUrl ? { backgroundImage: 'url(' + imageUrl + ')' } : {}"
           @click="open"
         >
-          <div class="k-block-type-nm-hero-title">{{ titleText }}</div>
+          <div class="k-block-type-nm-hero-titles">
+            <div class="k-block-type-nm-hero-title">{{ titleText }}</div>
+            <div v-if="dateText" class="k-block-type-nm-hero-title">{{ dateText }}</div>
+          </div>
         </div>
       `
     },

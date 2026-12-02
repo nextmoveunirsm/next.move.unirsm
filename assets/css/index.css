@@ -1192,6 +1192,16 @@ a.nm-cta-banner__button:hover {
   pointer-events: none;
 }
 
+.nm-hero__titles {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9vw;
+}
+
 .nm-hero__title {
   position: relative;
   z-index: 1;
@@ -1206,6 +1216,19 @@ a.nm-cta-banner__button:hover {
 
 .nm-hero__title-text {
   display: inline-block;
+}
+
+.nm-hero__date {
+  width: 100%;
+  margin: 0;
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-variation-settings: "wdth" 112.5, "wght" 600, "slnt" 0;
+  font-size: var(--hero-title-size, 11.5vw);
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+  color: var(--color-white);
+  white-space: nowrap;
 }
 
 /* Custom Block: Button */
