@@ -129,7 +129,7 @@ panel.plugin("nextmove/blocks", {
           return this.content.subtitle || "CLASSIFICA ULTIMO TORNEO";
         },
         dateText() {
-          return this.content.date || "02/12/2026";
+          return this.content.date || "";
         },
         topCount() {
           const n = Number(this.content.topRows);
@@ -159,7 +159,7 @@ panel.plugin("nextmove/blocks", {
                 <span class="k-block-type-nm-scopri-arrow">→</span>
               </span>
             </div>
-            <div class="k-block-type-nm-classifica-date">{{ dateText }}</div>
+            <div v-if="dateText" class="k-block-type-nm-classifica-date">{{ dateText }}</div>
           </div>
           <div class="k-block-type-nm-classifica-rows">
             <div

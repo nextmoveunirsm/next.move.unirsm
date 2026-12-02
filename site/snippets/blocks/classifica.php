@@ -1,6 +1,6 @@
 <?php
 $subtitle = $block->subtitle()->or('CLASSIFICA ULTIMO TORNEO');
-$date = $block->date()->or('02/12/2026');
+$date = $block->date();
 $topRows = $block->topRows()->isNotEmpty() ? $block->topRows()->toInt() : 3;
 $ctaLabel = $block->ctaLabel();
 $ctaUrl = $block->ctaLink()->toUrl();
