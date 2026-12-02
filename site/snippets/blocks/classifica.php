@@ -58,12 +58,12 @@ if ($rows->isNotEmpty()) {
   <div class="nm-classifica__table-wrap">
     <div class="nm-classifica__table" role="table" aria-label="<?= $subtitle->esc() ?>">
       <div class="nm-classifica__row nm-classifica__row--head" role="row">
-        <div class="nm-classifica__cell" role="columnheader">#</div>
+        <div class="nm-classifica__cell" role="columnheader"></div>
         <div class="nm-classifica__cell nm-classifica__cell--player" role="columnheader">Player</div>
         <div class="nm-classifica__cell" role="columnheader">Kill</div>
         <div class="nm-classifica__cell" role="columnheader">Death</div>
         <div class="nm-classifica__cell" role="columnheader">K/D</div>
-        <div class="nm-classifica__cell" role="columnheader">Best Score</div>
+        <div class="nm-classifica__cell" role="columnheader">Score</div>
         <div class="nm-classifica__cell" role="columnheader">Mele Kill</div>
         <div class="nm-classifica__cell" role="columnheader">Avg. Life</div>
         <div class="nm-classifica__cell" role="columnheader">Streak</div>

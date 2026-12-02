@@ -469,7 +469,7 @@ iframe {
 .nm-classifica {
   padding: var(--page-margin);
   background-color: var(--color-white);
-  color: var(--color-black);
+  color: var(--color-purple);
 }
 
 .nm-classifica__header {
@@ -487,7 +487,7 @@ iframe {
   font-size: clamp(1.125rem, 2.25vw, 2rem);
   line-height: 1.1;
   text-transform: uppercase;
-  color: var(--color-black);
+  color: var(--color-purple);
 }
 
 .nm-classifica__date {
@@ -496,7 +496,7 @@ iframe {
   font-variation-settings: "wdth" 112.5, "wght" 700, "slnt" 0;
   font-size: var(--font-size-description);
   line-height: 1.2;
-  color: var(--color-black);
+  color: var(--color-purple);
 }
 
 .nm-classifica__table-wrap {
@@ -519,7 +519,7 @@ iframe {
 
 .nm-classifica__row--head {
   background-color: transparent;
-  color: var(--color-gray-dark);
+  color: var(--color-black);
   font-weight: 500;
   font-variation-settings: "wdth" 100, "wght" 500, "slnt" 0;
   font-size: 0.85rem;
@@ -529,12 +529,12 @@ iframe {
 
 .nm-classifica__row--top {
   background-color: rgba(157, 0, 255, 0.5);
-  color: var(--color-black);
+  color: var(--color-purple);
 }
 
 .nm-classifica__row--rest {
   background-color: var(--color-purple-light);
-  color: var(--color-black);
+  color: var(--color-purple);
 }
 
 .nm-classifica__cell {
@@ -543,12 +543,15 @@ iframe {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-variation-settings: "wdth" 100, "wght" 500, "slnt" 0;
   font-size: clamp(13px, 0.9vw, 16px);
 }
 
 .nm-classifica__cell--rank {
-  font-weight: 700;
-  font-variation-settings: "wdth" 112.5, "wght" 700, "slnt" 0;
+  font-weight: 500;
+  font-variation-settings: "wdth" 100, "wght" 500, "slnt" 0;
 }
 
 .nm-classifica__cell--player {

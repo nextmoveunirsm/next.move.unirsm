@@ -60,7 +60,7 @@ fields:
         default: "0.00"
         width: 1/4
       bestScore:
-        label: Best Score
+        label: Score
         type: text
         default: "000.000"
         width: 1/4
