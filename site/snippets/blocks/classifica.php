@@ -14,9 +14,21 @@ if (empty($source) || $source === 'players') {
 }
 
 $torneiParent = $site->find('tornei');
-$latestTournament = $torneiParent
-  ? ($torneiParent->children()->listed()->last() ?? $torneiParent->children()->last())
-  : null;
+$latestTournament = null;
+if ($torneiParent && $torneiParent->children()->isNotEmpty()) {
+  $bestTs = -1;
+  foreach ($torneiParent->children() as $t) {
+    $rawDate = trim((string)$t->date()->value());
+    $ts = 0;
+    if (preg_match('/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/', $rawDate, $m)) {
+      $ts = (int)sprintf('%04d%02d%02d', $m[3], $m[2], $m[1]);
+    }
+    if ($ts >= $bestTs) {
+      $bestTs = $ts;
+      $latestTournament = $t;
+    }
+  }
+}
 
 $tournamentPage = null;
 $requestedSlug = get('torneo');
