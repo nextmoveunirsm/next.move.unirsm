@@ -1377,8 +1377,8 @@ a.nm-archive-grid__tile:hover {
   font-family: var(--font-family);
   font-weight: 600;
   font-variation-settings: "wdth" 112.5, "wght" 600, "slnt" 0;
-  font-size: var(--font-size-subtitle);
-  line-height: 0.85;
+  font-size: 2.05vw;
+  line-height: 1.08;
   color: var(--color-black);
 }
 
