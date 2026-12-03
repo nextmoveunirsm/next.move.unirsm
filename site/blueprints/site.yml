@@ -105,16 +105,12 @@ tabs:
         type: text
         default: Posizione
         width: 1/3
-      footerAddressLine1:
-        label: Indirizzo (riga 1)
-        type: text
-        default: "Via Eugippo 6,"
-        width: 1/3
-      footerAddressLine2:
-        label: Indirizzo (riga 2)
-        type: text
-        default: "Città di San Marino"
-        width: 1/3
+      footerAddress:
+        label: Indirizzo
+        type: textarea
+        size: small
+        default: "Via Eugippo 6,\nCittà di San Marino"
+        width: 2/3
       footerSocialTitle:
         label: Titolo Social
         type: text

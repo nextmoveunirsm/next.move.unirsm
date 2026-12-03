@@ -43,11 +43,10 @@ Footerlocationtitle: Posizione
 
 ----
 
-Footeraddressline1: Via Eugippo 6,
+Footeraddress:
 
-----
-
-Footeraddressline2: Città di San Marino
+Via Eugippo 6,
+Città di San Marino
 
 ----
 
