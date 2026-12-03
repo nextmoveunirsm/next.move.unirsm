@@ -128,3 +128,22 @@ tabs:
         type: textarea
         size: small
         width: 2/3
+      breadcrumbHeadline:
+        label: Percorso pagina e striscia viola gradiente (globale)
+        type: headline
+        numbered: false
+      breadcrumbEnabled:
+        label: Mostra percorso sulle pagine interne
+        type: toggle
+        default: true
+        width: 1/3
+      breadcrumbGradientEnabled:
+        label: Mostra striscia viola gradiente
+        type: toggle
+        default: true
+        width: 1/3
+      breadcrumbHomeLabel:
+        label: Etichetta primo livello (es. HOME)
+        type: text
+        default: HOME
+        width: 1/3

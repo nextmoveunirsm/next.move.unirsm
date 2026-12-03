@@ -60,3 +60,15 @@ IG → @next.move.unirsm
 FB → @Next Move Unirsm
 YT → @NextMoveUnirsm
 TT → @next.move.unirsm
+
+----
+
+Breadcrumbenabled: true
+
+----
+
+Breadcrumbgradientenabled: true
+
+----
+
+Breadcrumbhomelabel: HOME

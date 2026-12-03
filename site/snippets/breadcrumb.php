@@ -3,9 +3,23 @@ if ($page->isHomePage()) {
   return;
 }
 
+$showBreadcrumb = $site->breadcrumbEnabled()->isNotEmpty()
+  ? $site->breadcrumbEnabled()->toBool()
+  : true;
+
+if (!$showBreadcrumb) {
+  return;
+}
+
+$showGradient = $site->breadcrumbGradientEnabled()->isNotEmpty()
+  ? $site->breadcrumbGradientEnabled()->toBool()
+  : true;
+
+$homeLabel = $site->breadcrumbHomeLabel()->or('HOME')->value();
+
 $slug = $page->slug();
 $trail = [
-  ['label' => 'HOME', 'url' => $site->url()],
+  ['label' => $homeLabel, 'url' => $site->url()],
 ];
 
 $rismaUrl    = $site->find('risma')?->url();
@@ -82,7 +96,9 @@ switch ($slug) {
 }
 ?>
 <div class="nm-page-breadcrumb">
-  <div class="nm-purple-gradient-strip" aria-hidden="true"></div>
+  <?php if ($showGradient): ?>
+    <div class="nm-purple-gradient-strip" aria-hidden="true"></div>
+  <?php endif ?>
   <nav class="nm-breadcrumb" aria-label="Percorso di navigazione">
     <?php foreach ($trail as $step): ?>
       <a class="nm-breadcrumb__back" href="<?= esc($step['url'], 'attr') ?>">
