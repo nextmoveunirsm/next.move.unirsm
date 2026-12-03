@@ -17,7 +17,7 @@ fields:
       title:
         label: Titolo grande
         type: text
-        default: TITOLO SEGNAPOSTO
+        default: Titolo
       text:
         label: Testo piccolo
         type: textarea

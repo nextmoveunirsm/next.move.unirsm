@@ -776,10 +776,10 @@ panel.plugin("nextmove/blocks", {
           const items = Array.isArray(this.content.items) && this.content.items.length
             ? this.content.items
             : [
-                { title: "TITOLO SEGNAPOSTO 01", text: "Lorem ipsum dolor sit amet..." },
-                { title: "TITOLO SEGNAPOSTO 02", text: "Lorem ipsum dolor sit amet..." },
-                { title: "TITOLO SEGNAPOSTO 03", text: "Lorem ipsum dolor sit amet..." },
-                { title: "TITOLO SEGNAPOSTO 04", text: "Lorem ipsum dolor sit amet..." }
+                { title: "Titolo", text: "Lorem ipsum dolor sit amet..." },
+                { title: "Titolo", text: "Lorem ipsum dolor sit amet..." },
+                { title: "Titolo", text: "Lorem ipsum dolor sit amet..." },
+                { title: "Titolo", text: "Lorem ipsum dolor sit amet..." }
               ];
           return items.map((item) => {
             const raw = item.text || "";
@@ -788,7 +788,7 @@ panel.plugin("nextmove/blocks", {
               .replace(/</g, "&lt;")
               .replace(/>/g, "&gt;");
             return {
-              title: item.title || "TITOLO SEGNAPOSTO",
+              title: item.title || "Titolo",
               html: escaped
                 .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
                 .replace(/\n/g, "<br>")

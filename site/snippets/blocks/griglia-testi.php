@@ -6,14 +6,14 @@ $cards = [];
 if ($items->isNotEmpty()) {
   foreach ($items as $item) {
     $cards[] = [
-      'title' => $item->title()->or('TITOLO SEGNAPOSTO'),
+      'title' => $item->title()->or('Titolo'),
       'text'  => $item->text(),
     ];
   }
 } else {
   for ($i = 1; $i <= 4; $i++) {
     $cards[] = [
-      'title' => new \Kirby\Content\Field(null, 'title', 'TITOLO SEGNAPOSTO 0' . $i),
+      'title' => new \Kirby\Content\Field(null, 'title', 'Titolo'),
       'text'  => new \Kirby\Content\Field(null, 'text', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do **eiusmod tempor** incididunt ut labore et dolore magna aliqua.'),
     ];
   }
