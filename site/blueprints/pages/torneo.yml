@@ -18,8 +18,15 @@ fields:
     type: text
     default: "2027"
     width: 1/3
+  csvFile:
+    label: File CSV classifica (importazione automatica)
+    type: files
+    multiple: false
+    uploads:
+      accept: ".csv,text/csv"
+    help: Carica un file .csv esportato da Excel/Google Sheets (colonne Player, Kill, Death, Score, Mele Kill, Avg. Life, Streak, Damage, Acc., Crit. Acc, Weapon, Win). K/D e posizione in classifica vengono calcolati e ordinati in automatico su tutto il sito!
   standings:
-    label: Classifica giocatori
+    label: Classifica manuale (usata solo se non carichi un file CSV)
     type: structure
     columns:
       rank:

@@ -20,10 +20,8 @@ fields:
     when:
       source: tournament
   subtitle:
-    label: Sottotitolo
+    label: Sottotitolo interno (facoltativo — lascia vuoto se usi il blocco Titolo sopra)
     type: text
-    default: CLASSIFICA ULTIMO TORNEO
-    required: true
     width: 1/2
   limit:
     label: Numero massimo di righe (0 = tutte)
@@ -31,16 +29,21 @@ fields:
     default: 10
     min: 0
     width: 1/2
-  date:
-    label: Data (facoltativa — se vuota usa la data del torneo)
-    type: text
-    placeholder: GG/MM/AAAA
+  showDate:
+    label: Mostra data automatica del torneo
+    type: toggle
+    default: true
     width: 1/2
   topRows:
     label: Righe evidenziate in viola 50% (es. 3 o 6)
     type: number
     default: 3
     min: 0
+    width: 1/2
+  date:
+    label: Data personalizzata (facoltativa — se vuota usa quella del torneo)
+    type: text
+    placeholder: GG/MM/AAAA
     width: 1/2
   ctaLabel:
     label: Pulsante Scopri di più (facoltativo)

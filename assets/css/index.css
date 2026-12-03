@@ -289,6 +289,35 @@ iframe {
   margin: 0;
 }
 
+.block-heading h2,
+.block-heading h3 {
+  margin: 0;
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-variation-settings: "wdth" 112.5, "wght" 700, "slnt" 0;
+  font-size: var(--font-size-subtitle);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--color-purple);
+}
+
+.layout-section:has(.block-scopri-di-piu) .layout-grid {
+  align-items: end;
+}
+
+.layout-column:has(.block-scopri-di-piu) {
+  align-items: flex-end;
+}
+
+.layout-section:has(.block-scopri-di-piu):has(+ .layout-section .block-classifica) {
+  padding-bottom: 0;
+}
+
+.nm-classifica--table-only {
+  padding-top: 0.45vw;
+}
+
 .block-text {
   font-family: var(--font-family);
   font-weight: 400;

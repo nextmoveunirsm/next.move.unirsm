@@ -1,7 +1,8 @@
 <?php
-$subtitle = $block->subtitle()->or('CLASSIFICA ULTIMO TORNEO');
+$subtitle = $block->subtitle();
 $topRows = $block->topRows()->isNotEmpty() ? $block->topRows()->toInt() : 3;
 $limit = $block->limit()->isNotEmpty() ? $block->limit()->toInt() : 0;
+$showDate = $block->showDate()->isNotEmpty() ? $block->showDate()->toBool() : true;
 $ctaLabel = $block->ctaLabel();
 $ctaUrl = $block->ctaLink()->toUrl();
 
@@ -21,21 +22,18 @@ if ($source === 'latest') {
   $tournamentPage = $block->tournament()->toPage();
 }
 
-$date = $block->date()->isNotEmpty()
-  ? $block->date()
-  : ($tournamentPage ? $tournamentPage->date() : $block->date());
-
-$rows = $tournamentPage
-  ? $tournamentPage->standings()->toStructure()
-  : $block->rows()->toStructure();
-
-if ($limit > 0 && $rows->count() > $limit) {
-  $rows = $rows->limit($limit);
+$date = '';
+if ($showDate) {
+  $date = $block->date()->isNotEmpty()
+    ? $block->date()->value()
+    : ($tournamentPage ? $tournamentPage->date()->value() : '');
 }
 
-// Fallback to 10 provisional rows if none are entered yet
 $items = [];
-if ($rows->isNotEmpty()) {
+if ($tournamentPage && method_exists($tournamentPage, 'leaderboardRows')) {
+  $items = $tournamentPage->leaderboardRows();
+} else {
+  $rows = $block->rows()->toStructure();
   $i = 1;
   foreach ($rows as $row) {
     $items[] = [
@@ -56,7 +54,14 @@ if ($rows->isNotEmpty()) {
     ];
     $i++;
   }
-} else {
+}
+
+if ($limit > 0 && count($items) > $limit) {
+  $items = array_slice($items, 0, $limit);
+}
+
+// Fallback to provisional rows if none exist
+if (empty($items)) {
   $fallbackCount = $limit > 0 ? $limit : 10;
   for ($i = 1; $i <= $fallbackCount; $i++) {
     $items[] = [
@@ -77,32 +82,40 @@ if ($rows->isNotEmpty()) {
     ];
   }
 }
+
+$isTableOnly = $subtitle->isEmpty() && $ctaLabel->isEmpty();
 ?>
-<div class="nm-classifica">
-  <div class="nm-classifica__header">
-    <div class="nm-classifica__title-row">
-      <h3 class="nm-subtitle nm-classifica__subtitle"><?= $subtitle->esc() ?></h3>
-      <?php if ($ctaLabel->isNotEmpty()): ?>
-        <?php if ($ctaUrl): ?>
-          <a class="nm-scopri-btn" href="<?= esc($ctaUrl, 'attr') ?>">
-            <span class="nm-scopri-btn__label"><?= $ctaLabel->esc() ?></span>
-            <span class="nm-scopri-btn__arrow" aria-hidden="true">→</span>
-          </a>
-        <?php else: ?>
-          <span class="nm-scopri-btn">
-            <span class="nm-scopri-btn__label"><?= $ctaLabel->esc() ?></span>
-            <span class="nm-scopri-btn__arrow" aria-hidden="true">→</span>
-          </span>
-        <?php endif ?>
+<div class="nm-classifica<?= $isTableOnly ? ' nm-classifica--table-only' : '' ?>">
+  <?php if (!$isTableOnly || $date !== ''): ?>
+    <div class="nm-classifica__header">
+      <?php if (!$isTableOnly): ?>
+        <div class="nm-classifica__title-row">
+          <?php if ($subtitle->isNotEmpty()): ?>
+            <h3 class="nm-subtitle nm-classifica__subtitle"><?= $subtitle->esc() ?></h3>
+          <?php endif ?>
+          <?php if ($ctaLabel->isNotEmpty()): ?>
+            <?php if ($ctaUrl): ?>
+              <a class="nm-scopri-btn" href="<?= esc($ctaUrl, 'attr') ?>">
+                <span class="nm-scopri-btn__label"><?= $ctaLabel->esc() ?></span>
+                <span class="nm-scopri-btn__arrow" aria-hidden="true">→</span>
+              </a>
+            <?php else: ?>
+              <span class="nm-scopri-btn">
+                <span class="nm-scopri-btn__label"><?= $ctaLabel->esc() ?></span>
+                <span class="nm-scopri-btn__arrow" aria-hidden="true">→</span>
+              </span>
+            <?php endif ?>
+          <?php endif ?>
+        </div>
+      <?php endif ?>
+      <?php if ($date !== ''): ?>
+        <div class="nm-classifica__date"><?= esc($date) ?></div>
       <?php endif ?>
     </div>
-    <?php if ($date->isNotEmpty()): ?>
-      <div class="nm-classifica__date"><?= $date->esc() ?></div>
-    <?php endif ?>
-  </div>
+  <?php endif ?>
 
   <div class="nm-classifica__table-wrap">
-    <div class="nm-classifica__table" role="table" aria-label="<?= $subtitle->esc() ?>">
+    <div class="nm-classifica__table" role="table" aria-label="<?= $subtitle->or('Classifica')->esc() ?>">
       <div class="nm-classifica__row nm-classifica__row--head" role="row">
         <div class="nm-classifica__cell" role="columnheader"></div>
         <div class="nm-classifica__cell nm-classifica__cell--player" role="columnheader">Player</div>
