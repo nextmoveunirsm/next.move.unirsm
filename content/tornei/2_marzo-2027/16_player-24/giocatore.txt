@@ -1,4 +1,4 @@
-﻿Title: Player 24
+Title: Player 24
 
 ----
 
@@ -43,3 +43,7 @@ Critacc: 11%
 ----
 
 Weapon: UMP
+
+----
+
+Uuid: i7uzmgq98gl8vsbd

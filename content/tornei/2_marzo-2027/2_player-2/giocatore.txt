@@ -1,4 +1,4 @@
-﻿Title: Player 2
+Title: Player 2
 
 ----
 
@@ -43,3 +43,7 @@ Critacc: 21%
 ----
 
 Weapon: M4A1
+
+----
+
+Uuid: xknu1mbgc0yjz6yy

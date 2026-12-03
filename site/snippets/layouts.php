@@ -10,8 +10,7 @@ $layouts = $field->toLayouts();
     $firstBlockType = $columns->count() === 1 && $columns->first()->blocks()->count() === 1
       ? $columns->first()->blocks()->first()->type()
       : null;
-    if ($firstBlockType === 'header') {
-      snippet('header');
+    if (in_array($firstBlockType, ['header', 'footer', 'breadcrumb', 'striscia-viola-gradiente'], true)) {
       continue;
     }
     $isFullBleed = in_array($firstBlockType, ['breadcrumb', 'striscia-viola-gradiente', 'hero', 'striscia-viola', 'testo-con-immagine', 'classifica', 'tabella-match', 'griglia-box', 'archivio-tornei', 'risma-griglia', 'risma-vetrina', 'risma-bookshop', 'risma-negozio', 'eventi-archivio', 'bookshop-archivio', 'negozio-archivio', 'singolo-evento', 'singolo-libro', 'singolo-oggetto', 'about-contatti', 'about-nextmove', 'griglia-testi', 'titolo-testo', 'colonne-testo', 'cta-banner', 'footer'], true);

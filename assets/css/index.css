@@ -552,6 +552,22 @@ iframe {
   padding: 0;
 }
 
+/* Global Template: Percorso pagina + striscia viola gradiente */
+.nm-page-breadcrumb {
+  position: relative;
+  height: 0;
+  overflow: visible;
+  z-index: 20;
+}
+
+.nm-page-breadcrumb .nm-purple-gradient-strip {
+  z-index: 1;
+}
+
+.nm-page-breadcrumb .nm-breadcrumb {
+  z-index: 2;
+}
+
 /* Custom Block: Blocco striscia viola gradiente */
 .nm-purple-gradient-strip {
   position: absolute;

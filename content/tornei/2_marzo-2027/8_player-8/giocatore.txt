@@ -1,4 +1,4 @@
-﻿Title: Player 8
+Title: Player 8
 
 ----
 
@@ -43,3 +43,7 @@ Critacc: 20%
 ----
 
 Weapon: M4A1
+
+----
+
+Uuid: wo0ouucvpgo0zz21

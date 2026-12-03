@@ -1,4 +1,4 @@
-﻿Title: Player 17
+Title: Player 17
 
 ----
 
@@ -43,3 +43,7 @@ Critacc: 30%
 ----
 
 Weapon: AWP
+
+----
+
+Uuid: fnp9wlbbvvcjmukq

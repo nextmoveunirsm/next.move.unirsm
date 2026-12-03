@@ -1,4 +1,4 @@
-﻿Title: Player 22
+Title: Player 22
 
 ----
 
@@ -43,3 +43,7 @@ Critacc: 19%
 ----
 
 Weapon: FAMAS
+
+----
+
+Uuid: pbyvosfjkxftvm3s

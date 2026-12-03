@@ -1,4 +1,4 @@
-﻿Title: Player 1
+Title: Player 1
 
 ----
 
@@ -43,3 +43,7 @@ Critacc: 26%
 ----
 
 Weapon: AK-47
+
+----
+
+Uuid: eo05zru9kuwgqdlg

@@ -1,4 +1,4 @@
-﻿Title: Player 19
+Title: Player 19
 
 ----
 
@@ -43,3 +43,7 @@ Critacc: 18%
 ----
 
 Weapon: M4A1
+
+----
+
+Uuid: kjlhum7n6fnoooll

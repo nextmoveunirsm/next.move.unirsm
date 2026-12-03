@@ -1,4 +1,4 @@
-﻿Title: Player 7
+Title: Player 7
 
 ----
 
@@ -43,3 +43,7 @@ Critacc: 21%
 ----
 
 Weapon: AK-47
+
+----
+
+Uuid: 7kcslhm1c1opf0ix

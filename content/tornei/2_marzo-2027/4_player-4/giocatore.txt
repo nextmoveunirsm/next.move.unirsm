@@ -1,4 +1,4 @@
-﻿Title: Player 4
+Title: Player 4
 
 ----
 
@@ -43,3 +43,7 @@ Critacc: 19%
 ----
 
 Weapon: AK-47
+
+----
+
+Uuid: aj2j4gnmuurze0kv

@@ -35,9 +35,6 @@ tabs:
               type: slug
               help: Facoltativo, utile per i link interni alla sezione.
         fieldsets:
-          - header
-          - breadcrumb
-          - striscia-viola-gradiente
           - hero
           - striscia-viola
           - testo-con-immagine
@@ -62,7 +59,6 @@ tabs:
           - colonne-testo
           - scopri-di-piu
           - cta-banner
-          - footer
           - heading
           - text
           - image

@@ -1,0 +1,49 @@
+Title: 666RISMA666
+
+----
+
+Kill: 30
+
+----
+
+Death: 0
+
+----
+
+Bestscore: 000.000
+
+----
+
+Win: 0
+
+----
+
+Melekill: 0
+
+----
+
+Avglife: 00:00
+
+----
+
+Streak: 0
+
+----
+
+Damage: 00.000
+
+----
+
+Acc: 00%
+
+----
+
+Critacc: 00%
+
+----
+
+Weapon: AK-47
+
+----
+
+Uuid: sqkik5oq3baey3kk

@@ -1,4 +1,4 @@
-﻿Title: Player 6
+Title: Player 6
 
 ----
 
@@ -43,3 +43,7 @@ Critacc: 16%
 ----
 
 Weapon: SCAR
+
+----
+
+Uuid: dz5nz1cxtirilauj

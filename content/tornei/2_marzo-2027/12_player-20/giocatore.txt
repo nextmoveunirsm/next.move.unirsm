@@ -1,4 +1,4 @@
-﻿Title: Player 20
+Title: Player 20
 
 ----
 
@@ -43,3 +43,7 @@ Critacc: 16%
 ----
 
 Weapon: SCAR
+
+----
+
+Uuid: bu0bbyc6ozxcsbtr

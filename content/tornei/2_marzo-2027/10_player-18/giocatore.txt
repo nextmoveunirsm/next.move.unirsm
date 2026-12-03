@@ -1,4 +1,4 @@
-﻿Title: Player 18
+Title: Player 18
 
 ----
 
@@ -43,3 +43,7 @@ Critacc: 21%
 ----
 
 Weapon: AK-47
+
+----
+
+Uuid: dsaw4saphz8mbogg

@@ -1,4 +1,4 @@
-﻿Title: Player 23
+Title: Player 23
 
 ----
 
@@ -43,3 +43,7 @@ Critacc: 12%
 ----
 
 Weapon: P90
+
+----
+
+Uuid: terer47jr0i85bkr

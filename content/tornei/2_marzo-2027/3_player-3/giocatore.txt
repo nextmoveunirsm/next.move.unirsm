@@ -1,4 +1,4 @@
-﻿Title: Player 3
+Title: Player 3
 
 ----
 
@@ -43,3 +43,7 @@ Critacc: 23%
 ----
 
 Weapon: AWP
+
+----
+
+Uuid: nkw2v8viapbapbss
