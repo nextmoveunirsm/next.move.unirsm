@@ -53,6 +53,9 @@ panel.plugin("nextmove/blocks", {
         middleText() {
           return this.content.middleLabel || "";
         },
+        thirdText() {
+          return this.content.thirdLabel || "";
+        },
         currentText() {
           return this.content.currentLabel || (this.$panel && this.$panel.view && this.$panel.view.title) || "PAGINA CORRENTE";
         }
@@ -63,6 +66,10 @@ panel.plugin("nextmove/blocks", {
           <span class="k-block-type-nm-breadcrumb-arrow">→</span>
           <template v-if="middleText">
             <span class="k-block-type-nm-breadcrumb-back">{{ middleText }}</span>
+            <span class="k-block-type-nm-breadcrumb-arrow">→</span>
+          </template>
+          <template v-if="thirdText">
+            <span class="k-block-type-nm-breadcrumb-back">{{ thirdText }}</span>
             <span class="k-block-type-nm-breadcrumb-arrow">→</span>
           </template>
           <span class="k-block-type-nm-breadcrumb-current">{{ currentText }}</span>
@@ -713,6 +720,47 @@ panel.plugin("nextmove/blocks", {
             <div class="k-block-type-nm-footer-heading">{{ socialTitle }}</div>
             <div v-for="(line, idx) in socialLines" :key="idx" class="k-block-type-nm-footer-line">
               {{ line }}
+            </div>
+          </div>
+        </div>
+      `
+    },
+
+    "singolo-evento": {
+      computed: {
+        titleText() {
+          return this.content.title || "TITOLO EVENTO";
+        },
+        imageUrl() {
+          const img = this.content.image && this.content.image[0];
+          return img ? img.url : null;
+        },
+        dateText() {
+          return this.content.date || "11/02/2027";
+        },
+        formattedText() {
+          const raw = this.content.text || "Descrizione evento...";
+          const escaped = raw
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+          return escaped
+            .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+            .replace(/\n/g, "<br>");
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-singolo-evento" @click="open">
+          <div class="k-block-type-nm-singolo-evento-heading">{{ titleText }}</div>
+          <div class="k-block-type-nm-singolo-evento-grid">
+            <div class="k-block-type-nm-singolo-evento-poster">
+              <div class="k-block-type-nm-singolo-evento-media">
+                <img v-if="imageUrl" :src="imageUrl" alt="" />
+              </div>
+            </div>
+            <div class="k-block-type-nm-singolo-evento-content">
+              <div class="k-block-type-nm-singolo-evento-date">{{ dateText }}</div>
+              <div class="k-block-type-nm-singolo-evento-body" v-html="formattedText" />
             </div>
           </div>
         </div>

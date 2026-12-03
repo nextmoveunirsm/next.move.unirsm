@@ -1,0 +1,22 @@
+name: Blocco singolo evento
+icon: calendar
+preview: singolo-evento
+fields:
+  title:
+    label: Titolo evento
+    type: text
+    default: TITOLO EVENTO
+  image:
+    label: Locandina / Immagine evento
+    type: files
+    max: 1
+    help: Facoltativa. Se vuota viene mostrato il rettangolo grigio nel riquadro viola.
+  date:
+    label: Data evento
+    type: text
+    default: 11/02/2027
+  text:
+    label: Descrizione evento
+    type: textarea
+    size: medium
+    help: Usa **parola** per il grassetto.

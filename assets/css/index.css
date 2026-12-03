@@ -1357,6 +1357,91 @@ a.nm-archive-grid__tile:hover {
   padding: 0.3em 0.65em;
 }
 
+/* Custom Block: Blocco singolo evento */
+.nm-singolo-evento {
+  width: 100%;
+  padding: 7.5vw var(--page-margin) var(--page-margin);
+  background-color: var(--color-white);
+}
+
+.nm-singolo-evento__heading {
+  margin: 0 0 var(--page-margin);
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-variation-settings: "wdth" 112.5, "wght" 600, "slnt" 0;
+  font-size: 2.6vw;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--color-purple);
+}
+
+.nm-singolo-evento__grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--page-margin);
+  align-items: start;
+}
+
+.nm-singolo-evento__poster {
+  width: 39vw;
+  max-width: 100%;
+  aspect-ratio: 5 / 7;
+  background-color: var(--color-purple);
+  padding: var(--page-margin);
+  display: flex;
+  overflow: hidden;
+}
+
+.nm-singolo-evento__media {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-gray-light);
+  overflow: hidden;
+}
+
+.nm-singolo-evento__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nm-singolo-evento__content {
+  width: 100%;
+  min-width: 0;
+}
+
+.nm-singolo-evento__date {
+  margin: 0 0 1.302vw;
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-variation-settings: "wdth" 112.5, "wght" 600, "slnt" 0;
+  font-size: 2.05vw;
+  line-height: 1.08;
+  color: var(--color-purple);
+}
+
+.nm-singolo-evento__body {
+  width: 100%;
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-variation-settings: "wdth" 100, "wght" 400, "slnt" 0;
+  font-size: var(--font-size-description);
+  line-height: var(--line-height-description);
+  letter-spacing: var(--letter-spacing-description);
+  color: var(--color-black);
+}
+
+.nm-singolo-evento__body p {
+  margin: 0;
+}
+
+.nm-singolo-evento__body p + p {
+  margin-top: 0.75em;
+}
+
 /* Custom Block: Blocco titolo e testo (2 colonne) */
 .nm-title-text {
   width: 100%;
@@ -1851,5 +1936,13 @@ a.nm-cta-banner__button:hover {
 
   .layout-column {
     grid-column: span 12;
+  }
+
+  .nm-singolo-evento__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nm-singolo-evento__poster {
+    width: 100%;
   }
 }

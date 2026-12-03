@@ -14,11 +14,19 @@ fields:
     help: Facoltativo. Se lasciato vuoto rimanda alla Homepage.
     width: 1/2
   middleLabel:
-    label: Secondo livello (facoltativo, es. TORNEI PASSATI)
+    label: Secondo livello (facoltativo, es. RISMA)
     type: text
     width: 1/2
   middleLink:
     label: Link secondo livello
+    type: link
+    width: 1/2
+  thirdLabel:
+    label: Terzo livello (facoltativo, es. EVENTI)
+    type: text
+    width: 1/2
+  thirdLink:
+    label: Link terzo livello
     type: link
     width: 1/2
   currentLabel:
