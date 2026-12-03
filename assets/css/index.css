@@ -1224,6 +1224,14 @@ a.nm-archive-grid__tile:hover {
   background-color: var(--color-green-light);
 }
 
+.nm-bookshop.nm-vetrina--purple-light {
+  background-color: var(--color-purple-light);
+}
+
+.nm-bookshop.nm-vetrina--white {
+  background-color: var(--color-white);
+}
+
 .nm-bookshop__grid {
   width: 100%;
   display: grid;
