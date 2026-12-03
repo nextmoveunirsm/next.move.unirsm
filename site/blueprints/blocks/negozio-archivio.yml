@@ -1,0 +1,43 @@
+name: Blocco archivio negozio (con tag)
+icon: cart
+preview: negozio-archivio
+fields:
+  heading:
+    label: Titolo sezione
+    type: text
+    default: NEGOZIO
+  tags:
+    label: Tag di filtro (separati da virgola)
+    type: text
+    default: ABBIGLIAMENTO, STAMPA, PRODOTTI
+  items:
+    label: Oggetti (griglia a 6 colonne)
+    type: structure
+    fields:
+      image:
+        label: Immagine oggetto
+        type: files
+        max: 1
+      author:
+        label: Autore
+        type: text
+        default: Autore
+      objectName:
+        label: Nome oggetto
+        type: text
+        default: Nome oggetto
+      price:
+        label: Prezzo
+        type: text
+        default: € 25,00
+      category:
+        label: Categoria (tag)
+        type: select
+        default: ABBIGLIAMENTO
+        options:
+          ABBIGLIAMENTO: ABBIGLIAMENTO
+          STAMPA: STAMPA
+          PRODOTTI: PRODOTTI
+      link:
+        label: Link pagina singolo oggetto
+        type: link

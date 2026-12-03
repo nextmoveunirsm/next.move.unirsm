@@ -600,6 +600,50 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "negozio-archivio": {
+      computed: {
+        tagList() {
+          const raw = this.content.tags || "ABBIGLIAMENTO, STAMPA, PRODOTTI";
+          return raw.split(",").map((s) => s.trim()).filter(Boolean);
+        },
+        previewCards() {
+          return Array.isArray(this.content.items) && this.content.items.length
+            ? this.content.items
+            : Array.from({ length: 12 }, () => ({
+                author: "Autore",
+                objectName: "Nome oggetto",
+                price: "€ 25,00"
+              }));
+        }
+      },
+      methods: {
+        getImageUrl(item) {
+          return item && item.image && item.image[0] ? item.image[0].url : null;
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-bookshop-archivio" @click="open">
+          <div class="k-block-type-nm-eventi-heading">{{ content.heading || "NEGOZIO" }}</div>
+          <div class="k-block-type-nm-eventi-tags">
+            <span v-for="(tag, idx) in tagList" :key="idx" class="k-block-type-nm-eventi-tag">{{ tag }}</span>
+          </div>
+          <div class="k-block-type-nm-bookshop-grid">
+            <div v-for="(card, idx) in previewCards" :key="idx" class="k-block-type-nm-bookshop-card">
+              <div class="k-block-type-nm-bookshop-frame">
+                <div
+                  class="k-block-type-nm-bookshop-cover"
+                  :style="getImageUrl(card) ? { backgroundImage: 'url(' + getImageUrl(card) + ')' } : {}"
+                />
+              </div>
+              <div class="k-block-type-nm-vetrina-title">{{ card.author || "Autore" }}</div>
+              <div v-if="card.objectName" class="k-block-type-nm-vetrina-detail">{{ card.objectName }}</div>
+              <div v-if="card.price" class="k-block-type-nm-vetrina-date">{{ card.price }}</div>
+            </div>
+          </div>
+        </div>
+      `
+    },
+
     "titolo-testo": {
       computed: {
         variantClass() {

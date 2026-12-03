@@ -1394,6 +1394,13 @@ a.nm-archive-grid__tile:hover {
   row-gap: var(--page-margin);
 }
 
+/* Custom Block: Blocco archivio negozio con tag */
+.nm-negozio-archivio {
+  width: 100%;
+  padding: 7.5vw var(--page-margin) var(--page-margin);
+  background-color: var(--color-white);
+}
+
 /* Custom Block: Blocco singolo evento */
 .nm-singolo-evento {
   width: 100%;

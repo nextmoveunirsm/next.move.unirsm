@@ -14,7 +14,7 @@ $layouts = $field->toLayouts();
       snippet('header');
       continue;
     }
-    $isFullBleed = in_array($firstBlockType, ['breadcrumb', 'striscia-viola-gradiente', 'hero', 'striscia-viola', 'testo-con-immagine', 'classifica', 'tabella-match', 'griglia-box', 'archivio-tornei', 'risma-griglia', 'risma-vetrina', 'risma-bookshop', 'risma-negozio', 'eventi-archivio', 'bookshop-archivio', 'singolo-evento', 'singolo-libro', 'griglia-testi', 'titolo-testo', 'colonne-testo', 'cta-banner', 'footer'], true);
+    $isFullBleed = in_array($firstBlockType, ['breadcrumb', 'striscia-viola-gradiente', 'hero', 'striscia-viola', 'testo-con-immagine', 'classifica', 'tabella-match', 'griglia-box', 'archivio-tornei', 'risma-griglia', 'risma-vetrina', 'risma-bookshop', 'risma-negozio', 'eventi-archivio', 'bookshop-archivio', 'negozio-archivio', 'singolo-evento', 'singolo-libro', 'griglia-testi', 'titolo-testo', 'colonne-testo', 'cta-banner', 'footer'], true);
     ?>
     <section
       class="layout-section layout-section--<?= esc($bg, 'attr') ?><?= $isFullBleed ? ' layout-section--hero' : '' ?>"
