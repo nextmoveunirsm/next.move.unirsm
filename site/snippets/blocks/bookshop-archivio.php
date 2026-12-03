@@ -86,20 +86,33 @@ if ($items->isNotEmpty()) {
     const cards = group.querySelectorAll('[data-nm-category]');
     let active = null;
 
+    const applyFilter = (val) => {
+      active = val;
+      buttons.forEach((b) => {
+        const isOn = b.dataset.nmFilter === active;
+        b.classList.toggle('is-active', isOn);
+        b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      });
+      cards.forEach((card) => {
+        card.style.display = !active || card.dataset.nmCategory === active ? '' : 'none';
+      });
+    };
+
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const val = btn.dataset.nmFilter;
-        active = active === val ? null : val;
-        buttons.forEach((b) => {
-          const isOn = b.dataset.nmFilter === active;
-          b.classList.toggle('is-active', isOn);
-          b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
-        });
-        cards.forEach((card) => {
-          card.style.display = !active || card.dataset.nmCategory === active ? '' : 'none';
-        });
+        applyFilter(active === val ? null : val);
       });
     });
+
+    const urlTag = new URLSearchParams(window.location.search).get('tag');
+    if (urlTag) {
+      const normalized = urlTag.trim().toUpperCase();
+      const matchingBtn = Array.from(buttons).find((b) => b.dataset.nmFilter === normalized);
+      if (matchingBtn) {
+        applyFilter(normalized);
+      }
+    }
   });
 })();
 </script>

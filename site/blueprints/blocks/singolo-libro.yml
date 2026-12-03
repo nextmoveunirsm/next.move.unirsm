@@ -27,11 +27,15 @@ fields:
     type: text
     default: DESIGN
     width: 1/2
+  tagLink:
+    label: Pagina Bookshop per il tag (facoltativo)
+    type: link
+    help: Se lasciato vuoto rimanda automaticamente alla pagina Bookshop Risma con il tag attivo.
+    width: 1/2
   detailsHeading:
     label: Titolo dettagli prodotto
     type: text
     default: Dettagli prodotto
-    width: 1/2
   publisher:
     label: Editore
     type: text

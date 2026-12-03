@@ -1568,11 +1568,17 @@ a.nm-archive-grid__tile:hover {
   font-family: var(--font-family);
   font-weight: 600;
   font-variation-settings: "wdth" 100, "wght" 600, "slnt" 0;
-  font-size: clamp(12px, 0.88vw, 16px);
+  font-size: clamp(14px, 1vw, 18px);
   line-height: 1;
   text-transform: uppercase;
   letter-spacing: 0.02em;
   padding: 0.35em 0.7em;
+  text-decoration: none;
+  transition: opacity 0.18s ease;
+}
+
+a.nm-singolo-libro__tag:hover {
+  opacity: 0.85;
 }
 
 .nm-singolo-libro__details {

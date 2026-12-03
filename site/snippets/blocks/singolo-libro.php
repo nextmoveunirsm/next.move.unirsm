@@ -4,6 +4,10 @@ $title          = $block->title()->or('TITOLO LIBRO');
 $image          = $block->image()->toFile();
 $text           = $block->text();
 $tag            = $block->tag();
+$tagBaseUrl     = $block->tagLink()->toUrl() ?: ($site->find('bookshop-risma')?->url() ?? '');
+$tagHref        = ($tag->isNotEmpty() && $tagBaseUrl)
+  ? $tagBaseUrl . (str_contains($tagBaseUrl, '?') ? '&' : '?') . 'tag=' . rawurlencode(strtoupper($tag->value()))
+  : '';
 $detailsHeading = $block->detailsHeading()->or('Dettagli prodotto');
 $publisher      = $block->publisher();
 $language       = $block->language();
@@ -35,7 +39,11 @@ $dimensions     = $block->dimensions();
         <?php endif ?>
 
         <?php if ($tag->isNotEmpty()): ?>
-          <span class="nm-singolo-libro__tag"><?= esc(strtoupper($tag->value())) ?></span>
+          <?php if ($tagHref): ?>
+            <a class="nm-singolo-libro__tag" href="<?= esc($tagHref, 'attr') ?>"><?= esc(strtoupper($tag->value())) ?></a>
+          <?php else: ?>
+            <span class="nm-singolo-libro__tag"><?= esc(strtoupper($tag->value())) ?></span>
+          <?php endif ?>
         <?php endif ?>
       </div>
 
