@@ -1306,7 +1306,7 @@ a.nm-archive-grid__tile:hover {
 .nm-eventi-archivio {
   width: 100%;
   padding: 7.5vw var(--page-margin) var(--page-margin);
-  background-color: var(--color-purple-light);
+  background-color: var(--color-white);
 }
 
 .nm-eventi-archivio__heading {

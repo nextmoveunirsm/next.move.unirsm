@@ -526,7 +526,7 @@ panel.plugin("nextmove/blocks", {
         }
       },
       template: `
-        <div class="k-block-type-nm-vetrina is-purple-light" @click="open">
+        <div class="k-block-type-nm-vetrina is-white" @click="open">
           <div class="k-block-type-nm-eventi-heading">{{ headingText }}</div>
           <div class="k-block-type-nm-eventi-tags">
             <span v-for="(tag, idx) in tagList" :key="idx" class="k-block-type-nm-eventi-tag">{{ tag }}</span>
