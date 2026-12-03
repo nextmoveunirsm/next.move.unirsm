@@ -1,10 +1,37 @@
 <?php
 $subtitle = $block->subtitle()->or('CLASSIFICA ULTIMO TORNEO');
-$date = $block->date();
 $topRows = $block->topRows()->isNotEmpty() ? $block->topRows()->toInt() : 3;
+$limit = $block->limit()->isNotEmpty() ? $block->limit()->toInt() : 0;
 $ctaLabel = $block->ctaLabel();
 $ctaUrl = $block->ctaLink()->toUrl();
-$rows = $block->rows()->toStructure();
+
+// Determine data source (backwards compatible: if legacy manual rows exist and source is unset, use manual)
+$source = $block->source()->value();
+if (empty($source)) {
+  $source = $block->rows()->toStructure()->isNotEmpty() ? 'manual' : 'latest';
+}
+
+$tournamentPage = null;
+if ($source === 'latest') {
+  $torneiParent = $site->find('tornei');
+  if ($torneiParent) {
+    $tournamentPage = $torneiParent->children()->listed()->last() ?? $torneiParent->children()->last();
+  }
+} elseif ($source === 'tournament') {
+  $tournamentPage = $block->tournament()->toPage();
+}
+
+$date = $block->date()->isNotEmpty()
+  ? $block->date()
+  : ($tournamentPage ? $tournamentPage->date() : $block->date());
+
+$rows = $tournamentPage
+  ? $tournamentPage->standings()->toStructure()
+  : $block->rows()->toStructure();
+
+if ($limit > 0 && $rows->count() > $limit) {
+  $rows = $rows->limit($limit);
+}
 
 // Fallback to 10 provisional rows if none are entered yet
 $items = [];
@@ -30,7 +57,8 @@ if ($rows->isNotEmpty()) {
     $i++;
   }
 } else {
-  for ($i = 1; $i <= 10; $i++) {
+  $fallbackCount = $limit > 0 ? $limit : 10;
+  for ($i = 1; $i <= $fallbackCount; $i++) {
     $items[] = [
       'rank'      => (string)$i,
       'player'    => 'nome player',

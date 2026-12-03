@@ -2,15 +2,38 @@ name: Blocco classifica
 icon: list-numbers
 preview: classifica
 fields:
+  source:
+    label: Origine dati classifica
+    type: select
+    default: latest
+    width: 1/2
+    options:
+      latest: Automatico — Ultimo torneo (Collezione Tornei)
+      tournament: Seleziona un torneo specifico
+      manual: Inserimento manuale
+  tournament:
+    label: Torneo dalla collezione
+    type: pages
+    query: site.find("tornei").children
+    multiple: false
+    width: 1/2
+    when:
+      source: tournament
   subtitle:
     label: Sottotitolo
     type: text
     default: CLASSIFICA ULTIMO TORNEO
     required: true
+    width: 1/2
+  limit:
+    label: Numero massimo di righe (0 = tutte)
+    type: number
+    default: 10
+    min: 0
+    width: 1/2
   date:
-    label: Data
+    label: Data (facoltativa — se vuota usa la data del torneo)
     type: text
-    default: 02/12/2026
     placeholder: GG/MM/AAAA
     width: 1/2
   topRows:
@@ -29,8 +52,10 @@ fields:
     type: link
     width: 1/2
   rows:
-    label: Righe classifica (10 giocatori)
+    label: Righe classifica (solo modalità manuale)
     type: structure
+    when:
+      source: manual
     columns:
       rank:
         label: "#"

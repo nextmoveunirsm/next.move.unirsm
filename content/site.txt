@@ -1,4 +1,4 @@
-Title: Site Title
+Title: Next Move
 
 ----
 
@@ -24,3 +24,40 @@ Menu:
 ----
 
 Logo: - 'file://rdwk9ocfni0v1plj'
+
+----
+
+Footercontactstitle: Contatti
+
+----
+
+Footerphone: +378 0549 883 633
+
+----
+
+Footeremail: next.move.unirsm@gmail.com
+
+----
+
+Footerlocationtitle: Posizione
+
+----
+
+Footeraddressline1: Via Eugippo 6,
+
+----
+
+Footeraddressline2: Città di San Marino
+
+----
+
+Footersocialtitle: Social
+
+----
+
+Footersocials:
+
+IG → @next.move.unirsm
+FB → @Next Move Unirsm
+YT → @NextMoveUnirsm
+TT → @next.move.unirsm

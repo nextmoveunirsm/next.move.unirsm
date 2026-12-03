@@ -1,0 +1,258 @@
+Title: Deathmatch Febbraio 2027
+
+----
+
+Date: 11/02/2027
+
+----
+
+Month: FEB
+
+----
+
+Year: 2027
+
+----
+
+Standings:
+
+-
+  rank: "1"
+  player: nome player
+  kill: "00"
+  death: "00"
+  kd: "0.00"
+  bestscore: "000.000"
+  melekill: "00"
+  avglife: "00:00"
+  streak: "00"
+  damage: "00.000"
+  acc: "00%"
+  critacc: "00%"
+  weapon: AK-47
+  win: "0"
+-
+  rank: "2"
+  player: nome player
+  kill: "00"
+  death: "00"
+  kd: "0.00"
+  bestscore: "000.000"
+  melekill: "00"
+  avglife: "00:00"
+  streak: "00"
+  damage: "00.000"
+  acc: "00%"
+  critacc: "00%"
+  weapon: AK-47
+  win: "0"
+-
+  rank: "3"
+  player: nome player
+  kill: "00"
+  death: "00"
+  kd: "0.00"
+  bestscore: "000.000"
+  melekill: "00"
+  avglife: "00:00"
+  streak: "00"
+  damage: "00.000"
+  acc: "00%"
+  critacc: "00%"
+  weapon: AK-47
+  win: "0"
+-
+  rank: "4"
+  player: nome player
+  kill: "00"
+  death: "00"
+  kd: "0.00"
+  bestscore: "000.000"
+  melekill: "00"
+  avglife: "00:00"
+  streak: "00"
+  damage: "00.000"
+  acc: "00%"
+  critacc: "00%"
+  weapon: AK-47
+  win: "0"
+-
+  rank: "5"
+  player: nome player
+  kill: "00"
+  death: "00"
+  kd: "0.00"
+  bestscore: "000.000"
+  melekill: "00"
+  avglife: "00:00"
+  streak: "00"
+  damage: "00.000"
+  acc: "00%"
+  critacc: "00%"
+  weapon: AK-47
+  win: "0"
+-
+  rank: "6"
+  player: nome player
+  kill: "00"
+  death: "00"
+  kd: "0.00"
+  bestscore: "000.000"
+  melekill: "00"
+  avglife: "00:00"
+  streak: "00"
+  damage: "00.000"
+  acc: "00%"
+  critacc: "00%"
+  weapon: AK-47
+  win: "0"
+-
+  rank: "7"
+  player: nome player
+  kill: "00"
+  death: "00"
+  kd: "0.00"
+  bestscore: "000.000"
+  melekill: "00"
+  avglife: "00:00"
+  streak: "00"
+  damage: "00.000"
+  acc: "00%"
+  critacc: "00%"
+  weapon: AK-47
+  win: "0"
+-
+  rank: "8"
+  player: nome player
+  kill: "00"
+  death: "00"
+  kd: "0.00"
+  bestscore: "000.000"
+  melekill: "00"
+  avglife: "00:00"
+  streak: "00"
+  damage: "00.000"
+  acc: "00%"
+  critacc: "00%"
+  weapon: AK-47
+  win: "0"
+-
+  rank: "9"
+  player: nome player
+  kill: "00"
+  death: "00"
+  kd: "0.00"
+  bestscore: "000.000"
+  melekill: "00"
+  avglife: "00:00"
+  streak: "00"
+  damage: "00.000"
+  acc: "00%"
+  critacc: "00%"
+  weapon: AK-47
+  win: "0"
+-
+  rank: "10"
+  player: nome player
+  kill: "00"
+  death: "00"
+  kd: "0.00"
+  bestscore: "000.000"
+  melekill: "00"
+  avglife: "00:00"
+  streak: "00"
+  damage: "00.000"
+  acc: "00%"
+  critacc: "00%"
+  weapon: AK-47
+  win: "0"
+-
+  rank: "11"
+  player: nome player
+  kill: "00"
+  death: "00"
+  kd: "0.00"
+  bestscore: "000.000"
+  melekill: "00"
+  avglife: "00:00"
+  streak: "00"
+  damage: "00.000"
+  acc: "00%"
+  critacc: "00%"
+  weapon: AK-47
+  win: "0"
+-
+  rank: "12"
+  player: nome player
+  kill: "00"
+  death: "00"
+  kd: "0.00"
+  bestscore: "000.000"
+  melekill: "00"
+  avglife: "00:00"
+  streak: "00"
+  damage: "00.000"
+  acc: "00%"
+  critacc: "00%"
+  weapon: AK-47
+  win: "0"
+-
+  rank: "13"
+  player: nome player
+  kill: "00"
+  death: "00"
+  kd: "0.00"
+  bestscore: "000.000"
+  melekill: "00"
+  avglife: "00:00"
+  streak: "00"
+  damage: "00.000"
+  acc: "00%"
+  critacc: "00%"
+  weapon: AK-47
+  win: "0"
+-
+  rank: "14"
+  player: nome player
+  kill: "00"
+  death: "00"
+  kd: "0.00"
+  bestscore: "000.000"
+  melekill: "00"
+  avglife: "00:00"
+  streak: "00"
+  damage: "00.000"
+  acc: "00%"
+  critacc: "00%"
+  weapon: AK-47
+  win: "0"
+-
+  rank: "15"
+  player: nome player
+  kill: "00"
+  death: "00"
+  kd: "0.00"
+  bestscore: "000.000"
+  melekill: "00"
+  avglife: "00:00"
+  streak: "00"
+  damage: "00.000"
+  acc: "00%"
+  critacc: "00%"
+  weapon: AK-47
+  win: "0"
+-
+  rank: "16"
+  player: nome player
+  kill: "00"
+  death: "00"
+  kd: "0.00"
+  bestscore: "000.000"
+  melekill: "00"
+  avglife: "00:00"
+  streak: "00"
+  damage: "00.000"
+  acc: "00%"
+  critacc: "00%"
+  weapon: AK-47
+  win: "0"

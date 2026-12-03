@@ -1,0 +1,6 @@
+title: Collezione
+
+fields:
+  items:
+    label: Elementi della collezione
+    type: pagelist

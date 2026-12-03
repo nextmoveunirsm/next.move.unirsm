@@ -9,11 +9,14 @@
 <body>
   <?php
   $hasHeaderBlock = false;
+  $hasFooterBlock = false;
   foreach ($page->layout()->toLayouts() as $layout) {
     foreach ($layout->columns() as $col) {
       if ($col->blocks()->filterBy('type', 'header')->isNotEmpty()) {
         $hasHeaderBlock = true;
-        break 2;
+      }
+      if ($col->blocks()->filterBy('type', 'footer')->isNotEmpty()) {
+        $hasFooterBlock = true;
       }
     }
   }
@@ -25,6 +28,12 @@
   <main class="site-main">
     <?php snippet('layouts', ['field' => $page->layout()]) ?>
   </main>
+
+  <?php
+  if (!$hasFooterBlock) {
+    snippet('footer');
+  }
+  ?>
 
   <?= js('assets/js/hero-fit.js?v=' . filemtime(kirby()->root('index') . '/assets/js/hero-fit.js'), ['defer' => true]) ?>
 </body>

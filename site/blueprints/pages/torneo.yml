@@ -1,0 +1,112 @@
+title: Torneo
+icon: trophy
+
+fields:
+  date:
+    label: Data torneo (es. 11/02/2027)
+    type: text
+    default: 11/02/2027
+    required: true
+    width: 1/3
+  month:
+    label: Mese archivio (3 lettere, es. FEB)
+    type: text
+    default: FEB
+    width: 1/3
+  year:
+    label: Anno archivio (es. 2027)
+    type: text
+    default: "2027"
+    width: 1/3
+  standings:
+    label: Classifica giocatori
+    type: structure
+    columns:
+      rank:
+        label: "#"
+        width: 1/12
+      player:
+        label: Player
+        width: 3/12
+      kill:
+        label: Kill
+        width: 2/12
+      death:
+        label: Death
+        width: 2/12
+      kd:
+        label: K/D
+        width: 2/12
+      win:
+        label: Win
+        width: 2/12
+    fields:
+      rank:
+        label: "#"
+        type: text
+        width: 1/4
+      player:
+        label: Player
+        type: text
+        default: nome player
+        width: 3/4
+      kill:
+        label: Kill
+        type: text
+        default: "00"
+        width: 1/4
+      death:
+        label: Death
+        type: text
+        default: "00"
+        width: 1/4
+      kd:
+        label: K/D
+        type: text
+        default: "0.00"
+        width: 1/4
+      bestScore:
+        label: Score
+        type: text
+        default: "000.000"
+        width: 1/4
+      meleKill:
+        label: Mele Kill
+        type: text
+        default: "00"
+        width: 1/4
+      avgLife:
+        label: Avg. Life
+        type: text
+        default: "00:00"
+        width: 1/4
+      streak:
+        label: Streak
+        type: text
+        default: "00"
+        width: 1/4
+      damage:
+        label: Damage
+        type: text
+        default: "00.000"
+        width: 1/4
+      acc:
+        label: Acc.
+        type: text
+        default: "00%"
+        width: 1/4
+      critAcc:
+        label: Crit. Acc
+        type: text
+        default: "00%"
+        width: 1/4
+      weapon:
+        label: Weapon
+        type: text
+        default: AK-47
+        width: 1/4
+      win:
+        label: Win
+        type: text
+        default: "0"
+        width: 1/4

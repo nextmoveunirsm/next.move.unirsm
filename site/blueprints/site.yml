@@ -8,6 +8,7 @@ tabs:
       pages:
         label: Pagine del sito
         type: pagelist
+        status: listed
 
   menu:
     label: Menu
@@ -32,6 +33,43 @@ tabs:
             type: text
             help: Facoltativa. Se lasciata vuota verrà usato il titolo della pagina selezionata.
 
+  collections:
+    label: Collezioni
+    icon: layers
+    columns:
+      - width: 1/2
+        fields:
+          tornei:
+            label: Tornei
+            type: pagelist
+            parent: site.find("tornei")
+            templates: torneo
+            info: "{{ page.date }}"
+            empty: Nessun torneo inserito
+          eventi:
+            label: Eventi RISMA
+            type: pagelist
+            parent: site.find("eventi")
+            templates: evento
+            info: "{{ page.category }} · {{ page.date }}"
+            empty: Nessun evento inserito
+      - width: 1/2
+        fields:
+          libri:
+            label: Libri Bookshop
+            type: pagelist
+            parent: site.find("libri")
+            templates: libro
+            info: "{{ page.author }} · {{ page.price }}"
+            empty: Nessun libro inserito
+          oggetti:
+            label: Oggetti Negozio
+            type: pagelist
+            parent: site.find("oggetti")
+            templates: oggetto
+            info: "{{ page.author }} · {{ page.price }}"
+            empty: Nessun oggetto inserito
+
   settings:
     label: Impostazioni
     icon: cog
@@ -43,3 +81,47 @@ tabs:
         uploads:
           accept: image/*
         help: Carica o seleziona l'immagine del logo da mostrare nell'header del sito.
+      footerHeadline:
+        label: Footer globale (valido su tutto il sito)
+        type: headline
+        numbered: false
+      footerContactsTitle:
+        label: Titolo Contatti
+        type: text
+        default: Contatti
+        width: 1/3
+      footerPhone:
+        label: Telefono
+        type: text
+        default: "+378 0549 883 633"
+        width: 1/3
+      footerEmail:
+        label: Email
+        type: text
+        default: "next.move.unirsm@gmail.com"
+        width: 1/3
+      footerLocationTitle:
+        label: Titolo Posizione
+        type: text
+        default: Posizione
+        width: 1/3
+      footerAddressLine1:
+        label: Indirizzo (riga 1)
+        type: text
+        default: "Via Eugippo 6,"
+        width: 1/3
+      footerAddressLine2:
+        label: Indirizzo (riga 2)
+        type: text
+        default: "Città di San Marino"
+        width: 1/3
+      footerSocialTitle:
+        label: Titolo Social
+        type: text
+        default: Social
+        width: 1/3
+      footerSocials:
+        label: Righe Social (una per riga)
+        type: textarea
+        size: small
+        width: 2/3
