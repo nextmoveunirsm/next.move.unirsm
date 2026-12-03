@@ -1137,6 +1137,10 @@ a.nm-archive-grid__tile:hover {
 }
 
 .nm-vetrina__heading--purple {
+  font-weight: 700;
+  font-variation-settings: "wdth" 112.5, "wght" 700, "slnt" 0;
+  font-size: 2.05vw;
+  line-height: 1.08;
   color: var(--color-purple);
 }
 
