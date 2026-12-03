@@ -978,6 +978,41 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "about-contatti": {
+      computed: {
+        imageUrl() {
+          const img = this.content.image && this.content.image[0];
+          return img ? img.url : null;
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-about-contatti" @click="open">
+          <div class="k-block-type-nm-eventi-heading">{{ content.heading || "ABOUT" }}</div>
+          <div class="k-block-type-nm-about-contatti-grid">
+            <div class="k-block-type-nm-about-contatti-cell is-r1c1">
+              <div class="k-block-type-nm-about-contatti-title">{{ content.col1Title || "Telefono" }}</div>
+              <div class="k-block-type-nm-about-contatti-text">{{ content.col1Text || "+378 0549 883 633" }}</div>
+            </div>
+            <div class="k-block-type-nm-about-contatti-cell is-r1c2">
+              <div class="k-block-type-nm-about-contatti-title">{{ content.col2Title || "E-mail" }}</div>
+              <div class="k-block-type-nm-about-contatti-text">{{ content.col2Text || "next.move.unirsm@gmail.com" }}</div>
+            </div>
+            <div class="k-block-type-nm-about-contatti-media">
+              <img v-if="imageUrl" :src="imageUrl" alt="" />
+            </div>
+            <div class="k-block-type-nm-about-contatti-cell is-r2c1">
+              <div class="k-block-type-nm-about-contatti-title">{{ content.col3Title || "Social" }}</div>
+              <div class="k-block-type-nm-about-contatti-text">{{ content.col3Text || "" }}</div>
+            </div>
+            <div class="k-block-type-nm-about-contatti-cell is-r2c2">
+              <div class="k-block-type-nm-about-contatti-title">{{ content.col4Title || "Posizione" }}</div>
+              <div class="k-block-type-nm-about-contatti-text">{{ content.col4Text || "" }}</div>
+            </div>
+          </div>
+        </div>
+      `
+    },
+
     "griglia-testi": {
       computed: {
         bgClass() {

@@ -1,0 +1,55 @@
+name: Blocco About e contatti (4 colonne x 2 righe)
+icon: info
+preview: about-contatti
+fields:
+  heading:
+    label: Titolo pagina
+    type: text
+    default: ABOUT
+  col1Title:
+    label: Riga 1 · Colonna 1 — Titolo
+    type: text
+    default: Telefono
+    width: 1/2
+  col1Text:
+    label: Riga 1 · Colonna 1 — Testo
+    type: textarea
+    size: small
+    default: "+378 0549 883 633"
+    width: 1/2
+  col2Title:
+    label: Riga 1 · Colonna 2 — Titolo
+    type: text
+    default: E-mail
+    width: 1/2
+  col2Text:
+    label: Riga 1 · Colonna 2 — Testo
+    type: textarea
+    size: small
+    default: "next.move.unirsm@gmail.com"
+    width: 1/2
+  col3Title:
+    label: Riga 2 · Colonna 1 — Titolo
+    type: text
+    default: Social
+    width: 1/2
+  col3Text:
+    label: Riga 2 · Colonna 1 — Testo
+    type: textarea
+    size: small
+    width: 1/2
+  col4Title:
+    label: Riga 2 · Colonna 2 — Titolo
+    type: text
+    default: Posizione
+    width: 1/2
+  col4Text:
+    label: Riga 2 · Colonna 2 — Testo
+    type: textarea
+    size: small
+    width: 1/2
+  image:
+    label: Immagine orizzontale (colonne 3-4, righe 1-2)
+    type: files
+    max: 1
+    help: Facoltativa. Se vuota viene mostrato un rettangolo grigio chiaro.

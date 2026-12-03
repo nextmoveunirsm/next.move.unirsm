@@ -1650,6 +1650,97 @@ a.nm-singolo-libro__tag:hover {
   gap: 0.15em;
 }
 
+/* Custom Block: Blocco About e contatti (4 colonne x 2 righe) */
+.nm-about-contatti {
+  width: 100%;
+  padding: 7.5vw var(--page-margin) var(--page-margin);
+  background-color: var(--color-white);
+}
+
+.nm-about-contatti__heading {
+  margin: 0 0 var(--page-margin);
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-variation-settings: "wdth" 112.5, "wght" 600, "slnt" 0;
+  font-size: 2.6vw;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--color-purple);
+}
+
+.nm-about-contatti__grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  column-gap: var(--page-margin);
+  row-gap: var(--page-margin);
+  align-items: start;
+}
+
+.nm-about-contatti__cell {
+  min-width: 0;
+}
+
+.nm-about-contatti__cell--r1c1 {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.nm-about-contatti__cell--r1c2 {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.nm-about-contatti__cell--r2c1 {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.nm-about-contatti__cell--r2c2 {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.nm-about-contatti__media {
+  grid-column: 3 / 5;
+  grid-row: 1 / 3;
+  width: 100%;
+  height: 100%;
+  min-height: 25vw;
+  background-color: var(--color-gray-light);
+  overflow: hidden;
+}
+
+.nm-about-contatti__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nm-about-contatti__title {
+  margin: 0 0 0.7vw;
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-variation-settings: "wdth" 112.5, "wght" 700, "slnt" 0;
+  font-size: 2.05vw;
+  line-height: 1.08;
+  color: var(--color-purple);
+}
+
+.nm-about-contatti__text {
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-variation-settings: "wdth" 100, "wght" 400, "slnt" 0;
+  font-size: var(--font-size-description);
+  line-height: var(--line-height-description);
+  letter-spacing: var(--letter-spacing-description);
+  color: var(--color-black);
+  overflow-wrap: anywhere;
+}
+
 /* Custom Block: Blocco griglia testi (2 colonne) */
 .nm-griglia-testi {
   width: 100%;
@@ -2243,8 +2334,18 @@ a.nm-cta-banner__button:hover {
   .nm-singolo-evento__grid,
   .nm-singolo-libro__grid,
   .nm-griglia-testi__grid,
-  .nm-negozio__grid--3 {
+  .nm-negozio__grid--3,
+  .nm-about-contatti__grid {
     grid-template-columns: 1fr;
+  }
+
+  .nm-about-contatti__cell--r1c1,
+  .nm-about-contatti__cell--r1c2,
+  .nm-about-contatti__cell--r2c1,
+  .nm-about-contatti__cell--r2c2,
+  .nm-about-contatti__media {
+    grid-column: 1;
+    grid-row: auto;
   }
 
   .nm-singolo-libro__details-grid {
