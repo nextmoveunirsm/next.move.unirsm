@@ -33,7 +33,15 @@ fields:
   ctaLink:
     label: Link pulsante Scopri di più
     type: link
-    width: 1/2
+    width: 1/3
+  columns:
+    label: Numero colonne
+    type: select
+    default: "4"
+    width: 1/3
+    options:
+      "4": 4 colonne
+      "3": 3 colonne
   items:
     label: Oggetti (4 colonne)
     type: structure

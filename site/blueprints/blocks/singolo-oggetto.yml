@@ -36,23 +36,23 @@ fields:
     label: Titolo dettagli prodotto
     type: text
     default: Dettagli prodotto
-  material:
-    label: Materiale
+  producer:
+    label: Produttore
+    type: text
+    default: Nome Produttore
+    width: 1/2
+  materials:
+    label: Materiali
     type: text
     default: Ceramica
-    width: 1/2
-  technique:
-    label: Tecnica
-    type: text
-    default: Serigrafia
-    width: 1/2
-  edition:
-    label: Edizione
-    type: text
-    default: Edizione limitata
     width: 1/2
   dimensions:
     label: Dimensioni
     type: text
-    default: 20x30 cm
+    default: 20x15 cm
+    width: 1/2
+  weight:
+    label: Peso
+    type: text
+    default: 200 g
     width: 1/2

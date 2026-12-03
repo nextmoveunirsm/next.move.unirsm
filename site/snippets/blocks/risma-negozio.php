@@ -2,6 +2,7 @@
 $heading = $block->heading()->or('Negozio');
 $headingColor = $block->headingColor()->or('black')->value();
 $bg = $block->background()->or('purple-light')->value();
+$cols = $block->columns()->or('4')->value();
 $ctaLabel = $block->ctaLabel();
 $ctaUrl = $block->ctaLink()->toUrl();
 $items = $block->items()->toStructure();
@@ -48,7 +49,7 @@ if ($items->isNotEmpty()) {
     <?php endif ?>
   </div>
 
-  <div class="nm-negozio__grid">
+  <div class="nm-negozio__grid<?= $cols === '3' ? ' nm-negozio__grid--3' : '' ?>">
     <?php foreach ($cards as $card): ?>
       <?php $tag = $card['url'] ? 'a' : 'article'; ?>
       <<?= $tag ?> class="nm-negozio__card" <?= $card['url'] ? 'href="' . esc($card['url'], 'attr') . '"' : '' ?>>

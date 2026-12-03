@@ -1287,6 +1287,11 @@ a.nm-archive-grid__tile:hover {
   align-items: start;
 }
 
+.nm-negozio__grid--3 {
+  grid-template-columns: repeat(3, 25vw);
+  justify-content: space-between;
+}
+
 .nm-negozio__card {
   display: flex;
   flex-direction: column;
@@ -1533,7 +1538,9 @@ a.nm-archive-grid__tile:hover {
 }
 
 .nm-singolo-libro__frame--purple {
+  aspect-ratio: 16 / 10;
   background-color: var(--color-purple);
+  padding: 0 3.8vw;
 }
 
 .nm-singolo-libro__cover {
@@ -2231,7 +2238,8 @@ a.nm-cta-banner__button:hover {
 
   .nm-singolo-evento__grid,
   .nm-singolo-libro__grid,
-  .nm-griglia-testi__grid {
+  .nm-griglia-testi__grid,
+  .nm-negozio__grid--3 {
     grid-template-columns: 1fr;
   }
 

@@ -963,12 +963,12 @@ panel.plugin("nextmove/blocks", {
                 <div class="k-block-type-nm-singolo-libro-details-heading">{{ content.detailsHeading || "Dettagli prodotto" }}</div>
                 <div class="k-block-type-nm-singolo-libro-details-grid">
                   <div>
-                    <div v-if="content.material"><strong>Materiale:</strong> {{ content.material }}</div>
-                    <div v-if="content.technique"><strong>Tecnica:</strong> {{ content.technique }}</div>
+                    <div v-if="content.producer"><strong>Produttore:</strong> {{ content.producer }}</div>
+                    <div v-if="content.dimensions"><strong>Dimensioni:</strong> {{ content.dimensions }}</div>
                   </div>
                   <div>
-                    <div v-if="content.edition"><strong>Edizione:</strong> {{ content.edition }}</div>
-                    <div v-if="content.dimensions"><strong>Dimensioni:</strong> {{ content.dimensions }}</div>
+                    <div v-if="content.materials"><strong>Materiali:</strong> {{ content.materials }}</div>
+                    <div v-if="content.weight"><strong>Peso:</strong> {{ content.weight }}</div>
                   </div>
                 </div>
               </div>

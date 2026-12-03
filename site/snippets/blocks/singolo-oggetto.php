@@ -9,10 +9,10 @@ $tagHref        = ($tag->isNotEmpty() && $tagBaseUrl)
   ? $tagBaseUrl . (str_contains($tagBaseUrl, '?') ? '&' : '?') . 'tag=' . rawurlencode(strtoupper($tag->value()))
   : '';
 $detailsHeading = $block->detailsHeading()->or('Dettagli prodotto');
-$material       = $block->material();
-$technique      = $block->technique();
-$edition        = $block->edition();
+$producer       = $block->producer();
 $dimensions     = $block->dimensions();
+$materials      = $block->materials();
+$weight         = $block->weight();
 ?>
 <div class="nm-singolo-libro">
   <?php if ($author->isNotEmpty()): ?>
@@ -51,19 +51,19 @@ $dimensions     = $block->dimensions();
         <div class="nm-singolo-libro__details-heading"><?= $detailsHeading->esc() ?></div>
         <div class="nm-singolo-libro__details-grid">
           <div class="nm-singolo-libro__details-col">
-            <?php if ($material->isNotEmpty()): ?>
-              <div><strong>Materiale:</strong> <?= $material->esc() ?></div>
-            <?php endif ?>
-            <?php if ($technique->isNotEmpty()): ?>
-              <div><strong>Tecnica:</strong> <?= $technique->esc() ?></div>
-            <?php endif ?>
-          </div>
-          <div class="nm-singolo-libro__details-col">
-            <?php if ($edition->isNotEmpty()): ?>
-              <div><strong>Edizione:</strong> <?= $edition->esc() ?></div>
+            <?php if ($producer->isNotEmpty()): ?>
+              <div><strong>Produttore:</strong> <?= $producer->esc() ?></div>
             <?php endif ?>
             <?php if ($dimensions->isNotEmpty()): ?>
               <div><strong>Dimensioni:</strong> <?= $dimensions->esc() ?></div>
+            <?php endif ?>
+          </div>
+          <div class="nm-singolo-libro__details-col">
+            <?php if ($materials->isNotEmpty()): ?>
+              <div><strong>Materiali:</strong> <?= $materials->esc() ?></div>
+            <?php endif ?>
+            <?php if ($weight->isNotEmpty()): ?>
+              <div><strong>Peso:</strong> <?= $weight->esc() ?></div>
             <?php endif ?>
           </div>
         </div>

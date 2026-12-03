@@ -923,7 +923,9 @@
 }
 
 .k-block-type-nm-singolo-libro-frame.is-purple {
+  aspect-ratio: 16 / 10;
   background-color: #9D00FF;
+  padding: 0 18px;
 }
 
 .k-block-type-nm-singolo-libro-cover {
