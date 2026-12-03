@@ -858,6 +858,45 @@
   color: #000000;
 }
 
+/* Griglia Testi 2x2 Block Preview */
+.k-block-type-nm-griglia-testi {
+  width: 100%;
+  background-color: rgba(157, 0, 255, 0.2);
+  padding: 14px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.k-block-type-nm-griglia-testi.is-green-light {
+  background-color: rgba(198, 255, 0, 0.2);
+}
+
+.k-block-type-nm-griglia-testi.is-white {
+  background-color: #FFFFFF;
+}
+
+.k-block-type-nm-griglia-testi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.k-block-type-nm-griglia-testi-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #9D00FF;
+  margin-bottom: 6px;
+  line-height: 1.1;
+}
+
+.k-block-type-nm-griglia-testi-body {
+  font-size: 0.68rem;
+  line-height: 1.4;
+  color: #9D00FF;
+}
+
 /* Button Block Preview */
 .k-block-type-nm-button {
   display: flex;

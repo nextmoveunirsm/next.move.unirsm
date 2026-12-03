@@ -767,6 +767,47 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "griglia-testi": {
+      computed: {
+        bgClass() {
+          return "is-" + (this.content.background || "purple-light");
+        },
+        cards() {
+          const items = Array.isArray(this.content.items) && this.content.items.length
+            ? this.content.items
+            : [
+                { title: "TITOLO SEGNAPOSTO 01", text: "Lorem ipsum dolor sit amet..." },
+                { title: "TITOLO SEGNAPOSTO 02", text: "Lorem ipsum dolor sit amet..." },
+                { title: "TITOLO SEGNAPOSTO 03", text: "Lorem ipsum dolor sit amet..." },
+                { title: "TITOLO SEGNAPOSTO 04", text: "Lorem ipsum dolor sit amet..." }
+              ];
+          return items.map((item) => {
+            const raw = item.text || "";
+            const escaped = raw
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;");
+            return {
+              title: item.title || "TITOLO SEGNAPOSTO",
+              html: escaped
+                .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+                .replace(/\n/g, "<br>")
+            };
+          });
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-griglia-testi" :class="bgClass" @click="open">
+          <div class="k-block-type-nm-griglia-testi-grid">
+            <div v-for="(card, idx) in cards" :key="idx" class="k-block-type-nm-griglia-testi-item">
+              <div class="k-block-type-nm-griglia-testi-title">{{ card.title }}</div>
+              <div class="k-block-type-nm-griglia-testi-body" v-html="card.html" />
+            </div>
+          </div>
+        </div>
+      `
+    },
+
     button: {
       computed: {
         btnStyle() {

@@ -1,0 +1,25 @@
+name: Blocco griglia testi (2 colonne)
+icon: grid
+preview: griglia-testi
+fields:
+  background:
+    label: Colore di sfondo
+    type: select
+    default: purple-light
+    options:
+      purple-light: Viola chiaro (#9D00FF 20%)
+      green-light: Verde chiaro (#C6FF00 20%)
+      white: Bianco (#FFFFFF)
+  items:
+    label: Elementi griglia (2 colonne)
+    type: structure
+    fields:
+      title:
+        label: Titolo grande
+        type: text
+        default: TITOLO SEGNAPOSTO
+      text:
+        label: Testo piccolo
+        type: textarea
+        size: medium
+        help: Usa **parola** per il grassetto.
