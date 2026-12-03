@@ -1,0 +1,49 @@
+Title: Player 13
+
+----
+
+Kill: 22
+
+----
+
+Death: 23
+
+----
+
+Bestscore: 076.500
+
+----
+
+Win: 0
+
+----
+
+Melekill: 1
+
+----
+
+Avglife: 01:45
+
+----
+
+Streak: 3
+
+----
+
+Damage: 10.200
+
+----
+
+Acc: 33%
+
+----
+
+Critacc: 11%
+
+----
+
+Weapon: UMP
+
+----
+
+Uuid: imlydipg9g6x32ik

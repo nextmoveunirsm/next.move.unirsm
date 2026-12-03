@@ -11,11 +11,3 @@ Month: FEB
 ----
 
 Year: 2027
-
-----
-
-Csvfile: - classifica.csv
-
-----
-
-Uuid: njiespi1w5lyoas3

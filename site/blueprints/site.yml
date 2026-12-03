@@ -39,20 +39,20 @@ tabs:
     columns:
       - width: 1/2
         fields:
-          giocatori:
-            label: Giocatori (schede classifica — solo Panel)
-            type: pagelist
-            parent: site.find("giocatori")
-            templates: giocatore
-            info: "Kill {{ page.kill }} · Death {{ page.death }} · Score {{ page.bestScore }} · Win {{ page.win }}"
-            empty: Nessun giocatore inserito
           tornei:
-            label: Tornei
+            label: Tornei (dentro ogni torneo ci sono i giocatori)
             type: pagelist
             parent: site.find("tornei")
             templates: torneo
             info: "{{ page.date }}"
             empty: Nessun torneo inserito
+          giocatori:
+            label: Classifica Generale Giocatori (Automatica — media tornei)
+            type: pagelist
+            parent: site.find("giocatori")
+            create: false
+            info: "K/D {{ page.kd }} · Score {{ page.bestScore }} · Tornei: {{ page.tournaments }}"
+            empty: Inserisci i giocatori dentro i Tornei per generare la media generale
           eventi:
             label: Eventi RISMA
             type: pagelist

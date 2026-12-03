@@ -1,0 +1,49 @@
+Title: Player 2
+
+----
+
+Kill: 51
+
+----
+
+Death: 24
+
+----
+
+Bestscore: 119.200
+
+----
+
+Win: 4
+
+----
+
+Melekill: 4
+
+----
+
+Avglife: 02:45
+
+----
+
+Streak: 7
+
+----
+
+Damage: 21.300
+
+----
+
+Acc: 44%
+
+----
+
+Critacc: 19%
+
+----
+
+Weapon: M4A1
+
+----
+
+Uuid: xrkd9ehyodctqy9b

@@ -1,0 +1,49 @@
+Title: Player 5
+
+----
+
+Kill: 29
+
+----
+
+Death: 14
+
+----
+
+Bestscore: 098.500
+
+----
+
+Win: 2
+
+----
+
+Melekill: 5
+
+----
+
+Avglife: 02:30
+
+----
+
+Streak: 6
+
+----
+
+Damage: 14.200
+
+----
+
+Acc: 41%
+
+----
+
+Critacc: 16%
+
+----
+
+Weapon: MP5
+
+----
+
+Uuid: 6khfffsyxfnhhhxy

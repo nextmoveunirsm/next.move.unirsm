@@ -1,0 +1,49 @@
+Title: Player 9
+
+----
+
+Kill: 27
+
+----
+
+Death: 19
+
+----
+
+Bestscore: 089.400
+
+----
+
+Win: 1
+
+----
+
+Melekill: 3
+
+----
+
+Avglife: 02:10
+
+----
+
+Streak: 4
+
+----
+
+Damage: 12.800
+
+----
+
+Acc: 37%
+
+----
+
+Critacc: 14%
+
+----
+
+Weapon: P90
+
+----
+
+Uuid: 3zbj8u3lm6wflet6

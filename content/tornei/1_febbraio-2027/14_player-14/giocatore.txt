@@ -1,0 +1,49 @@
+Title: Player 14
+
+----
+
+Kill: 28
+
+----
+
+Death: 18
+
+----
+
+Bestscore: 091.200
+
+----
+
+Win: 1
+
+----
+
+Melekill: 4
+
+----
+
+Avglife: 02:18
+
+----
+
+Streak: 5
+
+----
+
+Damage: 13.500
+
+----
+
+Acc: 38%
+
+----
+
+Critacc: 15%
+
+----
+
+Weapon: M4A1
+
+----
+
+Uuid: hb4kmy0zyd9syduv

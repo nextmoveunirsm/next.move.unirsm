@@ -9,8 +9,8 @@ $ctaUrl = $block->ctaLink()->toUrl();
 
 // Determine data source
 $source = $block->source()->value();
-if (empty($source)) {
-  $source = $block->rows()->toStructure()->isNotEmpty() ? 'manual' : 'players';
+if (empty($source) || $source === 'players') {
+  $source = 'general';
 }
 
 $torneiParent = $site->find('tornei');
@@ -31,88 +31,27 @@ if ($showDate) {
     $date = $block->date()->value();
   } elseif ($tournamentPage && $tournamentPage->date()->isNotEmpty()) {
     $date = $tournamentPage->date()->value();
-  } elseif ($latestTournament && $latestTournament->date()->isNotEmpty()) {
+  } elseif ($source !== 'general' && $latestTournament && $latestTournament->date()->isNotEmpty()) {
     $date = $latestTournament->date()->value();
   }
 }
 
 $items = [];
 
-if ($source === 'players') {
-  $giocatoriParent = $site->find('giocatori');
-  if ($giocatoriParent) {
-    $players = $giocatoriParent->children()->listed();
-    if ($players->isEmpty()) {
-      $players = $giocatoriParent->children();
-    }
-    foreach ($players as $p) {
-      $killNum  = (float)preg_replace('/[^0-9.]/', '', $p->kill()->or('0')->value());
-      $deathNum = (float)preg_replace('/[^0-9.]/', '', $p->death()->or('0')->value());
-      $kdVal    = $deathNum > 0 ? ($killNum / $deathNum) : $killNum;
-
-      $scoreStr  = $p->bestScore()->or('000.000')->value();
-      $scoreNum  = (float)preg_replace('/[^0-9]/', '', $scoreStr);
-      $dmgStr    = $p->damage()->or('00.000')->value();
-      $dmgNum    = (float)preg_replace('/[^0-9]/', '', $dmgStr);
-      $meleNum   = (float)preg_replace('/[^0-9.]/', '', $p->meleKill()->or('0')->value());
-      $streakNum = (float)preg_replace('/[^0-9.]/', '', $p->streak()->or('0')->value());
-      $accStr    = $p->acc()->or('00%')->value();
-      $accNum    = (float)preg_replace('/[^0-9.]/', '', $accStr);
-      $winNum    = (float)preg_replace('/[^0-9.]/', '', $p->win()->or('0')->value());
-
-      $sortMap = [
-        'score'    => $scoreNum,
-        'kd'       => $kdVal,
-        'kill'     => $killNum,
-        'win'      => $winNum,
-        'damage'   => $dmgNum,
-        'streak'   => $streakNum,
-        'meleKill' => $meleNum,
-        'acc'      => $accNum,
-      ];
-
-      $items[] = [
-        'rank'      => '',
-        'player'    => $p->title()->value(),
-        'kill'      => str_pad((string)(int)$killNum, 2, '0', STR_PAD_LEFT),
-        'death'     => str_pad((string)(int)$deathNum, 2, '0', STR_PAD_LEFT),
-        'kd'        => number_format($kdVal, 2, '.', ''),
-        'bestScore' => $scoreStr,
-        'meleKill'  => str_pad((string)(int)$meleNum, 2, '0', STR_PAD_LEFT),
-        'avgLife'   => $p->avgLife()->or('00:00')->value(),
-        'streak'    => str_pad((string)(int)$streakNum, 2, '0', STR_PAD_LEFT),
-        'damage'    => $dmgStr,
-        'acc'       => $accStr,
-        'critAcc'   => $p->critAcc()->or('00%')->value(),
-        'weapon'    => $p->weapon()->or('AK-47')->value(),
-        'win'       => (string)(int)$winNum,
-        '_primary'  => $sortMap[$sortBy] ?? $scoreNum,
-        '_tiebreak' => $scoreNum,
-      ];
-    }
-
-    usort($items, function ($a, $b) {
-      if ($b['_primary'] !== $a['_primary']) {
-        return $b['_primary'] <=> $a['_primary'];
-      }
-      return $b['_tiebreak'] <=> $a['_tiebreak'];
-    });
-
-    foreach ($items as $idx => &$item) {
-      $item['rank'] = (string)($idx + 1);
-      unset($item['_primary'], $item['_tiebreak']);
-    }
-    unset($item);
+if ($source === 'general') {
+  $generalePage = $site->find('giocatori');
+  if ($generalePage && method_exists($generalePage, 'aggregatePlayers')) {
+    $items = $generalePage->aggregatePlayers($sortBy);
   }
 } elseif ($tournamentPage && method_exists($tournamentPage, 'leaderboardRows')) {
-  $items = $tournamentPage->leaderboardRows();
+  $items = $tournamentPage->leaderboardRows($sortBy);
 } else {
   $rows = $block->rows()->toStructure();
   $i = 1;
   foreach ($rows as $row) {
     $items[] = [
       'rank'      => $row->rank()->or((string)$i)->value(),
-      'player'    => $row->player()->or('nome player')->value(),
+      'player'    => $row->player()->or('Player ' . $i)->value(),
       'kill'      => $row->kill()->or('00')->value(),
       'death'     => $row->death()->or('00')->value(),
       'kd'        => $row->kd()->or('0.00')->value(),

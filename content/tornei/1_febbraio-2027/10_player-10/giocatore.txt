@@ -1,0 +1,49 @@
+Title: Player 10
+
+----
+
+Kill: 31
+
+----
+
+Death: 17
+
+----
+
+Bestscore: 096.700
+
+----
+
+Win: 2
+
+----
+
+Melekill: 5
+
+----
+
+Avglife: 02:35
+
+----
+
+Streak: 6
+
+----
+
+Damage: 14.900
+
+----
+
+Acc: 40%
+
+----
+
+Critacc: 17%
+
+----
+
+Weapon: FAMAS
+
+----
+
+Uuid: 6ehmrm4oapk2e1yb

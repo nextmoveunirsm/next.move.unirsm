@@ -5,23 +5,21 @@ fields:
   source:
     label: Origine dati classifica
     type: select
-    default: players
+    default: latest
     width: 1/2
     options:
-      players: Automatico — Collezione Giocatori
-      latest: Automatico — Ultimo torneo (CSV)
+      general: Automatico — Classifica Generale (media di tutti i tornei)
+      latest: Automatico — Ultimo torneo
       tournament: Seleziona un torneo specifico
       manual: Inserimento manuale
   sortBy:
-    label: Ordina giocatori per (criterio classifica)
+    label: Ordina giocatori per
     type: select
     default: kd
     width: 1/2
-    when:
-      source: players
     options:
+      kd: K/D (rapporto più alto)
       score: Score (punteggio più alto)
-      kd: K/D (miglior rapporto Kill/Death)
       kill: Kill (più uccisioni)
       win: Win (più vittorie)
       damage: Damage (più danno)
@@ -58,7 +56,7 @@ fields:
     min: 0
     width: 1/2
   date:
-    label: Data (facoltativa — se vuota usa quella dell'ultimo torneo)
+    label: Data (facoltativa — se vuota usa quella del torneo)
     type: text
     placeholder: GG/MM/AAAA
     width: 1/2
@@ -84,7 +82,7 @@ fields:
       player:
         label: Player
         type: text
-        default: nome player
+        default: Player 1
         width: 3/4
       kill:
         label: Kill

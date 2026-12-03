@@ -1,0 +1,49 @@
+Title: Player 3
+
+----
+
+Kill: 36
+
+----
+
+Death: 11
+
+----
+
+Bestscore: 115.800
+
+----
+
+Win: 6
+
+----
+
+Melekill: 8
+
+----
+
+Avglife: 03:40
+
+----
+
+Streak: 11
+
+----
+
+Damage: 16.900
+
+----
+
+Acc: 52%
+
+----
+
+Critacc: 27%
+
+----
+
+Weapon: AWP
+
+----
+
+Uuid: 0hqyhqlgs4lrbjzc

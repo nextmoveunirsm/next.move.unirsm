@@ -1,0 +1,83 @@
+title: Giocatore (Media Generale — Automatica)
+icon: user
+
+options:
+  preview: false
+  create: false
+  update: false
+  delete: false
+  duplicate: false
+  changeSlug: false
+  changeStatus: false
+  changeTitle: false
+
+fields:
+  infoBanner:
+    type: info
+    theme: positive
+    text: Scheda calcolata automaticamente come media di tutti i tornei a cui il giocatore ha partecipato. Per modificare i valori, aggiorna le schede dentro Collezioni → Tornei.
+  tournaments:
+    label: Tornei disputati
+    type: text
+    disabled: true
+    width: 1/4
+  kd:
+    label: K/D (media)
+    type: text
+    disabled: true
+    width: 1/4
+  kill:
+    label: Kill (media)
+    type: text
+    disabled: true
+    width: 1/4
+  death:
+    label: Death (media)
+    type: text
+    disabled: true
+    width: 1/4
+  bestScore:
+    label: Score (media)
+    type: text
+    disabled: true
+    width: 1/4
+  meleKill:
+    label: Mele Kill (media)
+    type: text
+    disabled: true
+    width: 1/4
+  avgLife:
+    label: Avg. Life (media)
+    type: text
+    disabled: true
+    width: 1/4
+  streak:
+    label: Streak (media)
+    type: text
+    disabled: true
+    width: 1/4
+  damage:
+    label: Damage (media)
+    type: text
+    disabled: true
+    width: 1/4
+  acc:
+    label: Acc. (media)
+    type: text
+    disabled: true
+    width: 1/4
+  critAcc:
+    label: Crit. Acc (media)
+    type: text
+    disabled: true
+    width: 1/4
+  weapon:
+    label: Weapon
+    type: text
+    disabled: true
+    width: 1/4
+  win:
+    label: Win (media)
+    type: text
+    disabled: true
+    width: 1/4
