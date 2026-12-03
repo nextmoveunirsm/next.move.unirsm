@@ -18,7 +18,7 @@ if ($items->isNotEmpty()) {
   }
 } else {
   $defaults = ['ABBIGLIAMENTO', 'STAMPA', 'PRODOTTI'];
-  for ($i = 0; $i < 24; $i++) {
+  for ($i = 0; $i < 16; $i++) {
     $cards[] = [
       'image'      => null,
       'author'     => 'Autore',
@@ -48,16 +48,16 @@ if ($items->isNotEmpty()) {
     </div>
   <?php endif ?>
 
-  <div class="nm-bookshop__grid nm-bookshop-archivio__grid">
+  <div class="nm-negozio__grid">
     <?php foreach ($cards as $card): ?>
       <?php $tag = $card['url'] ? 'a' : 'article'; ?>
       <<?= $tag ?>
-        class="nm-bookshop__card"
+        class="nm-negozio__card"
         data-nm-category="<?= esc($card['category'], 'attr') ?>"
         <?= $card['url'] ? 'href="' . esc($card['url'], 'attr') . '"' : '' ?>
       >
-        <div class="nm-bookshop__frame">
-          <div class="nm-bookshop__cover">
+        <div class="nm-negozio__frame">
+          <div class="nm-negozio__media">
             <?php if ($card['image']): ?>
               <img src="<?= $card['image']->url() ?>" alt="<?= $card['image']->alt()->or($card['objectName'])->esc() ?>">
             <?php endif ?>

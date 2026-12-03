@@ -11,7 +11,7 @@ fields:
     type: text
     default: ABBIGLIAMENTO, STAMPA, PRODOTTI
   items:
-    label: Oggetti (griglia a 6 colonne)
+    label: Oggetti (griglia a 4 colonne)
     type: structure
     fields:
       image:

@@ -627,11 +627,11 @@ panel.plugin("nextmove/blocks", {
           <div class="k-block-type-nm-eventi-tags">
             <span v-for="(tag, idx) in tagList" :key="idx" class="k-block-type-nm-eventi-tag">{{ tag }}</span>
           </div>
-          <div class="k-block-type-nm-bookshop-grid">
-            <div v-for="(card, idx) in previewCards" :key="idx" class="k-block-type-nm-bookshop-card">
-              <div class="k-block-type-nm-bookshop-frame">
+          <div class="k-block-type-nm-negozio-grid">
+            <div v-for="(card, idx) in previewCards" :key="idx" class="k-block-type-nm-negozio-card">
+              <div class="k-block-type-nm-negozio-frame">
                 <div
-                  class="k-block-type-nm-bookshop-cover"
+                  class="k-block-type-nm-negozio-media"
                   :style="getImageUrl(card) ? { backgroundImage: 'url(' + getImageUrl(card) + ')' } : {}"
                 />
               </div>
