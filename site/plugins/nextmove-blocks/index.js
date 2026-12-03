@@ -555,6 +555,50 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "bookshop-archivio": {
+      computed: {
+        tagList() {
+          const raw = this.content.tags || "ARCHITETTURA, ARTE, DESIGN, LETTERATURA";
+          return raw.split(",").map((s) => s.trim()).filter(Boolean);
+        },
+        previewCards() {
+          return Array.isArray(this.content.items) && this.content.items.length
+            ? this.content.items
+            : Array.from({ length: 12 }, () => ({
+                author: "Autore",
+                bookTitle: "Titolo del libro",
+                price: "€ 20,00"
+              }));
+        }
+      },
+      methods: {
+        getImageUrl(item) {
+          return item && item.image && item.image[0] ? item.image[0].url : null;
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-bookshop-archivio" @click="open">
+          <div class="k-block-type-nm-eventi-heading">{{ content.heading || "EDICOLA 518" }}</div>
+          <div class="k-block-type-nm-eventi-tags">
+            <span v-for="(tag, idx) in tagList" :key="idx" class="k-block-type-nm-eventi-tag">{{ tag }}</span>
+          </div>
+          <div class="k-block-type-nm-bookshop-grid">
+            <div v-for="(card, idx) in previewCards" :key="idx" class="k-block-type-nm-bookshop-card">
+              <div class="k-block-type-nm-bookshop-frame">
+                <div
+                  class="k-block-type-nm-bookshop-cover"
+                  :style="getImageUrl(card) ? { backgroundImage: 'url(' + getImageUrl(card) + ')' } : {}"
+                />
+              </div>
+              <div class="k-block-type-nm-vetrina-title">{{ card.author || "Autore" }}</div>
+              <div v-if="card.bookTitle" class="k-block-type-nm-vetrina-detail">{{ card.bookTitle }}</div>
+              <div v-if="card.price" class="k-block-type-nm-vetrina-date">{{ card.price }}</div>
+            </div>
+          </div>
+        </div>
+      `
+    },
+
     "titolo-testo": {
       computed: {
         variantClass() {

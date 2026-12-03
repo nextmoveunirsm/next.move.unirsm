@@ -1,0 +1,44 @@
+name: Blocco archivio bookshop (con tag)
+icon: book
+preview: bookshop-archivio
+fields:
+  heading:
+    label: Titolo sezione
+    type: text
+    default: EDICOLA 518
+  tags:
+    label: Tag di filtro (separati da virgola)
+    type: text
+    default: ARCHITETTURA, ARTE, DESIGN, LETTERATURA
+  items:
+    label: Libri (griglia a 6 colonne)
+    type: structure
+    fields:
+      image:
+        label: Copertina
+        type: files
+        max: 1
+      author:
+        label: Autore
+        type: text
+        default: Autore
+      bookTitle:
+        label: Titolo del libro
+        type: text
+        default: Titolo del libro
+      price:
+        label: Prezzo
+        type: text
+        default: € 20,00
+      category:
+        label: Categoria (tag)
+        type: select
+        default: ARCHITETTURA
+        options:
+          ARCHITETTURA: ARCHITETTURA
+          ARTE: ARTE
+          DESIGN: DESIGN
+          LETTERATURA: LETTERATURA
+      link:
+        label: Link pagina singolo libro
+        type: link

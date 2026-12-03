@@ -616,6 +616,15 @@
   text-transform: uppercase;
 }
 
+/* Bookshop Archivio Preview */
+.k-block-type-nm-bookshop-archivio {
+  width: 100%;
+  padding: 12px;
+  background-color: #FFFFFF;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
 /* Title + Text (2 Columns) Preview */
 .k-block-type-nm-title-text {
   display: grid;

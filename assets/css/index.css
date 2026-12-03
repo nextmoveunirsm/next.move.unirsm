@@ -1357,6 +1357,17 @@ a.nm-archive-grid__tile:hover {
   padding: 0.3em 0.65em;
 }
 
+/* Custom Block: Blocco archivio bookshop con tag */
+.nm-bookshop-archivio {
+  width: 100%;
+  padding: var(--page-margin);
+  background-color: var(--color-white);
+}
+
+.nm-bookshop-archivio__grid {
+  row-gap: var(--page-margin);
+}
+
 /* Custom Block: Blocco singolo evento */
 .nm-singolo-evento {
   width: 100%;
