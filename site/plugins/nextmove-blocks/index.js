@@ -1013,6 +1013,48 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "about-nextmove": {
+      methods: {
+        formatBody(raw) {
+          const text = raw || "";
+          return text
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+            .replace(/\n/g, "<br>");
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-about-nextmove" @click="open">
+          <div class="k-block-type-nm-about-nextmove-grid">
+            <div class="k-block-type-nm-about-nextmove-logo">
+              <img src="/assets/images/logo-next.svg" alt="NEXT" />
+            </div>
+            <div class="k-block-type-nm-about-contatti-cell">
+              <div class="k-block-type-nm-about-contatti-title">{{ content.col1Title || "Il progetto" }}</div>
+              <div class="k-block-type-nm-about-contatti-text" v-html="formatBody(content.col1Text)" />
+            </div>
+            <div class="k-block-type-nm-about-contatti-cell">
+              <div class="k-block-type-nm-about-contatti-title">{{ content.col2Title || "Il nostro obiettivo" }}</div>
+              <div class="k-block-type-nm-about-contatti-text" v-html="formatBody(content.col2Text)" />
+            </div>
+            <div class="k-block-type-nm-about-contatti-cell">
+              <div class="k-block-type-nm-about-contatti-title">{{ content.col3Title || "Selezioni" }}</div>
+              <div class="k-block-type-nm-about-contatti-text" v-html="formatBody(content.col3Text)" />
+            </div>
+            <div class="k-block-type-nm-about-contatti-cell">
+              <div class="k-block-type-nm-about-contatti-title">{{ content.col4Title || "Deathmatch" }}</div>
+              <div class="k-block-type-nm-about-contatti-text" v-html="formatBody(content.col4Text)" />
+            </div>
+            <div class="k-block-type-nm-about-nextmove-logo">
+              <img src="/assets/images/logo-move.svg" alt="MOVE" />
+            </div>
+          </div>
+        </div>
+      `
+    },
+
     "griglia-testi": {
       computed: {
         bgClass() {

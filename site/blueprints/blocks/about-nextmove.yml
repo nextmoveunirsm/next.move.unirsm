@@ -1,0 +1,48 @@
+name: Blocco griglia NEXT MOVE (4 colonne x 2 righe)
+icon: grid
+preview: about-nextmove
+fields:
+  col1Title:
+    label: Riga 1 · Colonna 3 — Titolo
+    type: text
+    default: Il progetto
+    width: 1/2
+  col2Title:
+    label: Riga 1 · Colonna 4 — Titolo
+    type: text
+    default: Il nostro obiettivo
+    width: 1/2
+  col1Text:
+    label: Riga 1 · Colonna 3 — Testo
+    type: textarea
+    size: medium
+    help: Usa **parola** per il grassetto.
+    width: 1/2
+  col2Text:
+    label: Riga 1 · Colonna 4 — Testo
+    type: textarea
+    size: medium
+    help: Usa **parola** per il grassetto.
+    width: 1/2
+  col3Title:
+    label: Riga 2 · Colonna 1 — Titolo
+    type: text
+    default: Selezioni
+    width: 1/2
+  col4Title:
+    label: Riga 2 · Colonna 2 — Titolo
+    type: text
+    default: Deathmatch
+    width: 1/2
+  col3Text:
+    label: Riga 2 · Colonna 1 — Testo
+    type: textarea
+    size: medium
+    help: Usa **parola** per il grassetto.
+    width: 1/2
+  col4Text:
+    label: Riga 2 · Colonna 2 — Testo
+    type: textarea
+    size: medium
+    help: Usa **parola** per il grassetto.
+    width: 1/2

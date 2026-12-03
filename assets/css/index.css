@@ -1741,6 +1741,57 @@ a.nm-singolo-libro__tag:hover {
   overflow-wrap: anywhere;
 }
 
+/* Custom Block: Blocco griglia NEXT MOVE (4 colonne x 2 righe) */
+.nm-about-nextmove {
+  width: 100%;
+  padding: var(--page-margin);
+  background-color: var(--color-white);
+}
+
+.nm-about-nextmove__grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--page-margin);
+  row-gap: 3.5vw;
+  align-items: start;
+}
+
+.nm-about-nextmove__logo {
+  grid-column: span 2;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+}
+
+.nm-about-nextmove__logo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.nm-about-nextmove__cell {
+  min-width: 0;
+}
+
+.nm-about-nextmove__body {
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-variation-settings: "wdth" 100, "wght" 400, "slnt" 0;
+  font-size: var(--font-size-description);
+  line-height: var(--line-height-description);
+  letter-spacing: var(--letter-spacing-description);
+  color: var(--color-black);
+}
+
+.nm-about-nextmove__body p {
+  margin: 0;
+}
+
+.nm-about-nextmove__body p + p {
+  margin-top: 0.6em;
+}
+
 /* Custom Block: Blocco griglia testi (2 colonne) */
 .nm-griglia-testi {
   width: 100%;
@@ -2335,8 +2386,13 @@ a.nm-cta-banner__button:hover {
   .nm-singolo-libro__grid,
   .nm-griglia-testi__grid,
   .nm-negozio__grid--3,
-  .nm-about-contatti__grid {
+  .nm-about-contatti__grid,
+  .nm-about-nextmove__grid {
     grid-template-columns: 1fr;
+  }
+
+  .nm-about-nextmove__logo {
+    grid-column: 1;
   }
 
   .nm-about-contatti__cell--r1c1,

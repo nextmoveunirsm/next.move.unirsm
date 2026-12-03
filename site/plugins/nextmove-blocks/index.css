@@ -1028,6 +1028,32 @@
   overflow-wrap: anywhere;
 }
 
+/* About NEXT MOVE Grid Preview */
+.k-block-type-nm-about-nextmove {
+  width: 100%;
+  background-color: #FFFFFF;
+  padding: 14px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.k-block-type-nm-about-nextmove-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.k-block-type-nm-about-nextmove-logo {
+  grid-column: span 2;
+}
+
+.k-block-type-nm-about-nextmove-logo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 /* Griglia Testi 2x2 Block Preview */
 .k-block-type-nm-griglia-testi {
   width: 100%;
