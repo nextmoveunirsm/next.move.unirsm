@@ -2,8 +2,17 @@ name: Blocco titolo e testo (2 colonne)
 icon: text
 preview: titolo-testo
 fields:
+  variant:
+    label: Stile blocco
+    type: select
+    default: default
+    options:
+      default: Standard (sfondo bianco, titolo nero)
+      hero-purple-light: Intestazione viola chiaro (titolo grande viola)
+      hero-green-light: Intestazione verde chiaro (titolo grande viola)
+      hero-white: Intestazione bianca (titolo grande viola)
   heading:
-    label: Titolo (colonna sinistra, B Semibold nero)
+    label: Titolo (colonna sinistra)
     type: text
     default: Incontri
     required: true
@@ -11,3 +20,4 @@ fields:
     label: Testo (colonna destra, default viola)
     type: textarea
     required: true
+    help: Usa **parola** per il grassetto.

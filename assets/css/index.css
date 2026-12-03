@@ -1511,6 +1511,24 @@ a.nm-archive-grid__tile:hover {
   background-color: var(--color-white);
 }
 
+.nm-title-text--hero-purple-light,
+.nm-title-text--hero-green-light,
+.nm-title-text--hero-white {
+  padding: 7.5vw var(--page-margin) var(--page-margin);
+}
+
+.nm-title-text--hero-purple-light {
+  background-color: var(--color-purple-light);
+}
+
+.nm-title-text--hero-green-light {
+  background-color: var(--color-green-light);
+}
+
+.nm-title-text--hero-white {
+  background-color: var(--color-white);
+}
+
 .nm-title-text__grid {
   width: 100%;
   display: grid;
@@ -1529,6 +1547,16 @@ a.nm-archive-grid__tile:hover {
   color: var(--color-black);
 }
 
+.nm-title-text--hero-purple-light .nm-title-text__heading,
+.nm-title-text--hero-green-light .nm-title-text__heading,
+.nm-title-text--hero-white .nm-title-text__heading {
+  font-size: 2.6vw;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--color-purple);
+}
+
 .nm-title-text__body {
   width: 100%;
   font-family: var(--font-family);
@@ -1542,6 +1570,10 @@ a.nm-archive-grid__tile:hover {
 
 .nm-title-text__body p {
   margin: 0;
+}
+
+.nm-title-text__body p + p {
+  margin-top: 1em;
 }
 
 /* Custom Block: Blocco CTA iscrizione */

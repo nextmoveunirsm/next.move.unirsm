@@ -627,11 +627,28 @@
   cursor: pointer;
 }
 
+.k-block-type-nm-title-text.is-hero-purple-light {
+  background-color: rgba(157, 0, 255, 0.2);
+}
+
+.k-block-type-nm-title-text.is-hero-green-light {
+  background-color: rgba(198, 255, 0, 0.2);
+}
+
 .k-block-type-nm-title-text-heading {
   font-size: 0.9rem;
   font-weight: 600;
   color: #000000;
   line-height: 1;
+}
+
+.k-block-type-nm-title-text.is-hero-purple-light .k-block-type-nm-title-text-heading,
+.k-block-type-nm-title-text.is-hero-green-light .k-block-type-nm-title-text-heading,
+.k-block-type-nm-title-text.is-hero-white .k-block-type-nm-title-text-heading {
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #9D00FF;
 }
 
 .k-block-type-nm-title-text-body {
