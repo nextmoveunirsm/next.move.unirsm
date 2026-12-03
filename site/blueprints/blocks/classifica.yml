@@ -15,7 +15,7 @@ fields:
   sortBy:
     label: Ordina giocatori per (criterio classifica)
     type: select
-    default: score
+    default: kd
     width: 1/2
     when:
       source: players

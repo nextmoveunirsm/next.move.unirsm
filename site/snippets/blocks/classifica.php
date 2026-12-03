@@ -3,7 +3,7 @@ $subtitle = $block->subtitle();
 $topRows = $block->topRows()->isNotEmpty() ? $block->topRows()->toInt() : 3;
 $limit = $block->limit()->isNotEmpty() ? $block->limit()->toInt() : 0;
 $showDate = $block->showDate()->isNotEmpty() ? $block->showDate()->toBool() : true;
-$sortBy = $block->sortBy()->or('score')->value();
+$sortBy = $block->sortBy()->or('kd')->value();
 $ctaLabel = $block->ctaLabel();
 $ctaUrl = $block->ctaLink()->toUrl();
 
