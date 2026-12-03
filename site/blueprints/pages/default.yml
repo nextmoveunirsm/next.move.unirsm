@@ -52,6 +52,7 @@ tabs:
           - eventi-archivio
           - bookshop-archivio
           - singolo-evento
+          - singolo-libro
           - griglia-testi
           - titolo-testo
           - colonne-testo

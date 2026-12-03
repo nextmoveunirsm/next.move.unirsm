@@ -1,0 +1,54 @@
+name: Blocco singolo libro
+icon: book
+preview: singolo-libro
+fields:
+  author:
+    label: Autore
+    type: text
+    default: Autore
+    width: 1/2
+  title:
+    label: Titolo libro
+    type: text
+    default: TITOLO LIBRO
+    width: 1/2
+  image:
+    label: Copertina libro
+    type: files
+    max: 1
+    help: Facoltativa. Se vuota viene mostrato il rettangolo grigio nel riquadro verde.
+  text:
+    label: Descrizione libro
+    type: textarea
+    size: medium
+    help: Usa **parola** per il grassetto.
+  tag:
+    label: Tag categoria (badge verde)
+    type: text
+    default: DESIGN
+    width: 1/2
+  detailsHeading:
+    label: Titolo dettagli prodotto
+    type: text
+    default: Dettagli prodotto
+    width: 1/2
+  publisher:
+    label: Editore
+    type: text
+    default: Nome Editore
+    width: 1/2
+  language:
+    label: Lingua
+    type: text
+    default: Italiano
+    width: 1/2
+  pages:
+    label: Lunghezza stampa
+    type: text
+    default: 152 pagine
+    width: 1/2
+  dimensions:
+    label: Dimensioni
+    type: text
+    default: 14x19 cm
+    width: 1/2

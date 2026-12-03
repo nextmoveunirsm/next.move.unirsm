@@ -815,6 +815,65 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "singolo-libro": {
+      computed: {
+        authorText() {
+          return this.content.author || "Autore";
+        },
+        titleText() {
+          return this.content.title || "TITOLO LIBRO";
+        },
+        imageUrl() {
+          const img = this.content.image && this.content.image[0];
+          return img ? img.url : null;
+        },
+        formattedText() {
+          const raw = this.content.text || "Descrizione libro...";
+          return raw
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+            .replace(/\n/g, "<br>");
+        },
+        tagText() {
+          return (this.content.tag || "DESIGN").toUpperCase();
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-singolo-libro" @click="open">
+          <div class="k-block-type-nm-singolo-libro-author">{{ authorText }}</div>
+          <div class="k-block-type-nm-singolo-evento-heading">{{ titleText }}</div>
+          <div class="k-block-type-nm-singolo-libro-grid">
+            <div class="k-block-type-nm-singolo-libro-frame">
+              <div class="k-block-type-nm-singolo-libro-cover">
+                <img v-if="imageUrl" :src="imageUrl" alt="" />
+              </div>
+            </div>
+            <div class="k-block-type-nm-singolo-libro-content">
+              <div>
+                <div class="k-block-type-nm-singolo-evento-body" v-html="formattedText" />
+                <span v-if="content.tag" class="k-block-type-nm-singolo-libro-tag">{{ tagText }}</span>
+              </div>
+              <div class="k-block-type-nm-singolo-libro-details">
+                <div class="k-block-type-nm-singolo-libro-details-heading">{{ content.detailsHeading || "Dettagli prodotto" }}</div>
+                <div class="k-block-type-nm-singolo-libro-details-grid">
+                  <div>
+                    <div v-if="content.publisher"><strong>Editore:</strong> {{ content.publisher }}</div>
+                    <div v-if="content.language"><strong>Lingua:</strong> {{ content.language }}</div>
+                  </div>
+                  <div>
+                    <div v-if="content.pages"><strong>Lunghezza stampa:</strong> {{ content.pages }}</div>
+                    <div v-if="content.dimensions"><strong>Dimensioni:</strong> {{ content.dimensions }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `
+    },
+
     "griglia-testi": {
       computed: {
         bgClass() {
