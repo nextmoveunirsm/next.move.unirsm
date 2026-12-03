@@ -1753,7 +1753,7 @@ a.nm-singolo-libro__tag:hover {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: var(--page-margin);
-  row-gap: 3.5vw;
+  row-gap: var(--page-margin);
   align-items: start;
 }
 
