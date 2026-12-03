@@ -593,6 +593,29 @@
   margin-bottom: 4px;
 }
 
+/* Eventi Archivio Preview */
+.k-block-type-nm-eventi-heading {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #9D00FF;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  line-height: 1;
+}
+
+.k-block-type-nm-eventi-tags {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.k-block-type-nm-eventi-tag {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: #9D00FF;
+  text-transform: uppercase;
+}
+
 /* Four Columns Text Block Preview */
 .k-block-type-nm-four-cols {
   padding: 12px;

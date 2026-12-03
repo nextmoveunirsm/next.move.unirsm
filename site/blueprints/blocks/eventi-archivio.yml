@@ -1,0 +1,56 @@
+name: Blocco archivio eventi con tag
+icon: calendar
+preview: eventi-archivio
+fields:
+  heading:
+    label: Titolo sezione (viola B Semibold 2.6vw)
+    type: text
+    default: EVENTI
+    required: true
+    width: 1/2
+  tags:
+    label: Tag di filtro (separati da virgola)
+    type: text
+    default: INCONTRI, MOSTRE, WORKSHOP
+    width: 1/2
+  items:
+    label: Eventi
+    type: structure
+    columns:
+      title:
+        label: Titolo
+      category:
+        label: Tag
+      date:
+        label: Data
+    fields:
+      image:
+        label: Poster / Immagine (facoltativa)
+        type: files
+        multiple: false
+        uploads:
+          accept: image/*
+      title:
+        label: Titolo (grassetto nero)
+        type: text
+        default: Titolo evento
+        required: true
+      detail:
+        label: Specifiche (nero)
+        type: text
+        default: Tipologia / Ospite
+      date:
+        label: Data (viola)
+        type: text
+        default: 11/02/2027
+      category:
+        label: Tag categoria
+        type: select
+        default: INCONTRI
+        options:
+          INCONTRI: INCONTRI
+          MOSTRE: MOSTRE
+          WORKSHOP: WORKSHOP
+      link:
+        label: Link pagina evento (facoltativo)
+        type: link

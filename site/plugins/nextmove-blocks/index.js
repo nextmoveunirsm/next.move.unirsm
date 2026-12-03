@@ -499,6 +499,55 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "eventi-archivio": {
+      computed: {
+        headingText() {
+          return this.content.heading || "EVENTI";
+        },
+        tagList() {
+          const raw = this.content.tags || "INCONTRI, MOSTRE, WORKSHOP";
+          return raw.split(",").map((t) => t.trim().toUpperCase()).filter(Boolean);
+        },
+        previewCards() {
+          return Array.isArray(this.content.items) && this.content.items.length
+            ? this.content.items
+            : Array.from({ length: 4 }, () => ({
+                image: [],
+                title: "Titolo evento",
+                detail: "Tipologia / Ospite",
+                date: "11/02/2027"
+              }));
+        }
+      },
+      methods: {
+        getImageUrl(item) {
+          const img = item.image && item.image[0];
+          return img ? img.url : null;
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-vetrina is-purple-light" @click="open">
+          <div class="k-block-type-nm-eventi-heading">{{ headingText }}</div>
+          <div class="k-block-type-nm-eventi-tags">
+            <span v-for="(tag, idx) in tagList" :key="idx" class="k-block-type-nm-eventi-tag">{{ tag }}</span>
+          </div>
+          <div class="k-block-type-nm-vetrina-grid">
+            <div v-for="(card, idx) in previewCards" :key="idx" class="k-block-type-nm-vetrina-card">
+              <div class="k-block-type-nm-vetrina-poster" :class="idx % 2 === 0 ? 'is-purple' : 'is-green'">
+                <div
+                  class="k-block-type-nm-vetrina-poster-inner"
+                  :style="getImageUrl(card) ? { backgroundImage: 'url(' + getImageUrl(card) + ')' } : {}"
+                />
+              </div>
+              <div class="k-block-type-nm-vetrina-title">{{ card.title || "Titolo evento" }}</div>
+              <div v-if="card.detail" class="k-block-type-nm-vetrina-detail">{{ card.detail }}</div>
+              <div v-if="card.date" class="k-block-type-nm-vetrina-date">{{ card.date }}</div>
+            </div>
+          </div>
+        </div>
+      `
+    },
+
     "colonne-testo": {
       computed: {
         previewCols() {

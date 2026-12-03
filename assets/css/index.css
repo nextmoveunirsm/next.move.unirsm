@@ -404,6 +404,7 @@ iframe {
 .layout-section:has(.block-risma-vetrina),
 .layout-section:has(.block-risma-bookshop),
 .layout-section:has(.block-risma-negozio),
+.layout-section:has(.block-eventi-archivio),
 .layout-section:has(.block-colonne-testo),
 .layout-section:has(.block-cta-banner),
 .layout-section:has(.block-footer) {
@@ -441,6 +442,7 @@ iframe {
 .layout-section:has(.block-risma-vetrina) .layout-grid,
 .layout-section:has(.block-risma-bookshop) .layout-grid,
 .layout-section:has(.block-risma-negozio) .layout-grid,
+.layout-section:has(.block-eventi-archivio) .layout-grid,
 .layout-section:has(.block-colonne-testo) .layout-grid,
 .layout-section:has(.block-cta-banner) .layout-grid,
 .layout-section:has(.block-footer) .layout-grid {
@@ -462,6 +464,7 @@ iframe {
 .layout-section:has(.block-risma-vetrina) .layout-column,
 .layout-section:has(.block-risma-bookshop) .layout-column,
 .layout-section:has(.block-risma-negozio) .layout-column,
+.layout-section:has(.block-eventi-archivio) .layout-column,
 .layout-section:has(.block-colonne-testo) .layout-column,
 .layout-section:has(.block-cta-banner) .layout-column,
 .layout-section:has(.block-footer) .layout-column {
@@ -481,6 +484,7 @@ iframe {
 .block-risma-vetrina,
 .block-risma-bookshop,
 .block-risma-negozio,
+.block-eventi-archivio,
 .block-colonne-testo,
 .block-cta-banner,
 .block-footer {
@@ -1296,6 +1300,57 @@ a.nm-archive-grid__tile:hover {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* Custom Block: Blocco archivio eventi con tag */
+.nm-eventi-archivio {
+  width: 100%;
+  padding: 7.5vw var(--page-margin) var(--page-margin);
+  background-color: var(--color-purple-light);
+}
+
+.nm-eventi-archivio__heading {
+  margin: 0 0 1.302vw;
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-variation-settings: "wdth" 112.5, "wght" 600, "slnt" 0;
+  font-size: 2.6vw;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--color-purple);
+}
+
+.nm-eventi-archivio__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.8vw;
+  margin-bottom: var(--page-margin);
+}
+
+.nm-eventi-archivio__tag {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0.3em 0;
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-variation-settings: "wdth" 100, "wght" 600, "slnt" 0;
+  font-size: clamp(14px, 1vw, 18px);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--color-purple);
+  transition: background-color 0.18s ease, color 0.18s ease, padding 0.18s ease;
+}
+
+.nm-eventi-archivio__tag:hover,
+.nm-eventi-archivio__tag.is-active {
+  background-color: var(--color-green);
+  color: var(--color-purple);
+  padding: 0.3em 0.65em;
 }
 
 /* Custom Block: Blocco CTA iscrizione */
