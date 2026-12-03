@@ -1,7 +1,7 @@
 <?php
 $image = $block->image()->toFile();
 $title = $block->title();
-$date = $block->date()->value();
+$date = (string)$block->date()->value();
 $titleColor = $block->titleColor()->or('white')->value();
 
 // If a specific tournament is requested via ?torneo=slug, automatically show its date
@@ -9,7 +9,7 @@ $requestedSlug = get('torneo');
 if ($requestedSlug && $date !== '') {
   $torneo = $site->find('tornei/' . $requestedSlug);
   if ($torneo && $torneo->date()->isNotEmpty()) {
-    $date = $torneo->date()->value();
+    $date = (string)$torneo->date()->value();
   }
 }
 ?>
