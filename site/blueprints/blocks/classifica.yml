@@ -5,12 +5,29 @@ fields:
   source:
     label: Origine dati classifica
     type: select
-    default: latest
+    default: players
     width: 1/2
     options:
-      latest: Automatico — Ultimo torneo (Collezione Tornei)
+      players: Automatico — Collezione Giocatori
+      latest: Automatico — Ultimo torneo (CSV)
       tournament: Seleziona un torneo specifico
       manual: Inserimento manuale
+  sortBy:
+    label: Ordina giocatori per (criterio classifica)
+    type: select
+    default: score
+    width: 1/2
+    when:
+      source: players
+    options:
+      score: Score (punteggio più alto)
+      kd: K/D (miglior rapporto Kill/Death)
+      kill: Kill (più uccisioni)
+      win: Win (più vittorie)
+      damage: Damage (più danno)
+      streak: Streak (serie migliore)
+      meleKill: Mele Kill
+      acc: Acc. (precisione)
   tournament:
     label: Torneo dalla collezione
     type: pages
@@ -24,13 +41,13 @@ fields:
     type: text
     width: 1/2
   limit:
-    label: Numero massimo di righe (0 = tutte)
+    label: Numero massimo di righe (0 = tutti i giocatori)
     type: number
     default: 10
     min: 0
     width: 1/2
   showDate:
-    label: Mostra data automatica del torneo
+    label: Mostra data
     type: toggle
     default: true
     width: 1/2
@@ -41,7 +58,7 @@ fields:
     min: 0
     width: 1/2
   date:
-    label: Data personalizzata (facoltativa — se vuota usa quella del torneo)
+    label: Data (facoltativa — se vuota usa quella dell'ultimo torneo)
     type: text
     placeholder: GG/MM/AAAA
     width: 1/2
@@ -59,25 +76,6 @@ fields:
     type: structure
     when:
       source: manual
-    columns:
-      rank:
-        label: "#"
-        width: 1/12
-      player:
-        label: Player
-        width: 3/12
-      kill:
-        label: Kill
-        width: 2/12
-      death:
-        label: Death
-        width: 2/12
-      kd:
-        label: K/D
-        width: 2/12
-      win:
-        label: Win
-        width: 2/12
     fields:
       rank:
         label: "#"

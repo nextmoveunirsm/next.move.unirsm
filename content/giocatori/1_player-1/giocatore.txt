@@ -1,0 +1,45 @@
+﻿Title: Player 1
+
+----
+
+Kill: 42
+
+----
+
+Death: 15
+
+----
+
+Bestscore: 128.400
+
+----
+
+Win: 5
+
+----
+
+Melekill: 6
+
+----
+
+Avglife: 03:12
+
+----
+
+Streak: 9
+
+----
+
+Damage: 18.450
+
+----
+
+Acc: 48%
+
+----
+
+Critacc: 22%
+
+----
+
+Weapon: AK-47

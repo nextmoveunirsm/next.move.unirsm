@@ -39,6 +39,13 @@ tabs:
     columns:
       - width: 1/2
         fields:
+          giocatori:
+            label: Giocatori (schede classifica — solo Panel)
+            type: pagelist
+            parent: site.find("giocatori")
+            templates: giocatore
+            info: "Kill {{ page.kill }} · Death {{ page.death }} · Score {{ page.bestScore }} · Win {{ page.win }}"
+            empty: Nessun giocatore inserito
           tornei:
             label: Tornei
             type: pagelist

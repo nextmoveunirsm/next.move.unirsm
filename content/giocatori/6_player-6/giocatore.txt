@@ -1,0 +1,45 @@
+﻿Title: Player 6
+
+----
+
+Kill: 39
+
+----
+
+Death: 18
+
+----
+
+Bestscore: 112.100
+
+----
+
+Win: 4
+
+----
+
+Melekill: 7
+
+----
+
+Avglife: 03:05
+
+----
+
+Streak: 7
+
+----
+
+Damage: 17.600
+
+----
+
+Acc: 45%
+
+----
+
+Critacc: 20%
+
+----
+
+Weapon: SCAR
