@@ -1,0 +1,45 @@
+﻿Title: Player 23
+
+----
+
+Kill: 25
+
+----
+
+Death: 20
+
+----
+
+Bestscore: 079.800
+
+----
+
+Win: 1
+
+----
+
+Melekill: 2
+
+----
+
+Avglife: 01:54
+
+----
+
+Streak: 3
+
+----
+
+Damage: 11.200
+
+----
+
+Acc: 34%
+
+----
+
+Critacc: 12%
+
+----
+
+Weapon: P90

@@ -19,10 +19,16 @@ $latestTournament = $torneiParent
   : null;
 
 $tournamentPage = null;
-if ($source === 'latest') {
-  $tournamentPage = $latestTournament;
-} elseif ($source === 'tournament') {
-  $tournamentPage = $block->tournament()->toPage();
+$requestedSlug = get('torneo');
+if ($source !== 'general' && $requestedSlug && $torneiParent) {
+  $tournamentPage = $torneiParent->find($requestedSlug);
+}
+if (!$tournamentPage) {
+  if ($source === 'latest') {
+    $tournamentPage = $latestTournament;
+  } elseif ($source === 'tournament') {
+    $tournamentPage = $block->tournament()->toPage();
+  }
 }
 
 $date = '';

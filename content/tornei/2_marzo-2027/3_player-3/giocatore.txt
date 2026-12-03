@@ -1,0 +1,45 @@
+﻿Title: Player 3
+
+----
+
+Kill: 44
+
+----
+
+Death: 19
+
+----
+
+Bestscore: 121.400
+
+----
+
+Win: 4
+
+----
+
+Melekill: 6
+
+----
+
+Avglife: 03:10
+
+----
+
+Streak: 9
+
+----
+
+Damage: 19.100
+
+----
+
+Acc: 48%
+
+----
+
+Critacc: 23%
+
+----
+
+Weapon: AWP

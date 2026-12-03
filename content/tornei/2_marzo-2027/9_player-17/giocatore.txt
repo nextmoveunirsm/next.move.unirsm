@@ -1,0 +1,45 @@
+﻿Title: Player 17
+
+----
+
+Kill: 58
+
+----
+
+Death: 14
+
+----
+
+Bestscore: 149.600
+
+----
+
+Win: 7
+
+----
+
+Melekill: 9
+
+----
+
+Avglife: 03:52
+
+----
+
+Streak: 14
+
+----
+
+Damage: 24.100
+
+----
+
+Acc: 55%
+
+----
+
+Critacc: 30%
+
+----
+
+Weapon: AWP

@@ -1,8 +1,17 @@
 <?php
 $image = $block->image()->toFile();
 $title = $block->title();
-$date = $block->date();
+$date = $block->date()->value();
 $titleColor = $block->titleColor()->or('white')->value();
+
+// If a specific tournament is requested via ?torneo=slug, automatically show its date
+$requestedSlug = get('torneo');
+if ($requestedSlug && $date !== '') {
+  $torneo = $site->find('tornei/' . $requestedSlug);
+  if ($torneo && $torneo->date()->isNotEmpty()) {
+    $date = $torneo->date()->value();
+  }
+}
 ?>
 <div class="nm-hero nm-hero--title-<?= esc($titleColor, 'attr') ?><?= $image ? ' nm-hero--has-image' : '' ?>">
   <?php if ($image): ?>
@@ -14,8 +23,8 @@ $titleColor = $block->titleColor()->or('white')->value();
       <h1 class="nm-hero__title"><span class="nm-hero__title-text"><?= $title->esc() ?></span></h1>
     <?php endif ?>
 
-    <?php if ($date->isNotEmpty()): ?>
-      <div class="nm-hero__date"><?= $date->esc() ?></div>
+    <?php if ($date !== ''): ?>
+      <div class="nm-hero__date"><?= esc($date) ?></div>
     <?php endif ?>
   </div>
 </div>

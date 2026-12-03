@@ -1,0 +1,45 @@
+﻿Title: Player 19
+
+----
+
+Kill: 37
+
+----
+
+Death: 15
+
+----
+
+Bestscore: 113.400
+
+----
+
+Win: 3
+
+----
+
+Melekill: 4
+
+----
+
+Avglife: 02:51
+
+----
+
+Streak: 7
+
+----
+
+Damage: 17.100
+
+----
+
+Acc: 44%
+
+----
+
+Critacc: 18%
+
+----
+
+Weapon: M4A1

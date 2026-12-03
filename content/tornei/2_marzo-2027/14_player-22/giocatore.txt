@@ -1,0 +1,45 @@
+﻿Title: Player 22
+
+----
+
+Kill: 40
+
+----
+
+Death: 19
+
+----
+
+Bestscore: 115.200
+
+----
+
+Win: 3
+
+----
+
+Melekill: 6
+
+----
+
+Avglife: 02:47
+
+----
+
+Streak: 7
+
+----
+
+Damage: 18.300
+
+----
+
+Acc: 43%
+
+----
+
+Critacc: 19%
+
+----
+
+Weapon: FAMAS

@@ -1,23 +1,31 @@
 <?php
-$items = $block->items()->toStructure();
+$torneiParent = $site->find('tornei');
+$detailPage = $site->find('deathmatch-passato');
+$detailBaseUrl = $detailPage ? $detailPage->url() : '';
 
 $tiles = [];
-if ($items->isNotEmpty()) {
-  foreach ($items as $item) {
+
+// Automatically read all tournaments from Collezioni → Tornei
+if ($torneiParent && $torneiParent->children()->isNotEmpty()) {
+  foreach ($torneiParent->children() as $torneo) {
+    $href = $detailBaseUrl
+      ? $detailBaseUrl . '?torneo=' . rawurlencode($torneo->slug())
+      : null;
     $tiles[] = [
-      'month' => $item->month()->or('MTH')->value(),
-      'year'  => $item->year()->or('0000')->value(),
-      'url'   => $item->link()->toUrl(),
+      'month' => strtoupper($torneo->month()->or('MTH')->value()),
+      'year'  => $torneo->year()->or('0000')->value(),
+      'url'   => $href,
     ];
   }
-} else {
-  for ($i = 0; $i < 12; $i++) {
-    $tiles[] = [
-      'month' => $i === 0 ? 'FEB' : 'MTH',
-      'year'  => $i === 0 ? '2027' : '0000',
-      'url'   => null,
-    ];
-  }
+}
+
+// Fill remaining slots up to 12 (6x2 grid) with placeholders
+while (count($tiles) < 12) {
+  $tiles[] = [
+    'month' => 'MTH',
+    'year'  => '0000',
+    'url'   => null,
+  ];
 }
 ?>
 <div class="nm-archive-grid">

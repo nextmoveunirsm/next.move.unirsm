@@ -1,0 +1,45 @@
+﻿Title: Player 24
+
+----
+
+Kill: 21
+
+----
+
+Death: 24
+
+----
+
+Bestscore: 071.400
+
+----
+
+Win: 0
+
+----
+
+Melekill: 1
+
+----
+
+Avglife: 01:38
+
+----
+
+Streak: 2
+
+----
+
+Damage: 09.800
+
+----
+
+Acc: 32%
+
+----
+
+Critacc: 11%
+
+----
+
+Weapon: UMP

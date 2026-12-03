@@ -1,0 +1,45 @@
+﻿Title: Player 21
+
+----
+
+Kill: 29
+
+----
+
+Death: 21
+
+----
+
+Bestscore: 088.900
+
+----
+
+Win: 1
+
+----
+
+Melekill: 2
+
+----
+
+Avglife: 02:08
+
+----
+
+Streak: 4
+
+----
+
+Damage: 13.100
+
+----
+
+Acc: 38%
+
+----
+
+Critacc: 14%
+
+----
+
+Weapon: MP5

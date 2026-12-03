@@ -1,0 +1,45 @@
+﻿Title: Player 8
+
+----
+
+Kill: 35
+
+----
+
+Death: 20
+
+----
+
+Bestscore: 104.100
+
+----
+
+Win: 3
+
+----
+
+Melekill: 6
+
+----
+
+Avglife: 02:40
+
+----
+
+Streak: 6
+
+----
+
+Damage: 16.900
+
+----
+
+Acc: 45%
+
+----
+
+Critacc: 20%
+
+----
+
+Weapon: M4A1

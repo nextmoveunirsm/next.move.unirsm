@@ -1,0 +1,45 @@
+﻿Title: Player 20
+
+----
+
+Kill: 32
+
+----
+
+Death: 18
+
+----
+
+Bestscore: 097.500
+
+----
+
+Win: 2
+
+----
+
+Melekill: 3
+
+----
+
+Avglife: 02:26
+
+----
+
+Streak: 5
+
+----
+
+Damage: 14.600
+
+----
+
+Acc: 40%
+
+----
+
+Critacc: 16%
+
+----
+
+Weapon: SCAR
