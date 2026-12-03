@@ -54,6 +54,7 @@ tabs:
           - negozio-archivio
           - singolo-evento
           - singolo-libro
+          - singolo-oggetto
           - griglia-testi
           - titolo-testo
           - colonne-testo

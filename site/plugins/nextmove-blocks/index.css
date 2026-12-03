@@ -922,6 +922,10 @@
   overflow: hidden;
 }
 
+.k-block-type-nm-singolo-libro-frame.is-purple {
+  background-color: #9D00FF;
+}
+
 .k-block-type-nm-singolo-libro-cover {
   width: 100%;
   height: 100%;

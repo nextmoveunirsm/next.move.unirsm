@@ -1,5 +1,6 @@
 <?php
 $heading = $block->heading()->or('Negozio');
+$headingColor = $block->headingColor()->or('black')->value();
 $bg = $block->background()->or('purple-light')->value();
 $ctaLabel = $block->ctaLabel();
 $ctaUrl = $block->ctaLink()->toUrl();
@@ -30,7 +31,7 @@ if ($items->isNotEmpty()) {
 ?>
 <div class="nm-negozio nm-vetrina--<?= esc($bg, 'attr') ?>">
   <div class="nm-vetrina__header">
-    <h3 class="nm-vetrina__heading"><?= $heading->esc() ?></h3>
+    <h3 class="nm-vetrina__heading<?= $headingColor === 'purple' ? ' nm-vetrina__heading--purple' : '' ?>"><?= $heading->esc() ?></h3>
 
     <?php if ($ctaLabel->isNotEmpty()): ?>
       <?php if ($ctaUrl): ?>

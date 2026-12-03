@@ -1,0 +1,58 @@
+name: Blocco singolo oggetto
+icon: cart
+preview: singolo-oggetto
+fields:
+  author:
+    label: Autore
+    type: text
+    default: Autore
+    width: 1/2
+  title:
+    label: Nome oggetto
+    type: text
+    default: NOME OGGETTO
+    width: 1/2
+  image:
+    label: Immagine oggetto
+    type: files
+    max: 1
+    help: Facoltativa. Se vuota viene mostrato il rettangolo grigio nel riquadro viola.
+  text:
+    label: Descrizione oggetto
+    type: textarea
+    size: medium
+    help: Usa **parola** per il grassetto.
+  tag:
+    label: Tag categoria (badge verde)
+    type: text
+    default: PRODOTTI
+    width: 1/2
+  tagLink:
+    label: Pagina Negozio per il tag (facoltativo)
+    type: link
+    help: Se lasciato vuoto rimanda automaticamente alla pagina Negozio Risma con il tag attivo.
+    width: 1/2
+  detailsHeading:
+    label: Titolo dettagli prodotto
+    type: text
+    default: Dettagli prodotto
+  material:
+    label: Materiale
+    type: text
+    default: Ceramica
+    width: 1/2
+  technique:
+    label: Tecnica
+    type: text
+    default: Serigrafia
+    width: 1/2
+  edition:
+    label: Edizione
+    type: text
+    default: Edizione limitata
+    width: 1/2
+  dimensions:
+    label: Dimensioni
+    type: text
+    default: 20x30 cm
+    width: 1/2

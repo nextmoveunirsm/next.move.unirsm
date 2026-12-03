@@ -1532,6 +1532,10 @@ a.nm-archive-grid__tile:hover {
   overflow: hidden;
 }
 
+.nm-singolo-libro__frame--purple {
+  background-color: var(--color-purple);
+}
+
 .nm-singolo-libro__cover {
   width: 100%;
   height: 100%;

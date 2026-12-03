@@ -3,16 +3,24 @@ icon: cart
 preview: risma-negozio
 fields:
   heading:
-    label: Titolo sezione (B Semibold nero)
+    label: Titolo sezione
     type: text
     default: Negozio
     required: true
-    width: 1/2
+    width: 1/3
+  headingColor:
+    label: Colore titolo
+    type: select
+    default: black
+    width: 1/3
+    options:
+      black: Nero (#000000)
+      purple: Viola (#9D00FF)
   background:
     label: Colore di sfondo
     type: select
     default: purple-light
-    width: 1/2
+    width: 1/3
     options:
       purple-light: Viola chiaro (#9D00FF 20%)
       green-light: Verde chiaro (#C6FF00 20%)

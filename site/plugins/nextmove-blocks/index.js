@@ -919,6 +919,65 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "singolo-oggetto": {
+      computed: {
+        authorText() {
+          return this.content.author || "Autore";
+        },
+        titleText() {
+          return this.content.title || "NOME OGGETTO";
+        },
+        imageUrl() {
+          const img = this.content.image && this.content.image[0];
+          return img ? img.url : null;
+        },
+        formattedText() {
+          const raw = this.content.text || "Descrizione oggetto...";
+          return raw
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+            .replace(/\n/g, "<br>");
+        },
+        tagText() {
+          return (this.content.tag || "PRODOTTI").toUpperCase();
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-singolo-libro" @click="open">
+          <div class="k-block-type-nm-singolo-libro-author">{{ authorText }}</div>
+          <div class="k-block-type-nm-singolo-evento-heading">{{ titleText }}</div>
+          <div class="k-block-type-nm-singolo-libro-grid">
+            <div class="k-block-type-nm-singolo-libro-frame is-purple">
+              <div class="k-block-type-nm-singolo-libro-cover">
+                <img v-if="imageUrl" :src="imageUrl" alt="" />
+              </div>
+            </div>
+            <div class="k-block-type-nm-singolo-libro-content">
+              <div>
+                <div class="k-block-type-nm-singolo-evento-body" v-html="formattedText" />
+                <span v-if="content.tag" class="k-block-type-nm-singolo-libro-tag">{{ tagText }}</span>
+              </div>
+              <div class="k-block-type-nm-singolo-libro-details">
+                <div class="k-block-type-nm-singolo-libro-details-heading">{{ content.detailsHeading || "Dettagli prodotto" }}</div>
+                <div class="k-block-type-nm-singolo-libro-details-grid">
+                  <div>
+                    <div v-if="content.material"><strong>Materiale:</strong> {{ content.material }}</div>
+                    <div v-if="content.technique"><strong>Tecnica:</strong> {{ content.technique }}</div>
+                  </div>
+                  <div>
+                    <div v-if="content.edition"><strong>Edizione:</strong> {{ content.edition }}</div>
+                    <div v-if="content.dimensions"><strong>Dimensioni:</strong> {{ content.dimensions }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `
+    },
+
     "griglia-testi": {
       computed: {
         bgClass() {
