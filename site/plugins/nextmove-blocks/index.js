@@ -549,10 +549,20 @@ panel.plugin("nextmove/blocks", {
     },
 
     "titolo-testo": {
+      computed: {
+        formattedBody() {
+          const raw = this.content.text || "Testo...";
+          return raw
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+        }
+      },
       template: `
         <div class="k-block-type-nm-title-text" @click="open">
           <div class="k-block-type-nm-title-text-heading">{{ content.heading || "Incontri" }}</div>
-          <div class="k-block-type-nm-title-text-body">{{ content.text || "Testo..." }}</div>
+          <div class="k-block-type-nm-title-text-body" v-html="formattedBody" />
         </div>
       `
     },
