@@ -1,5 +1,5 @@
 <?php
-$heading = $block->heading()->or('Eventi');
+$heading = $block->heading();
 $bg = $block->background()->or('purple-light')->value();
 $ctaLabel = $block->ctaLabel();
 $ctaUrl = $block->ctaLink()->toUrl();
@@ -29,23 +29,27 @@ if ($items->isNotEmpty()) {
 }
 ?>
 <div class="nm-vetrina nm-vetrina--<?= esc($bg, 'attr') ?>">
-  <div class="nm-vetrina__header">
-    <h3 class="nm-vetrina__heading"><?= $heading->esc() ?></h3>
-
-    <?php if ($ctaLabel->isNotEmpty()): ?>
-      <?php if ($ctaUrl): ?>
-        <a class="nm-scopri-btn" href="<?= esc($ctaUrl, 'attr') ?>">
-          <span class="nm-scopri-btn__label"><?= $ctaLabel->esc() ?></span>
-          <span class="nm-scopri-btn__arrow" aria-hidden="true">→</span>
-        </a>
-      <?php else: ?>
-        <span class="nm-scopri-btn">
-          <span class="nm-scopri-btn__label"><?= $ctaLabel->esc() ?></span>
-          <span class="nm-scopri-btn__arrow" aria-hidden="true">→</span>
-        </span>
+  <?php if ($heading->isNotEmpty() || $ctaLabel->isNotEmpty()): ?>
+    <div class="nm-vetrina__header">
+      <?php if ($heading->isNotEmpty()): ?>
+        <h3 class="nm-vetrina__heading"><?= $heading->esc() ?></h3>
       <?php endif ?>
-    <?php endif ?>
-  </div>
+
+      <?php if ($ctaLabel->isNotEmpty()): ?>
+        <?php if ($ctaUrl): ?>
+          <a class="nm-scopri-btn" href="<?= esc($ctaUrl, 'attr') ?>">
+            <span class="nm-scopri-btn__label"><?= $ctaLabel->esc() ?></span>
+            <span class="nm-scopri-btn__arrow" aria-hidden="true">→</span>
+          </a>
+        <?php else: ?>
+          <span class="nm-scopri-btn">
+            <span class="nm-scopri-btn__label"><?= $ctaLabel->esc() ?></span>
+            <span class="nm-scopri-btn__arrow" aria-hidden="true">→</span>
+          </span>
+        <?php endif ?>
+      <?php endif ?>
+    </div>
+  <?php endif ?>
 
   <div class="nm-vetrina__grid">
     <?php foreach ($cards as $index => $card): ?>

@@ -349,7 +349,7 @@ panel.plugin("nextmove/blocks", {
     "risma-vetrina": {
       computed: {
         headingText() {
-          return this.content.heading || "Eventi";
+          return this.content.heading || "";
         },
         bgClass() {
           return "is-" + (this.content.background || "purple-light");
@@ -373,8 +373,8 @@ panel.plugin("nextmove/blocks", {
       },
       template: `
         <div class="k-block-type-nm-vetrina" :class="bgClass" @click="open">
-          <div class="k-block-type-nm-classifica-top-row" style="margin-bottom: 10px;">
-            <div class="k-block-type-nm-vetrina-heading">{{ headingText }}</div>
+          <div v-if="headingText || content.ctaLabel" class="k-block-type-nm-classifica-top-row" style="margin-bottom: 10px;">
+            <div v-if="headingText" class="k-block-type-nm-vetrina-heading">{{ headingText }}</div>
             <span v-if="content.ctaLabel" class="k-block-type-nm-scopri-btn is-mini">
               <span class="k-block-type-nm-scopri-label">{{ content.ctaLabel }}</span>
               <span class="k-block-type-nm-scopri-arrow">→</span>
@@ -424,8 +424,8 @@ panel.plugin("nextmove/blocks", {
       },
       template: `
         <div class="k-block-type-nm-vetrina" :class="bgClass" @click="open">
-          <div class="k-block-type-nm-classifica-top-row" style="margin-bottom: 10px;">
-            <div class="k-block-type-nm-vetrina-heading">{{ headingText }}</div>
+          <div v-if="headingText || content.ctaLabel" class="k-block-type-nm-classifica-top-row" style="margin-bottom: 10px;">
+            <div v-if="headingText" class="k-block-type-nm-vetrina-heading">{{ headingText }}</div>
             <span v-if="content.ctaLabel" class="k-block-type-nm-scopri-btn is-mini">
               <span class="k-block-type-nm-scopri-label">{{ content.ctaLabel }}</span>
               <span class="k-block-type-nm-scopri-arrow">→</span>
@@ -475,8 +475,8 @@ panel.plugin("nextmove/blocks", {
       },
       template: `
         <div class="k-block-type-nm-vetrina" :class="bgClass" @click="open">
-          <div class="k-block-type-nm-classifica-top-row" style="margin-bottom: 10px;">
-            <div class="k-block-type-nm-vetrina-heading">{{ headingText }}</div>
+          <div v-if="headingText || content.ctaLabel" class="k-block-type-nm-classifica-top-row" style="margin-bottom: 10px;">
+            <div v-if="headingText" class="k-block-type-nm-vetrina-heading">{{ headingText }}</div>
             <span v-if="content.ctaLabel" class="k-block-type-nm-scopri-btn is-mini">
               <span class="k-block-type-nm-scopri-label">{{ content.ctaLabel }}</span>
               <span class="k-block-type-nm-scopri-arrow">→</span>
