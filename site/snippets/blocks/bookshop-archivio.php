@@ -1,5 +1,6 @@
 <?php
 $heading = $block->heading()->or('EDICOLA 518');
+$subtitle = $block->subtitle();
 $tagsRaw = $block->tags()->or('ARCHITETTURA, ARTE, DESIGN, LETTERATURA')->value();
 $tags = array_filter(array_map('trim', explode(',', $tagsRaw)));
 $items = $block->items()->toStructure();
@@ -31,7 +32,11 @@ if ($items->isNotEmpty()) {
 }
 ?>
 <div class="nm-bookshop-archivio" data-nm-filter-group>
-  <h2 class="nm-eventi-archivio__heading"><?= $heading->esc() ?></h2>
+  <h2 class="nm-eventi-archivio__heading<?= $subtitle->isNotEmpty() ? ' nm-bookshop-archivio__heading' : '' ?>"><?= $heading->esc() ?></h2>
+
+  <?php if ($subtitle->isNotEmpty()): ?>
+    <div class="nm-bookshop-archivio__subtitle"><?= $subtitle->esc() ?></div>
+  <?php endif ?>
 
   <?php if (!empty($tags)): ?>
     <div class="nm-eventi-archivio__tags" role="group" aria-label="Filtra libri">

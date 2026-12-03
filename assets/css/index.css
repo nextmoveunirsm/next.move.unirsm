@@ -1376,6 +1376,20 @@ a.nm-archive-grid__tile:hover {
   background-color: var(--color-white);
 }
 
+.nm-bookshop-archivio__heading {
+  margin-bottom: 0.45vw;
+}
+
+.nm-bookshop-archivio__subtitle {
+  margin: 0 0 1.302vw;
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-variation-settings: "wdth" 100, "wght" 600, "slnt" 0;
+  font-size: clamp(16px, 1.3vw, 24px);
+  line-height: 1.15;
+  color: var(--color-black);
+}
+
 .nm-bookshop-archivio__grid {
   row-gap: var(--page-margin);
 }

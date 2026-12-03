@@ -6,6 +6,10 @@ fields:
     label: Titolo sezione
     type: text
     default: EDICOLA 518
+  subtitle:
+    label: Sottotitolo (nero semibold, facoltativo)
+    type: text
+    default: Catalogo ottobre/novembre
   tags:
     label: Tag di filtro (separati da virgola)
     type: text

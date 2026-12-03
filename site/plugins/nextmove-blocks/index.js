@@ -579,6 +579,7 @@ panel.plugin("nextmove/blocks", {
       template: `
         <div class="k-block-type-nm-bookshop-archivio" @click="open">
           <div class="k-block-type-nm-eventi-heading">{{ content.heading || "EDICOLA 518" }}</div>
+          <div v-if="content.subtitle" class="k-block-type-nm-bookshop-subtitle">{{ content.subtitle }}</div>
           <div class="k-block-type-nm-eventi-tags">
             <span v-for="(tag, idx) in tagList" :key="idx" class="k-block-type-nm-eventi-tag">{{ tag }}</span>
           </div>

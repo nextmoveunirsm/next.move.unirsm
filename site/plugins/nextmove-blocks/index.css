@@ -625,6 +625,13 @@
   cursor: pointer;
 }
 
+.k-block-type-nm-bookshop-subtitle {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 6px;
+}
+
 /* Title + Text (2 Columns) Preview */
 .k-block-type-nm-title-text {
   display: grid;
