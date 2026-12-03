@@ -548,6 +548,15 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "titolo-testo": {
+      template: `
+        <div class="k-block-type-nm-title-text" @click="open">
+          <div class="k-block-type-nm-title-text-heading">{{ content.heading || "Incontri" }}</div>
+          <div class="k-block-type-nm-title-text-body">{{ content.text || "Testo..." }}</div>
+        </div>
+      `
+    },
+
     "colonne-testo": {
       computed: {
         previewCols() {

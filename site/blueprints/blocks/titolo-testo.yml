@@ -1,0 +1,13 @@
+name: Blocco titolo e testo (2 colonne)
+icon: text
+preview: titolo-testo
+fields:
+  heading:
+    label: Titolo (colonna sinistra, B Semibold nero)
+    type: text
+    default: Incontri
+    required: true
+  text:
+    label: Testo (colonna destra, default viola)
+    type: textarea
+    required: true

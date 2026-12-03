@@ -405,6 +405,7 @@ iframe {
 .layout-section:has(.block-risma-bookshop),
 .layout-section:has(.block-risma-negozio),
 .layout-section:has(.block-eventi-archivio),
+.layout-section:has(.block-titolo-testo),
 .layout-section:has(.block-colonne-testo),
 .layout-section:has(.block-cta-banner),
 .layout-section:has(.block-footer) {
@@ -443,6 +444,7 @@ iframe {
 .layout-section:has(.block-risma-bookshop) .layout-grid,
 .layout-section:has(.block-risma-negozio) .layout-grid,
 .layout-section:has(.block-eventi-archivio) .layout-grid,
+.layout-section:has(.block-titolo-testo) .layout-grid,
 .layout-section:has(.block-colonne-testo) .layout-grid,
 .layout-section:has(.block-cta-banner) .layout-grid,
 .layout-section:has(.block-footer) .layout-grid {
@@ -465,6 +467,7 @@ iframe {
 .layout-section:has(.block-risma-bookshop) .layout-column,
 .layout-section:has(.block-risma-negozio) .layout-column,
 .layout-section:has(.block-eventi-archivio) .layout-column,
+.layout-section:has(.block-titolo-testo) .layout-column,
 .layout-section:has(.block-colonne-testo) .layout-column,
 .layout-section:has(.block-cta-banner) .layout-column,
 .layout-section:has(.block-footer) .layout-column {
@@ -485,6 +488,7 @@ iframe {
 .block-risma-bookshop,
 .block-risma-negozio,
 .block-eventi-archivio,
+.block-titolo-testo,
 .block-colonne-testo,
 .block-cta-banner,
 .block-footer {
@@ -1351,6 +1355,46 @@ a.nm-archive-grid__tile:hover {
   background-color: var(--color-green);
   color: var(--color-purple);
   padding: 0.3em 0.65em;
+}
+
+/* Custom Block: Blocco titolo e testo (2 colonne) */
+.nm-title-text {
+  width: 100%;
+  padding: var(--page-margin);
+  background-color: var(--color-white);
+}
+
+.nm-title-text__grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--page-margin);
+  align-items: start;
+}
+
+.nm-title-text__heading {
+  margin: 0;
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-variation-settings: "wdth" 112.5, "wght" 600, "slnt" 0;
+  font-size: var(--font-size-subtitle);
+  line-height: 0.85;
+  color: var(--color-black);
+}
+
+.nm-title-text__body {
+  width: 100%;
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-variation-settings: "wdth" 100, "wght" 400, "slnt" 0;
+  font-size: var(--font-size-description);
+  line-height: var(--line-height-description);
+  letter-spacing: var(--letter-spacing-description);
+  color: var(--color-purple);
+}
+
+.nm-title-text__body p {
+  margin: 0;
 }
 
 /* Custom Block: Blocco CTA iscrizione */
