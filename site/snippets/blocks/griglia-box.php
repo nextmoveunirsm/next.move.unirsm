@@ -1,23 +1,47 @@
 <?php
 $subtitle = $block->subtitle()->or('RICONOSCIMENTI');
-$items = $block->items()->toStructure();
+$source = $block->source()->or('collection')->value();
 
 $cards = [];
-if ($items->isNotEmpty()) {
-  foreach ($items as $item) {
-    $cards[] = [
-      'image'   => $item->image()->toFile(),
-      'title'   => $item->title()->or('BABA YAGA')->value(),
-      'caption' => $item->caption()->or('Player con più kill')->value(),
-    ];
+
+if ($source === 'collection') {
+  $ricParent = $site->find('riconoscimenti');
+  if ($ricParent && $ricParent->children()->isNotEmpty()) {
+    foreach ($ricParent->children() as $award) {
+      $nickname = method_exists($award, 'winnerNickname')
+        ? $award->winnerNickname()
+        : strtoupper($award->title()->value());
+      $label = method_exists($award, 'awardLabel')
+        ? $award->awardLabel()
+        : $award->caption()->or($award->title())->value();
+
+      $cards[] = [
+        'image'   => $award->content()->get('image')->toFile() ?? $award->image(),
+        'title'   => $nickname,
+        'caption' => $label,
+      ];
+    }
   }
-} else {
-  for ($i = 0; $i < 4; $i++) {
-    $cards[] = [
-      'image'   => null,
-      'title'   => 'BABA YAGA',
-      'caption' => 'Player con più kill',
-    ];
+}
+
+if (empty($cards)) {
+  $items = $block->items()->toStructure();
+  if ($items->isNotEmpty()) {
+    foreach ($items as $item) {
+      $cards[] = [
+        'image'   => $item->image()->toFile(),
+        'title'   => $item->title()->or('BABA YAGA')->value(),
+        'caption' => $item->caption()->or('Player con più kill')->value(),
+      ];
+    }
+  } else {
+    for ($i = 0; $i < 4; $i++) {
+      $cards[] = [
+        'image'   => null,
+        'title'   => 'BABA YAGA',
+        'caption' => 'Player con più kill',
+      ];
+    }
   }
 }
 ?>

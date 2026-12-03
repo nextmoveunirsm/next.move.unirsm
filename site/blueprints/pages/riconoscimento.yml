@@ -1,0 +1,46 @@
+title: Riconoscimento
+icon: award
+
+options:
+  preview: false
+
+fields:
+  infoBanner:
+    type: info
+    theme: info
+    text: Carica l'immagine e scrivi l'etichetta (es. "Player con più kill"). Il nickname del giocatore viene preso automaticamente dalla Classifica Generale!
+  image:
+    label: Foto / Immagine
+    type: files
+    multiple: false
+    uploads:
+      accept: image/*
+    help: Se vuota viene mostrato il rettangolo grigio chiaro dentro al box verde.
+  metric:
+    label: Come scegliere il giocatore dalla Classifica Generale
+    type: select
+    default: kill
+    options:
+      kill: Automatico — Player con più Kill
+      kd: Automatico — Miglior K/D
+      score: Automatico — Score più alto
+      win: Automatico — Più Vittorie (Win)
+      damage: Automatico — Più Damage
+      streak: Automatico — Streak più alta
+      meleKill: Automatico — Più Mele Kill
+      acc: Automatico — Miglior Precisione (Acc.)
+      manual: Scegli manualmente un giocatore dalla Classifica Generale
+  player:
+    label: Giocatore (dalla Classifica Generale)
+    type: select
+    options:
+      type: query
+      query: site.find("giocatori").children
+      text: "{{ item.title }}"
+      value: "{{ item.title }}"
+    when:
+      metric: manual
+  caption:
+    label: Etichetta (opzionale — se vuota usa il titolo della scheda)
+    type: text
+    placeholder: es. Player con più kill

@@ -1,0 +1,9 @@
+Title: Player con più kill
+
+----
+
+Metric: kill
+
+----
+
+Caption: Player con più kill

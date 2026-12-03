@@ -53,6 +53,13 @@ tabs:
             create: false
             info: "K/D {{ page.kd }} · Score {{ page.bestScore }} · Tornei: {{ page.tournaments }}"
             empty: Inserisci i giocatori dentro i Tornei per generare la media generale
+          riconoscimenti:
+            label: Riconoscimenti (nickname automatico dalla Classifica Generale)
+            type: pagelist
+            parent: site.find("riconoscimenti")
+            templates: riconoscimento
+            info: "{{ page.winnerNickname }}"
+            empty: Nessun riconoscimento inserito
           eventi:
             label: Eventi RISMA
             type: pagelist

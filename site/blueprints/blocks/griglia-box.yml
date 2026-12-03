@@ -2,14 +2,25 @@ name: Blocco riconoscimenti (4 box)
 icon: award
 preview: griglia-box
 fields:
+  source:
+    label: Origine dati riconoscimenti
+    type: select
+    default: collection
+    width: 1/2
+    options:
+      collection: Automatico — Collezione Riconoscimenti (nickname dalla Classifica Generale)
+      manual: Inserimento manuale
   subtitle:
     label: Sottotitolo
     type: text
     default: RICONOSCIMENTI
     required: true
+    width: 1/2
   items:
-    label: Riconoscimenti (4 colonne)
+    label: Riconoscimenti (solo modalità manuale)
     type: structure
+    when:
+      source: manual
     columns:
       title:
         label: Titolo
@@ -22,7 +33,6 @@ fields:
         multiple: false
         uploads:
           accept: image/*
-        help: Se vuota viene mostrato il rettangolo grigio chiaro (#D9D9D9) dentro al box verde.
       title:
         label: Titolo nero (es. BABA YAGA)
         type: text

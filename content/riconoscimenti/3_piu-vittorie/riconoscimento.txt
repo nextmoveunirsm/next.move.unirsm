@@ -1,0 +1,9 @@
+Title: Player con più vittorie
+
+----
+
+Metric: win
+
+----
+
+Caption: Player con più vittorie
