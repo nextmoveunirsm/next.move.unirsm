@@ -2204,6 +2204,7 @@ a.nm-cta-banner__button:hover {
 
 .nm-hero__meta {
   width: 100%;
+  padding-inline: 0.45vw;
   margin-bottom: -0.3vw;
   display: flex;
   justify-content: space-between;
