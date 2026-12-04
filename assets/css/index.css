@@ -796,7 +796,7 @@ a.nm-scopri-btn:hover .nm-scopri-btn__arrow {
 
 .nm-classifica__row--top {
   background-color: rgba(157, 0, 255, 0.5);
-  color: var(--color-purple);
+  color: var(--color-white);
 }
 
 .nm-classifica__row--rest {
