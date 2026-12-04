@@ -138,6 +138,13 @@
   gap: 4px;
 }
 
+.k-block-type-nm-hero-meta {
+  font-size: 0.65rem;
+  line-height: 1.35;
+  color: #C6FF00;
+  margin-bottom: 4px;
+}
+
 .k-block-type-nm-hero-title {
   position: relative;
   z-index: 1;

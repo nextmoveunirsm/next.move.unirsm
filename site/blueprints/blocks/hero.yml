@@ -22,6 +22,16 @@ fields:
       purple: Viola (#9D00FF)
       green: Verde (#C6FF00)
       black: Nero (#000000)
+  showSelectionsDate:
+    label: Mostra "Selezioni: data" in automatico dalla pagina Deathmatch
+    type: toggle
+    default: false
+    help: Se attivo, legge automaticamente la data delle selezioni dalla Tabella Match della pagina DEATHMATCH.
+  metaLines:
+    label: Testi verdi sopra al titolo (una riga per voce, facoltativo)
+    type: textarea
+    size: small
+    placeholder: "Unirsm Design - Risma\nVia Eugippo 6, città di San Marino\nCoordinate: 12, 700, 44"
   image:
     label: Immagine di sfondo
     type: files

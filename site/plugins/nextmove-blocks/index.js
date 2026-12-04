@@ -97,6 +97,20 @@ panel.plugin("nextmove/blocks", {
         },
         titleColorClass() {
           return "is-title-" + (this.content.titleColor || "white");
+        },
+        metaPreviewLines() {
+          const lines = [];
+          const showSel = this.content.showSelectionsDate ?? this.content.showselectionsdate;
+          if (showSel === true || showSel === "true") {
+            lines.push("Selezioni: (data automatica da Deathmatch)");
+          }
+          const rawMeta = this.content.metaLines || this.content.metalines || "";
+          if (rawMeta) {
+            rawMeta.split(/\r?\n/).forEach((l) => {
+              if (l.trim()) lines.push(l.trim());
+            });
+          }
+          return lines;
         }
       },
       template: `
@@ -107,6 +121,9 @@ panel.plugin("nextmove/blocks", {
           @click="open"
         >
           <div class="k-block-type-nm-hero-titles">
+            <div v-if="metaPreviewLines.length" class="k-block-type-nm-hero-meta">
+              <div v-for="(line, idx) in metaPreviewLines" :key="idx">{{ line }}</div>
+            </div>
             <div class="k-block-type-nm-hero-title">{{ titleText }}</div>
             <div v-if="dateText" class="k-block-type-nm-hero-title">{{ dateText }}</div>
           </div>

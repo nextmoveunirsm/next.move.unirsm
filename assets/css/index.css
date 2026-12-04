@@ -2202,6 +2202,20 @@ a.nm-cta-banner__button:hover {
   overflow: hidden;
 }
 
+.nm-hero__meta {
+  margin-bottom: 1.302vw;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-variation-settings: "wdth" 100, "wght" 400, "slnt" 0;
+  font-size: var(--font-size-description);
+  line-height: var(--line-height-description);
+  letter-spacing: var(--letter-spacing-description);
+  color: var(--color-green);
+}
+
 .nm-hero__image {
   position: absolute;
   inset: 0;
