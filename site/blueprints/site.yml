@@ -154,3 +154,46 @@ tabs:
         type: text
         default: HOME
         width: 1/3
+      countdownHeadline:
+        label: Widget Countdown (fisso in alto a destra)
+        type: headline
+        numbered: false
+      countdownEnabled:
+        label: Attiva widget countdown
+        type: toggle
+        default: true
+        width: 1/3
+      countdownDateSource:
+        label: Origine data torneo
+        type: select
+        default: latest
+        width: 1/3
+        options:
+          latest: Automatico — Prossimo torneo (Collezione Tornei)
+          custom: Data personalizzata
+      countdownTime:
+        label: Orario torneo (es. 18:00)
+        type: text
+        default: "18:00"
+        width: 1/3
+      countdownCustomDate:
+        label: Data personalizzata (GG/MM/AAAA)
+        type: text
+        placeholder: 30/03/2027
+        when:
+          countdownDateSource: custom
+      countdownPages:
+        label: Pagine in cui mostrare il widget
+        type: pages
+        query: site.children.listed
+        multiple: true
+        help: Seleziona una o più pagine del sito dove far apparire il countdown fisso in alto a destra.
+      countdownCtaLabel:
+        label: Testo pulsante
+        type: text
+        default: ISCRIVITI AL PROSSIMO DEATHMATCH
+        width: 1/2
+      countdownCtaLink:
+        label: Link pulsante (se vuoto porta a DEATHMATCH)
+        type: link
+        width: 1/2

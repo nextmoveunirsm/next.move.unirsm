@@ -72,3 +72,33 @@ Breadcrumbgradientenabled: true
 ----
 
 Breadcrumbhomelabel: HOME
+
+----
+
+Countdownenabled: true
+
+----
+
+Countdowndatesource: latest
+
+----
+
+Countdowntime: 18:00
+
+----
+
+Countdowncustomdate: 
+
+----
+
+Countdownpages:
+
+- 'page://nmr3oz1rok707lxb'
+
+----
+
+Countdownctalabel: ISCRIVITI AL PROSSIMO DEATHMATCH
+
+----
+
+Countdownctalink: page://mxhzg4cb1eddxesh

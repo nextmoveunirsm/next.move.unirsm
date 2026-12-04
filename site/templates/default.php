@@ -11,6 +11,7 @@
 
   <main class="site-main">
     <?php snippet('breadcrumb') ?>
+    <?php snippet('countdown') ?>
     <?php snippet('layouts', ['field' => $page->layout()]) ?>
   </main>
 
