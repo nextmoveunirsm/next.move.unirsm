@@ -2149,11 +2149,12 @@ a.nm-countdown__cta:hover {
   letter-spacing: 0.02em;
   line-height: 1;
   padding: 2.1vw 3.2vw;
-  transition: transform 0.18s ease;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 a.nm-cta-banner__button:hover {
-  transform: scale(1.02);
+  background-color: var(--color-purple);
+  color: var(--color-green);
 }
 
 /* Custom Block: Footer */
