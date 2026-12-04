@@ -141,8 +141,8 @@
 
 .k-block-type-nm-hero-meta {
   width: 100%;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
+  justify-content: space-between;
   gap: 8px;
   font-size: 0.6rem;
   line-height: 1.25;

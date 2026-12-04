@@ -2205,10 +2205,10 @@ a.nm-cta-banner__button:hover {
 .nm-hero__meta {
   width: 100%;
   margin-bottom: -0.3vw;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
   gap: var(--page-margin);
-  align-items: end;
   font-family: var(--font-family);
   font-weight: 400;
   font-variation-settings: "wdth" 100, "wght" 400, "slnt" 0;
