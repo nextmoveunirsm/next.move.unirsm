@@ -23,7 +23,7 @@ fields:
       green: Verde (#C6FF00)
       black: Nero (#000000)
   showSelectionsDate:
-    label: Mostra "Selezioni: data" in automatico dalla pagina Deathmatch
+    label: 'Mostra "Selezioni: data" in automatico dalla pagina Deathmatch'
     type: toggle
     default: false
     help: Se attivo, legge automaticamente la data delle selezioni dalla Tabella Match della pagina DEATHMATCH.
