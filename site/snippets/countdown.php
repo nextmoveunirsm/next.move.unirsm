@@ -77,6 +77,71 @@ if (preg_match('/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/', $rawDate, $m)) {
 
     tick();
     setInterval(tick, 1000);
+
+    // Draggable widget clamped within page margins and below fixed header
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+    let originLeft = 0;
+    let originTop = 0;
+
+    const getBounds = () => {
+      const margin = window.innerWidth * 0.02604;
+      const headerEl = document.querySelector('.site-header');
+      const headerH = headerEl ? headerEl.getBoundingClientRect().height : 74;
+      const rect = el.getBoundingClientRect();
+      return {
+        minLeft: margin,
+        maxLeft: Math.max(margin, window.innerWidth - margin - rect.width),
+        minTop: headerH + margin,
+        maxTop: Math.max(headerH + margin, window.innerHeight - margin - rect.height),
+      };
+    };
+
+    const clampAndPlace = (left, top) => {
+      const b = getBounds();
+      const clampedLeft = Math.min(Math.max(left, b.minLeft), b.maxLeft);
+      const clampedTop = Math.min(Math.max(top, b.minTop), b.maxTop);
+      el.style.left = `${clampedLeft}px`;
+      el.style.top = `${clampedTop}px`;
+      el.style.right = 'auto';
+    };
+
+    el.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('a')) return;
+      isDragging = true;
+      const rect = el.getBoundingClientRect();
+      startX = e.clientX;
+      startY = e.clientY;
+      originLeft = rect.left;
+      originTop = rect.top;
+      el.classList.add('is-dragging');
+      el.setPointerCapture(e.pointerId);
+    });
+
+    el.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      clampAndPlace(originLeft + (e.clientX - startX), originTop + (e.clientY - startY));
+    });
+
+    const endDrag = (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      el.classList.remove('is-dragging');
+      if (el.hasPointerCapture(e.pointerId)) {
+        el.releasePointerCapture(e.pointerId);
+      }
+    };
+
+    el.addEventListener('pointerup', endDrag);
+    el.addEventListener('pointercancel', endDrag);
+
+    window.addEventListener('resize', () => {
+      if (el.style.left) {
+        const rect = el.getBoundingClientRect();
+        clampAndPlace(rect.left, rect.top);
+      }
+    });
   });
 })();
 </script>
