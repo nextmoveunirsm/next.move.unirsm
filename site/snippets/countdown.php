@@ -86,15 +86,17 @@ if (preg_match('/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/', $rawDate, $m)) {
     let originTop = 0;
 
     const getBounds = () => {
+      const vw = document.documentElement.clientWidth;
+      const vh = document.documentElement.clientHeight;
       const margin = window.innerWidth * 0.02604;
       const headerEl = document.querySelector('.site-header');
       const headerH = headerEl ? headerEl.getBoundingClientRect().height : 74;
       const rect = el.getBoundingClientRect();
       return {
         minLeft: margin,
-        maxLeft: Math.max(margin, window.innerWidth - margin - rect.width),
+        maxLeft: Math.max(margin, vw - margin - rect.width),
         minTop: headerH + margin,
-        maxTop: Math.max(headerH + margin, window.innerHeight - margin - rect.height),
+        maxTop: Math.max(headerH + margin, vh - margin - rect.height),
       };
     };
 
