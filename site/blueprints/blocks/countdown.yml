@@ -1,0 +1,32 @@
+name: Widget Countdown (fisso in alto a destra)
+icon: clock
+preview: countdown
+fields:
+  dateSource:
+    label: Origine data torneo
+    type: select
+    default: latest
+    width: 1/2
+    options:
+      latest: Automatico — Prossimo/ultimo torneo (Collezione Tornei)
+      custom: Data personalizzata
+  targetTime:
+    label: Orario torneo (es. 18:00)
+    type: text
+    default: "18:00"
+    width: 1/2
+  customDate:
+    label: Data personalizzata (GG/MM/AAAA)
+    type: text
+    placeholder: 30/03/2027
+    when:
+      dateSource: custom
+  ctaLabel:
+    label: Testo pulsante
+    type: text
+    default: ISCRIVITI AL PROSSIMO DEATHMATCH
+    width: 1/2
+  ctaLink:
+    label: Link pulsante (se vuoto porta a DEATHMATCH)
+    type: link
+    width: 1/2

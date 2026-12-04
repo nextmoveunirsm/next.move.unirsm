@@ -723,6 +723,48 @@
   overflow: hidden;
 }
 
+/* Countdown Widget Block Preview */
+.k-block-type-nm-countdown-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.k-block-type-nm-countdown {
+  background-color: #C6FF00;
+  padding: 10px 14px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.k-block-type-nm-countdown-timer {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #9D00FF;
+  text-align: center;
+  line-height: 1;
+}
+
+.k-block-type-nm-countdown-cta {
+  background-color: #9D00FF;
+  color: #C6FF00;
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  text-align: center;
+}
+
+.k-block-type-nm-countdown-meta {
+  font-size: 0.72rem;
+  color: #606060;
+}
+
 /* CTA Banner Block Preview */
 .k-block-type-nm-cta-banner {
   width: 100%;

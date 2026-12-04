@@ -730,6 +730,28 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    countdown: {
+      computed: {
+        ctaText() {
+          return this.content.ctaLabel || this.content.ctalabel || "ISCRIVITI AL PROSSIMO DEATHMATCH";
+        },
+        sourceInfo() {
+          const src = this.content.dateSource || this.content.datesource || "latest";
+          const custom = this.content.customDate || this.content.customdate || "";
+          return src === "custom" && custom ? custom : "Prossimo torneo (automatico)";
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-countdown-wrap" @click="open">
+          <div class="k-block-type-nm-countdown">
+            <div class="k-block-type-nm-countdown-timer">20:17:03:59</div>
+            <div class="k-block-type-nm-countdown-cta">{{ ctaText }}</div>
+          </div>
+          <div class="k-block-type-nm-countdown-meta">Fisso in alto a destra · {{ sourceInfo }}</div>
+        </div>
+      `
+    },
+
     "cta-banner": {
       data() {
         return {

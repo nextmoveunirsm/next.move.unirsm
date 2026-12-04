@@ -1998,6 +1998,65 @@ a.nm-singolo-libro__tag:hover {
   margin-top: 1em;
 }
 
+/* Custom Block: Widget Countdown (fisso in alto a destra) */
+.layout-section:has(.block-countdown) {
+  position: relative;
+  height: 0;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  background-color: transparent;
+}
+
+.nm-countdown {
+  position: fixed;
+  top: calc(var(--header-height) + var(--page-margin));
+  right: var(--page-margin);
+  z-index: 900;
+  background-color: var(--color-green);
+  padding: 1.302vw;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75vw;
+}
+
+.nm-countdown__timer {
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-variation-settings: "wdth" 112.5, "wght" 700, "slnt" 0;
+  font-size: 2.05vw;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--color-purple);
+  white-space: nowrap;
+}
+
+.nm-countdown__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-purple);
+  color: var(--color-green);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-variation-settings: "wdth" 100, "wght" 600, "slnt" 0;
+  font-size: clamp(12px, 0.92vw, 17px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  padding: 0.55em 0.9em;
+  white-space: nowrap;
+  transition: opacity 0.18s ease;
+}
+
+a.nm-countdown__cta:hover {
+  opacity: 0.88;
+}
+
 /* Custom Block: Blocco CTA iscrizione */
 .nm-cta-banner {
   position: relative;
