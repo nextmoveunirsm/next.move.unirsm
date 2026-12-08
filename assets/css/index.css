@@ -983,7 +983,8 @@ a.nm-scopri-btn:hover .nm-scopri-btn__arrow {
 
 /* Theme variants for Tabella Match columns */
 .nm-match-grid__item--gray .nm-match-grid__date,
-.nm-match-grid__item--gray .nm-match-grid__heading {
+.nm-match-grid__item--gray .nm-match-grid__heading,
+.nm-match-grid__item--gray .nm-match-grid__text {
   color: var(--color-gray-dark);
 }
 
