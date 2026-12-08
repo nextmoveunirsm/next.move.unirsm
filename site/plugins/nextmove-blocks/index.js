@@ -305,14 +305,28 @@ panel.plugin("nextmove/blocks", {
     },
 
     "archivio-tornei": {
+      data() {
+        return {
+          liveTiles: []
+        };
+      },
+      async created() {
+        try {
+          const data = await this.$api.get("nextmove/tornei");
+          if (data && Array.isArray(data.tiles)) {
+            this.liveTiles = data.tiles;
+          }
+        } catch (e) {
+          // fallback to defaults
+        }
+      },
       computed: {
         previewTiles() {
-          return Array.isArray(this.content.items) && this.content.items.length
-            ? this.content.items
-            : Array.from({ length: 12 }, (_, idx) => ({
-                month: idx === 0 ? "FEB" : "MTH",
-                year: idx === 0 ? "2027" : "0000"
-              }));
+          const tiles = this.liveTiles.slice();
+          while (tiles.length < 12) {
+            tiles.push({ month: "MTH", year: "0000" });
+          }
+          return tiles;
         }
       },
       template: `

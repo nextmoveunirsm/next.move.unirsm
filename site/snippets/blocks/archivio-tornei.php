@@ -3,17 +3,34 @@ $torneiParent = $site->find('tornei');
 $detailPage = $site->find('deathmatch-passato');
 $detailBaseUrl = $detailPage ? $detailPage->url() : '';
 
+$monthNames = [
+  1 => 'GEN', 2 => 'FEB', 3 => 'MAR', 4 => 'APR',
+  5 => 'MAG', 6 => 'GIU', 7 => 'LUG', 8 => 'AGO',
+  9 => 'SET', 10 => 'OTT', 11 => 'NOV', 12 => 'DIC',
+];
+
 $tiles = [];
 
 // Automatically read all tournaments from Collezioni → Tornei
 if ($torneiParent && $torneiParent->children()->isNotEmpty()) {
   foreach ($torneiParent->children() as $torneo) {
+    $month = strtoupper($torneo->month()->value());
+    $year  = trim((string)$torneo->year()->value());
+    $rawDate = trim((string)$torneo->date()->value());
+
+    if (preg_match('/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/', $rawDate, $m)) {
+      $mNum = (int)$m[2];
+      $month = $monthNames[$mNum] ?? ($month ?: 'MTH');
+      $year  = $m[3];
+    }
+
     $href = $detailBaseUrl
       ? $detailBaseUrl . '?torneo=' . rawurlencode($torneo->slug())
       : null;
+
     $tiles[] = [
-      'month' => strtoupper($torneo->month()->or('MTH')->value()),
-      'year'  => $torneo->year()->or('0000')->value(),
+      'month' => $month ?: 'MTH',
+      'year'  => $year ?: '0000',
       'url'   => $href,
     ];
   }

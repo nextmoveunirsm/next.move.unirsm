@@ -26,6 +26,36 @@ Kirby::plugin('nextmove/blocks', [
                     ];
                 },
             ],
+            [
+                'pattern' => 'nextmove/tornei',
+                'action' => function () {
+                    $site = kirby()->site();
+                    $torneiParent = $site->find('tornei');
+                    $monthNames = [
+                        1 => 'GEN', 2 => 'FEB', 3 => 'MAR', 4 => 'APR',
+                        5 => 'MAG', 6 => 'GIU', 7 => 'LUG', 8 => 'AGO',
+                        9 => 'SET', 10 => 'OTT', 11 => 'NOV', 12 => 'DIC',
+                    ];
+                    $tiles = [];
+                    if ($torneiParent && $torneiParent->children()->isNotEmpty()) {
+                        foreach ($torneiParent->children() as $torneo) {
+                            $month = strtoupper((string)$torneo->month()->value());
+                            $year  = trim((string)$torneo->year()->value());
+                            $rawDate = trim((string)$torneo->date()->value());
+                            if (preg_match('/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/', $rawDate, $m)) {
+                                $month = $monthNames[(int)$m[2]] ?? ($month ?: 'MTH');
+                                $year  = $m[3];
+                            }
+                            $tiles[] = [
+                                'month' => $month ?: 'MTH',
+                                'year'  => $year ?: '0000',
+                                'slug'  => $torneo->slug(),
+                            ];
+                        }
+                    }
+                    return ['tiles' => $tiles];
+                },
+            ],
         ],
     ],
 ]);
