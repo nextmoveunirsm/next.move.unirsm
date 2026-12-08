@@ -302,6 +302,20 @@ iframe {
   color: var(--color-purple);
 }
 
+.block-heading h4 {
+  margin: 0;
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-variation-settings: "wdth" 112.5, "wght" 700, "slnt" 0;
+  font-size: 2.05vw;
+  line-height: 1.08;
+  color: var(--color-purple);
+}
+
+.layout-column:has(.block-heading h4) {
+  gap: 0.9vw;
+}
+
 .layout-section:has(.block-scopri-di-piu) .layout-grid {
   align-items: end;
 }
