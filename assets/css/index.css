@@ -778,6 +778,12 @@ a.nm-scopri-btn:hover .nm-scopri-btn__arrow {
   min-width: 1040px;
 }
 
+.nm-classifica__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .nm-classifica__row {
   display: grid;
   grid-template-columns: 0.5fr 1.8fr repeat(12, minmax(0, 1fr));
@@ -792,6 +798,64 @@ a.nm-scopri-btn:hover .nm-scopri-btn__arrow {
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.02em;
+}
+
+.nm-classifica__row--head .nm-classifica__cell {
+  overflow: visible;
+  padding: 8px 4px;
+}
+
+.nm-classifica__sort-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-variation-settings: "wdth" 100, "wght" 500, "slnt" 0;
+  font-size: clamp(12px, 0.85vw, 15px);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--color-black);
+}
+
+.nm-classifica__sort-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3em 0.45em;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.nm-classifica__sort-btn:hover .nm-classifica__sort-label {
+  background-color: var(--color-green-light);
+}
+
+.nm-classifica__sort-btn.is-active .nm-classifica__sort-label {
+  background-color: var(--color-green);
+  color: var(--color-purple);
+  font-weight: 600;
+  font-variation-settings: "wdth" 100, "wght" 600, "slnt" 0;
+}
+
+.nm-classifica__sort-arrow {
+  display: none;
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-variation-settings: "wdth" 100, "wght" 600, "slnt" 0;
+  font-size: 0.95em;
+  line-height: 1;
+  color: var(--color-purple);
+}
+
+.nm-classifica__sort-btn.is-active .nm-classifica__sort-arrow {
+  display: inline-flex;
+  align-items: center;
 }
 
 .nm-classifica__row--top {
