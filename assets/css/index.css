@@ -239,6 +239,10 @@ iframe {
   color: var(--color-black);
 }
 
+.layout-section--white:not(.layout-section--hero) + .layout-section--white:not(.layout-section--hero) {
+  padding-top: 0;
+}
+
 .layout-section--gray-light {
   background-color: var(--color-gray-light);
   color: var(--color-black);
