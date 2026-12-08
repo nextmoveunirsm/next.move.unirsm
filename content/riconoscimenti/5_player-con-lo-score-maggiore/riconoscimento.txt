@@ -1,0 +1,21 @@
+Title: Player con lo score maggiore
+
+----
+
+Image: 
+
+----
+
+Metric: score
+
+----
+
+Player: 
+
+----
+
+Caption: 
+
+----
+
+Uuid: kza4mxqqahpg13v3

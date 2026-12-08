@@ -3,10 +3,28 @@ $heading = $block->heading()->or('EDICOLA 518');
 $subtitle = $block->subtitle();
 $tagsRaw = $block->tags()->or('ARCHITETTURA, ARTE, DESIGN, LETTERATURA')->value();
 $tags = array_filter(array_map('trim', explode(',', $tagsRaw)));
-$items = $block->items()->toStructure();
+$source = $block->source()->or('collection')->value();
 
 $cards = [];
-if ($items->isNotEmpty()) {
+
+if ($source === 'collection') {
+  $parent = $site->find('libri');
+  if ($parent) {
+    foreach ($parent->children()->listed()->flip() as $p) {
+      $cards[] = [
+        'image'     => $p->content()->get('cover')->toFile() ?? $p->image(),
+        'author'    => $p->author()->or('Autore')->value(),
+        'bookTitle' => $p->title()->value(),
+        'price'     => $p->price()->or('€ 20,00')->value(),
+        'category'  => strtoupper($p->category()->or('DESIGN')->value()),
+        'url'       => $p->url(),
+      ];
+    }
+  }
+}
+
+if (empty($cards)) {
+  $items = $block->items()->toStructure();
   foreach ($items as $item) {
     $cards[] = [
       'image'     => $item->image()->toFile(),
@@ -15,18 +33,6 @@ if ($items->isNotEmpty()) {
       'price'     => $item->price()->or('€ 20,00')->value(),
       'category'  => strtoupper($item->category()->or('ARCHITETTURA')->value()),
       'url'       => $item->link()->toUrl(),
-    ];
-  }
-} else {
-  $defaults = ['ARCHITETTURA', 'ARTE', 'DESIGN', 'LETTERATURA'];
-  for ($i = 0; $i < 18; $i++) {
-    $cards[] = [
-      'image'     => null,
-      'author'    => 'Autore',
-      'bookTitle' => 'Titolo del libro',
-      'price'     => '€ 20,00',
-      'category'  => $defaults[$i % 4],
-      'url'       => null,
     ];
   }
 }
@@ -114,9 +120,7 @@ if ($items->isNotEmpty()) {
     if (urlTag) {
       const normalized = urlTag.trim().toUpperCase();
       const matchingBtn = Array.from(buttons).find((b) => b.dataset.nmFilter === normalized);
-      if (matchingBtn) {
-        applyFilter(normalized);
-      }
+      if (matchingBtn) applyFilter(normalized);
     }
   });
 })();

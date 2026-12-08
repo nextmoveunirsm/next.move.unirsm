@@ -7,3 +7,7 @@ Metric: kill
 ----
 
 Caption: Player con più kill
+
+----
+
+Uuid: 0uqxsqanniu0o0vd

@@ -1,0 +1,33 @@
+﻿Title: Oggetto 7
+
+----
+
+Author: Autore 7
+
+----
+
+Price: € 25,00
+
+----
+
+Category: ABBIGLIAMENTO
+
+----
+
+Text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+----
+
+Producer: Produttore 7
+
+----
+
+Dimensions: 20x15 cm
+
+----
+
+Materials: Ceramica
+
+----
+
+Weight: 255 g

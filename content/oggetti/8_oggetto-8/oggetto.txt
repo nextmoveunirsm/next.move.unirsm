@@ -1,0 +1,33 @@
+﻿Title: Oggetto 8
+
+----
+
+Author: Autore 8
+
+----
+
+Price: € 26,00
+
+----
+
+Category: STAMPA
+
+----
+
+Text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+----
+
+Producer: Produttore 8
+
+----
+
+Dimensions: 20x15 cm
+
+----
+
+Materials: Ceramica
+
+----
+
+Weight: 270 g

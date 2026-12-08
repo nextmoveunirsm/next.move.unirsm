@@ -1,0 +1,33 @@
+﻿Title: Titolo 9
+
+----
+
+Author: Autore 9
+
+----
+
+Price: € 24,00
+
+----
+
+Category: ARCHITETTURA
+
+----
+
+Text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+----
+
+Publisher: Editore 9
+
+----
+
+Language: Italiano
+
+----
+
+Pages: 192 pagine
+
+----
+
+Dimensions: 14x19 cm

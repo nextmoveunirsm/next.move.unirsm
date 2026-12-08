@@ -1,0 +1,33 @@
+﻿Title: Oggetto 6
+
+----
+
+Author: Autore 6
+
+----
+
+Price: € 24,00
+
+----
+
+Category: PRODOTTI
+
+----
+
+Text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+----
+
+Producer: Produttore 6
+
+----
+
+Dimensions: 20x15 cm
+
+----
+
+Materials: Ceramica
+
+----
+
+Weight: 240 g

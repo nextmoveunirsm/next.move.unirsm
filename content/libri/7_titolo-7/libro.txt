@@ -1,0 +1,33 @@
+﻿Title: Titolo 7
+
+----
+
+Author: Autore 7
+
+----
+
+Price: € 22,00
+
+----
+
+Category: DESIGN
+
+----
+
+Text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+----
+
+Publisher: Editore 7
+
+----
+
+Language: Italiano
+
+----
+
+Pages: 176 pagine
+
+----
+
+Dimensions: 14x19 cm

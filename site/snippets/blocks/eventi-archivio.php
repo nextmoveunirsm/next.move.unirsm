@@ -2,10 +2,33 @@
 $heading = $block->heading()->or('EVENTI');
 $tagsRaw = $block->tags()->or('INCONTRI, MOSTRE, WORKSHOP')->value();
 $tags = array_filter(array_map('trim', explode(',', $tagsRaw)));
-$items = $block->items()->toStructure();
+$source = $block->source()->or('collection')->value();
+$limit = $block->limit()->isNotEmpty() ? $block->limit()->toInt() : 4;
 
 $cards = [];
-if ($items->isNotEmpty()) {
+
+if ($source === 'collection') {
+  $parent = $site->find('eventi');
+  if ($parent) {
+    $pages = $parent->children()->listed()->flip();
+    if ($limit > 0) {
+      $pages = $pages->limit($limit);
+    }
+    foreach ($pages as $p) {
+      $cards[] = [
+        'image'    => $p->content()->get('cover')->toFile() ?? $p->image(),
+        'title'    => $p->title()->value(),
+        'detail'   => $p->detail()->value(),
+        'date'     => $p->date()->value(),
+        'category' => strtoupper($p->category()->or('INCONTRI')->value()),
+        'url'      => $p->url(),
+      ];
+    }
+  }
+}
+
+if (empty($cards)) {
+  $items = $block->items()->toStructure();
   foreach ($items as $item) {
     $cards[] = [
       'image'    => $item->image()->toFile(),
@@ -14,18 +37,6 @@ if ($items->isNotEmpty()) {
       'date'     => $item->date()->or('11/02/2027')->value(),
       'category' => strtoupper($item->category()->or('INCONTRI')->value()),
       'url'      => $item->link()->toUrl(),
-    ];
-  }
-} else {
-  $defaults = ['INCONTRI', 'MOSTRE', 'WORKSHOP', 'INCONTRI'];
-  for ($i = 0; $i < 4; $i++) {
-    $cards[] = [
-      'image'    => null,
-      'title'    => 'Titolo evento',
-      'detail'   => 'Tipologia / Ospite',
-      'date'     => '11/02/2027',
-      'category' => $defaults[$i],
-      'url'      => null,
     ];
   }
 }
@@ -89,20 +100,31 @@ if ($items->isNotEmpty()) {
     const cards = group.querySelectorAll('[data-nm-category]');
     let active = null;
 
+    const applyFilter = (val) => {
+      active = val;
+      buttons.forEach((b) => {
+        const isOn = b.dataset.nmFilter === active;
+        b.classList.toggle('is-active', isOn);
+        b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      });
+      cards.forEach((card) => {
+        card.style.display = !active || card.dataset.nmCategory === active ? '' : 'none';
+      });
+    };
+
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const val = btn.dataset.nmFilter;
-        active = active === val ? null : val;
-        buttons.forEach((b) => {
-          const isOn = b.dataset.nmFilter === active;
-          b.classList.toggle('is-active', isOn);
-          b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
-        });
-        cards.forEach((card) => {
-          card.style.display = !active || card.dataset.nmCategory === active ? '' : 'none';
-        });
+        applyFilter(active === val ? null : val);
       });
     });
+
+    const urlTag = new URLSearchParams(window.location.search).get('tag');
+    if (urlTag) {
+      const normalized = urlTag.trim().toUpperCase();
+      const matchingBtn = Array.from(buttons).find((b) => b.dataset.nmFilter === normalized);
+      if (matchingBtn) applyFilter(normalized);
+    }
   });
 })();
 </script>

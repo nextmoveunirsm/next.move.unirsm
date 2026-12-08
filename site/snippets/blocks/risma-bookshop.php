@@ -4,10 +4,32 @@ $headingColor = $block->headingColor()->or('black')->value();
 $bg = $block->background()->or('green-light')->value();
 $ctaLabel = $block->ctaLabel();
 $ctaUrl = $block->ctaLink()->toUrl();
-$items = $block->items()->toStructure();
+$source = $block->source()->or('collection')->value();
+$limit = $block->limit()->isNotEmpty() ? $block->limit()->toInt() : 6;
 
 $cards = [];
-if ($items->isNotEmpty()) {
+
+if ($source === 'collection') {
+  $parent = $site->find('libri');
+  if ($parent) {
+    $pages = $parent->children()->listed()->flip();
+    if ($limit > 0) {
+      $pages = $pages->limit($limit);
+    }
+    foreach ($pages as $p) {
+      $cards[] = [
+        'image'     => $p->content()->get('cover')->toFile() ?? $p->image(),
+        'author'    => $p->author()->or('Autore')->value(),
+        'bookTitle' => $p->title()->value(),
+        'price'     => $p->price()->or('€ 20,00')->value(),
+        'url'       => $p->url(),
+      ];
+    }
+  }
+}
+
+if (empty($cards)) {
+  $items = $block->items()->toStructure();
   foreach ($items as $item) {
     $cards[] = [
       'image'     => $item->image()->toFile(),
@@ -15,16 +37,6 @@ if ($items->isNotEmpty()) {
       'bookTitle' => $item->bookTitle()->or('Titolo del libro')->value(),
       'price'     => $item->price()->or('€ 20,00')->value(),
       'url'       => $item->link()->toUrl(),
-    ];
-  }
-} else {
-  for ($i = 0; $i < 6; $i++) {
-    $cards[] = [
-      'image'     => null,
-      'author'    => 'Autore',
-      'bookTitle' => 'Titolo del libro',
-      'price'     => '€ 20,00',
-      'url'       => null,
     ];
   }
 }

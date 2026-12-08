@@ -1,0 +1,33 @@
+﻿Title: Titolo 4
+
+----
+
+Author: Autore 4
+
+----
+
+Price: € 19,00
+
+----
+
+Category: LETTERATURA
+
+----
+
+Text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+----
+
+Publisher: Editore 4
+
+----
+
+Language: Italiano
+
+----
+
+Pages: 152 pagine
+
+----
+
+Dimensions: 14x19 cm

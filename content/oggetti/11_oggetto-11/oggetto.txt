@@ -1,0 +1,33 @@
+﻿Title: Oggetto 11
+
+----
+
+Author: Autore 11
+
+----
+
+Price: € 29,00
+
+----
+
+Category: STAMPA
+
+----
+
+Text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+----
+
+Producer: Produttore 11
+
+----
+
+Dimensions: 20x15 cm
+
+----
+
+Materials: Ceramica
+
+----
+
+Weight: 315 g

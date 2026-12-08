@@ -3,10 +3,36 @@ $heading = $block->heading();
 $bg = $block->background()->or('purple-light')->value();
 $ctaLabel = $block->ctaLabel();
 $ctaUrl = $block->ctaLink()->toUrl();
-$items = $block->items()->toStructure();
+$source = $block->source()->or('collection')->value();
+$categoryFilter = strtoupper(trim((string)$block->categoryFilter()->value()));
+$limit = $block->limit()->isNotEmpty() ? $block->limit()->toInt() : 4;
 
 $cards = [];
-if ($items->isNotEmpty()) {
+
+if ($source === 'collection') {
+  $parent = $site->find('eventi');
+  if ($parent) {
+    $pages = $parent->children()->listed()->flip();
+    if ($categoryFilter !== '') {
+      $pages = $pages->filter(fn($p) => strtoupper((string)$p->category()->value()) === $categoryFilter);
+    }
+    if ($limit > 0) {
+      $pages = $pages->limit($limit);
+    }
+    foreach ($pages as $p) {
+      $cards[] = [
+        'image'  => $p->content()->get('cover')->toFile() ?? $p->image(),
+        'title'  => $p->title()->value(),
+        'detail' => $p->detail()->value(),
+        'date'   => $p->date()->value(),
+        'url'    => $p->url(),
+      ];
+    }
+  }
+}
+
+if (empty($cards)) {
+  $items = $block->items()->toStructure();
   foreach ($items as $item) {
     $cards[] = [
       'image'  => $item->image()->toFile(),
@@ -14,16 +40,6 @@ if ($items->isNotEmpty()) {
       'detail' => $item->detail()->or('Tipologia / Ospite')->value(),
       'date'   => $item->date()->or('11/02/2027')->value(),
       'url'    => $item->link()->toUrl(),
-    ];
-  }
-} else {
-  for ($i = 0; $i < 4; $i++) {
-    $cards[] = [
-      'image'  => null,
-      'title'  => 'Titolo evento',
-      'detail' => 'Tipologia / Ospite',
-      'date'   => '11/02/2027',
-      'url'    => null,
     ];
   }
 }

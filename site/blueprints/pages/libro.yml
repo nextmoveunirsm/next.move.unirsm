@@ -1,0 +1,57 @@
+title: Libro Bookshop
+icon: book
+
+fields:
+  author:
+    label: Autore
+    type: text
+    default: Autore 1
+    required: true
+    width: 1/3
+  price:
+    label: Prezzo
+    type: text
+    default: "€ 20,00"
+    width: 1/3
+  category:
+    label: Categoria (tag)
+    type: select
+    default: DESIGN
+    required: true
+    width: 1/3
+    options:
+      ARCHITETTURA: ARCHITETTURA
+      ARTE: ARTE
+      DESIGN: DESIGN
+      LETTERATURA: LETTERATURA
+  cover:
+    label: Copertina
+    type: files
+    multiple: false
+    uploads:
+      accept: image/*
+  text:
+    label: Descrizione libro
+    type: textarea
+    size: medium
+    help: Usa **parola** per il grassetto.
+  publisher:
+    label: Editore
+    type: text
+    default: Editore 1
+    width: 1/4
+  language:
+    label: Lingua
+    type: text
+    default: Italiano
+    width: 1/4
+  pages:
+    label: Lunghezza stampa
+    type: text
+    default: 152 pagine
+    width: 1/4
+  dimensions:
+    label: Dimensioni
+    type: text
+    default: 14x19 cm
+    width: 1/4

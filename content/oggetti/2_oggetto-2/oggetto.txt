@@ -1,0 +1,33 @@
+﻿Title: Oggetto 2
+
+----
+
+Author: Autore 2
+
+----
+
+Price: € 20,00
+
+----
+
+Category: STAMPA
+
+----
+
+Text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+----
+
+Producer: Produttore 2
+
+----
+
+Dimensions: 20x15 cm
+
+----
+
+Materials: Ceramica
+
+----
+
+Weight: 180 g

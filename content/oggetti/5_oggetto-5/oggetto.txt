@@ -1,0 +1,33 @@
+﻿Title: Oggetto 5
+
+----
+
+Author: Autore 5
+
+----
+
+Price: € 23,00
+
+----
+
+Category: STAMPA
+
+----
+
+Text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+----
+
+Producer: Produttore 5
+
+----
+
+Dimensions: 20x15 cm
+
+----
+
+Materials: Ceramica
+
+----
+
+Weight: 225 g

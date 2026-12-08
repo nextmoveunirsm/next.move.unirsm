@@ -18,6 +18,7 @@ $showGradient = $site->breadcrumbGradientEnabled()->isNotEmpty()
 $homeLabel = $site->breadcrumbHomeLabel()->or('HOME')->value();
 
 $slug = $page->slug();
+$tpl = $page->intendedTemplate()->name();
 $trail = [
   ['label' => $homeLabel, 'url' => $site->url()],
 ];
@@ -28,6 +29,19 @@ $bookshopUrl = $site->find('bookshop-risma')?->url();
 $negozioUrl  = $site->find('negozio-risma')?->url();
 $torneiUrl   = $site->find('tornei-passati')?->url();
 
+if ($tpl === 'evento') {
+  if ($rismaUrl) $trail[] = ['label' => 'RISMA', 'url' => $rismaUrl];
+  if ($eventiUrl) $trail[] = ['label' => 'EVENTI', 'url' => $eventiUrl];
+  $currentLabel = $page->category()->or($page->title())->value();
+} elseif ($tpl === 'libro') {
+  if ($rismaUrl) $trail[] = ['label' => 'RISMA', 'url' => $rismaUrl];
+  if ($bookshopUrl) $trail[] = ['label' => 'BOOKSHOP', 'url' => $bookshopUrl];
+  $currentLabel = 'LIBRO';
+} elseif ($tpl === 'oggetto') {
+  if ($rismaUrl) $trail[] = ['label' => 'RISMA', 'url' => $rismaUrl];
+  if ($negozioUrl) $trail[] = ['label' => 'NEGOZIO', 'url' => $negozioUrl];
+  $currentLabel = 'OGGETTO';
+} else {
 switch ($slug) {
   case 'deathmatch-passato':
     if ($torneiUrl) {
@@ -93,6 +107,7 @@ switch ($slug) {
     }
     $currentLabel = $page->title()->value();
     break;
+}
 }
 ?>
 <div class="nm-page-breadcrumb">

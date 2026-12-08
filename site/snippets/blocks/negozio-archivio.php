@@ -2,10 +2,28 @@
 $heading = $block->heading()->or('NEGOZIO');
 $tagsRaw = $block->tags()->or('ABBIGLIAMENTO, STAMPA, PRODOTTI')->value();
 $tags = array_filter(array_map('trim', explode(',', $tagsRaw)));
-$items = $block->items()->toStructure();
+$source = $block->source()->or('collection')->value();
 
 $cards = [];
-if ($items->isNotEmpty()) {
+
+if ($source === 'collection') {
+  $parent = $site->find('oggetti');
+  if ($parent) {
+    foreach ($parent->children()->listed()->flip() as $p) {
+      $cards[] = [
+        'image'      => $p->content()->get('cover')->toFile() ?? $p->image(),
+        'author'     => $p->author()->or('Autore')->value(),
+        'objectName' => $p->title()->value(),
+        'price'      => $p->price()->or('€ 25,00')->value(),
+        'category'   => strtoupper($p->category()->or('PRODOTTI')->value()),
+        'url'        => $p->url(),
+      ];
+    }
+  }
+}
+
+if (empty($cards)) {
+  $items = $block->items()->toStructure();
   foreach ($items as $item) {
     $cards[] = [
       'image'      => $item->image()->toFile(),
@@ -14,18 +32,6 @@ if ($items->isNotEmpty()) {
       'price'      => $item->price()->or('€ 25,00')->value(),
       'category'   => strtoupper($item->category()->or('ABBIGLIAMENTO')->value()),
       'url'        => $item->link()->toUrl(),
-    ];
-  }
-} else {
-  $defaults = ['ABBIGLIAMENTO', 'STAMPA', 'PRODOTTI'];
-  for ($i = 0; $i < 16; $i++) {
-    $cards[] = [
-      'image'      => null,
-      'author'     => 'Autore',
-      'objectName' => 'Nome oggetto',
-      'price'      => '€ 25,00',
-      'category'   => $defaults[$i % 3],
-      'url'        => null,
     ];
   }
 }
@@ -109,9 +115,7 @@ if ($items->isNotEmpty()) {
     if (urlTag) {
       const normalized = urlTag.trim().toUpperCase();
       const matchingBtn = Array.from(buttons).find((b) => b.dataset.nmFilter === normalized);
-      if (matchingBtn) {
-        applyFilter(normalized);
-      }
+      if (matchingBtn) applyFilter(normalized);
     }
   });
 })();

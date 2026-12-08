@@ -1,0 +1,33 @@
+﻿Title: Titolo 6
+
+----
+
+Author: Autore 6
+
+----
+
+Price: € 21,00
+
+----
+
+Category: ARTE
+
+----
+
+Text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+----
+
+Publisher: Editore 6
+
+----
+
+Language: Italiano
+
+----
+
+Pages: 168 pagine
+
+----
+
+Dimensions: 14x19 cm

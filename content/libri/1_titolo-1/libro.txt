@@ -1,0 +1,33 @@
+﻿Title: Titolo 1
+
+----
+
+Author: Autore 1
+
+----
+
+Price: € 16,00
+
+----
+
+Category: ARCHITETTURA
+
+----
+
+Text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+----
+
+Publisher: Editore 1
+
+----
+
+Language: Italiano
+
+----
+
+Pages: 128 pagine
+
+----
+
+Dimensions: 14x19 cm

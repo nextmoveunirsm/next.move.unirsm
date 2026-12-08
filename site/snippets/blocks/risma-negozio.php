@@ -5,10 +5,32 @@ $bg = $block->background()->or('purple-light')->value();
 $cols = $block->columns()->or('4')->value();
 $ctaLabel = $block->ctaLabel();
 $ctaUrl = $block->ctaLink()->toUrl();
-$items = $block->items()->toStructure();
+$source = $block->source()->or('collection')->value();
+$limit = $block->limit()->isNotEmpty() ? $block->limit()->toInt() : ($cols === '3' ? 3 : 4);
 
 $cards = [];
-if ($items->isNotEmpty()) {
+
+if ($source === 'collection') {
+  $parent = $site->find('oggetti');
+  if ($parent) {
+    $pages = $parent->children()->listed()->flip();
+    if ($limit > 0) {
+      $pages = $pages->limit($limit);
+    }
+    foreach ($pages as $p) {
+      $cards[] = [
+        'image'      => $p->content()->get('cover')->toFile() ?? $p->image(),
+        'author'     => $p->author()->or('Autore')->value(),
+        'objectName' => $p->title()->value(),
+        'price'      => $p->price()->or('€ 25,00')->value(),
+        'url'        => $p->url(),
+      ];
+    }
+  }
+}
+
+if (empty($cards)) {
+  $items = $block->items()->toStructure();
   foreach ($items as $item) {
     $cards[] = [
       'image'      => $item->image()->toFile(),
@@ -16,16 +38,6 @@ if ($items->isNotEmpty()) {
       'objectName' => $item->objectName()->or('Nome oggetto')->value(),
       'price'      => $item->price()->or('€ 25,00')->value(),
       'url'        => $item->link()->toUrl(),
-    ];
-  }
-} else {
-  for ($i = 0; $i < 4; $i++) {
-    $cards[] = [
-      'image'      => null,
-      'author'     => 'Autore',
-      'objectName' => 'Nome oggetto',
-      'price'      => '€ 25,00',
-      'url'        => null,
     ];
   }
 }

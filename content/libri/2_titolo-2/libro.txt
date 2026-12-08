@@ -1,0 +1,33 @@
+﻿Title: Titolo 2
+
+----
+
+Author: Autore 2
+
+----
+
+Price: € 17,00
+
+----
+
+Category: ARTE
+
+----
+
+Text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+----
+
+Publisher: Editore 2
+
+----
+
+Language: Italiano
+
+----
+
+Pages: 136 pagine
+
+----
+
+Dimensions: 14x19 cm

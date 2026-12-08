@@ -1,0 +1,33 @@
+﻿Title: Titolo 11
+
+----
+
+Author: Autore 11
+
+----
+
+Price: € 26,00
+
+----
+
+Category: DESIGN
+
+----
+
+Text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+----
+
+Publisher: Editore 11
+
+----
+
+Language: Italiano
+
+----
+
+Pages: 208 pagine
+
+----
+
+Dimensions: 14x19 cm
