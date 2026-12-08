@@ -992,10 +992,6 @@ a.nm-scopri-btn:hover .nm-scopri-btn__arrow {
   background-color: var(--color-gray-light);
 }
 
-.nm-match-grid__item--gray .nm-match-grid__text {
-  color: var(--color-black);
-}
-
 .nm-match-grid__item--green .nm-match-grid__date,
 .nm-match-grid__item--green .nm-match-grid__heading {
   color: var(--color-purple);
