@@ -8,19 +8,47 @@ $categoryFilter = strtoupper(trim((string)$block->categoryFilter()->value()));
 $limit = $block->limit()->isNotEmpty() ? $block->limit()->toInt() : 4;
 $isCarousel = $block->carousel()->toBool();
 
+$parseEventDate = static function (string $raw): int {
+  $raw = trim($raw);
+  if ($raw === '') return 0;
+  foreach (['d/m/Y', 'd-m-Y', 'd.m.Y', 'Y-m-d'] as $fmt) {
+    $dt = \DateTimeImmutable::createFromFormat('!' . $fmt, $raw);
+    if ($dt !== false) {
+      return $dt->getTimestamp();
+    }
+  }
+  $ts = strtotime($raw);
+  return $ts !== false ? $ts : 0;
+};
+
 $cards = [];
 
 if ($source === 'collection') {
   $parent = $site->find('eventi');
   if ($parent) {
-    $pages = $parent->children()->listed()->flip();
+    $pages = $parent->children()->listed();
     if ($categoryFilter !== '') {
       $pages = $pages->filter(fn($p) => strtoupper((string)$p->category()->value()) === $categoryFilter);
     }
-    if ($limit > 0) {
-      $pages = $pages->limit($limit);
+    $indexed = [];
+    foreach (array_values($pages->data()) as $idx => $p) {
+      $indexed[] = [
+        'page' => $p,
+        'ts'   => $parseEventDate((string)$p->date()->value()),
+        'idx'  => $idx,
+      ];
     }
-    foreach ($pages as $p) {
+    usort($indexed, static function ($a, $b) {
+      if ($a['ts'] !== $b['ts']) {
+        return $b['ts'] <=> $a['ts'];
+      }
+      return $b['idx'] <=> $a['idx'];
+    });
+    if ($limit > 0) {
+      $indexed = array_slice($indexed, 0, $limit);
+    }
+    foreach ($indexed as $row) {
+      $p = $row['page'];
       $cards[] = [
         'image'  => $p->content()->get('cover')->toFile() ?? $p->image(),
         'title'  => $p->title()->value(),

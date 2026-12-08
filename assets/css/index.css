@@ -1522,6 +1522,15 @@ a.nm-archive-grid__tile:hover {
   background-color: var(--color-white);
 }
 
+.nm-eventi-archivio--carousel {
+  padding-inline: 0;
+}
+
+.nm-eventi-archivio--carousel .nm-eventi-archivio__heading,
+.nm-eventi-archivio--carousel .nm-eventi-archivio__tags {
+  padding-inline: var(--page-margin);
+}
+
 .nm-eventi-archivio__heading {
   margin: 0 0 1.302vw;
   font-family: var(--font-family);
