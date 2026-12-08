@@ -1,7 +1,10 @@
 <?php
 $image = $page->content()->get('cover')->toFile() ?? $page->image();
-$isWorkshop = strtoupper((string)$page->category()->value()) === 'WORKSHOP';
+$tag = strtoupper((string)$page->category()->or('INCONTRI')->value());
+$isWorkshop = $tag === 'WORKSHOP';
 $sections = $isWorkshop ? $page->sections()->toStructure() : new \Kirby\Cms\Structure();
+$eventiUrl = $site->find('eventi-risma')?->url() ?? '';
+$tagHref = $eventiUrl ? $eventiUrl . '?tag=' . rawurlencode($tag) : '';
 ?>
 <!DOCTYPE html>
 <html lang="it">
@@ -39,6 +42,12 @@ $sections = $isWorkshop ? $page->sections()->toStructure() : new \Kirby\Cms\Stru
             <div class="nm-singolo-evento__body">
               <?= $page->text()->kt() ?>
             </div>
+          <?php endif ?>
+
+          <?php if ($tagHref): ?>
+            <a class="nm-singolo-libro__tag" href="<?= esc($tagHref, 'attr') ?>"><?= esc($tag) ?></a>
+          <?php else: ?>
+            <span class="nm-singolo-libro__tag"><?= esc($tag) ?></span>
           <?php endif ?>
         </div>
       </div>

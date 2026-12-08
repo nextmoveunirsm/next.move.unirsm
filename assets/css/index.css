@@ -1615,10 +1615,14 @@ a.nm-archive-grid__tile:hover {
 .nm-singolo-evento__content {
   width: 100%;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.302vw;
 }
 
 .nm-singolo-evento__date {
-  margin: 0 0 1.302vw;
+  margin: 0;
   font-family: var(--font-family);
   font-weight: 600;
   font-variation-settings: "wdth" 112.5, "wght" 600, "slnt" 0;
