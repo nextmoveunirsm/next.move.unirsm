@@ -1304,6 +1304,43 @@ a.nm-archive-grid__tile:hover {
   gap: var(--page-margin);
 }
 
+.nm-vetrina--carousel {
+  padding-inline: 0;
+}
+
+.nm-vetrina--carousel .nm-vetrina__header {
+  padding-inline: var(--page-margin);
+}
+
+.nm-vetrina__grid--carousel {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: max(var(--page-margin), calc((100% - 70.8vw) / 3));
+  padding-inline: var(--page-margin);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nm-vetrina__grid--carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.nm-vetrina__grid--carousel.is-dragging {
+  cursor: grabbing;
+}
+
+.nm-vetrina__grid--carousel .nm-vetrina__card {
+  flex: 0 0 17.7vw;
+  width: 17.7vw;
+}
+
 .nm-vetrina__card {
   display: flex;
   flex-direction: column;

@@ -1,0 +1,21 @@
+Title: Titolo evento 14
+
+----
+
+Category: MOSTRE
+
+----
+
+Detail: Ospite 14
+
+----
+
+Date: 24/02/2027
+
+----
+
+Text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do **eiusmod tempor** incididunt ut labore et dolore magna aliqua.
+
+----
+
+Uuid: nm14eventomostre01

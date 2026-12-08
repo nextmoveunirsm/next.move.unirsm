@@ -1,0 +1,21 @@
+Title: Titolo evento 16
+
+----
+
+Category: INCONTRI
+
+----
+
+Detail: Ospite 16
+
+----
+
+Date: 26/02/2027
+
+----
+
+Text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do **eiusmod tempor** incididunt ut labore et dolore magna aliqua.
+
+----
+
+Uuid: nm16eventoincontri

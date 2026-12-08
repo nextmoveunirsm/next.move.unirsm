@@ -6,7 +6,6 @@ fields:
     label: Titolo sezione (B Semibold nero)
     type: text
     default: Eventi
-    required: true
     width: 1/2
   background:
     label: Colore di sfondo
@@ -17,6 +16,42 @@ fields:
       purple-light: Viola chiaro (#9D00FF 20%)
       green-light: Verde chiaro (#C6FF00 20%)
       white: Bianco (#FFFFFF)
+  source:
+    label: Origine dati
+    type: select
+    default: collection
+    width: 1/3
+    options:
+      collection: Automatico da Collezioni → Eventi RISMA
+      manual: Manuale (elementi sotto)
+  categoryFilter:
+    label: Filtra categoria
+    type: select
+    default: ""
+    width: 1/3
+    options:
+      "": Tutte
+      INCONTRI: INCONTRI
+      MOSTRE: MOSTRE
+      WORKSHOP: WORKSHOP
+    when:
+      source: collection
+  limit:
+    label: Numero massimo eventi (0 = tutti)
+    type: number
+    default: 4
+    min: 0
+    width: 1/3
+    when:
+      source: collection
+  carousel:
+    label: Scorrimento orizzontale trascinabile (carosello)
+    type: toggle
+    default: false
+    text:
+      - No
+      - Sì
+    width: 1/1
   ctaLabel:
     label: Pulsante Scopri di più (facoltativo)
     type: text

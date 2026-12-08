@@ -1,0 +1,21 @@
+Title: Titolo evento 13
+
+----
+
+Category: INCONTRI
+
+----
+
+Detail: Ospite 13
+
+----
+
+Date: 23/02/2027
+
+----
+
+Text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do **eiusmod tempor** incididunt ut labore et dolore magna aliqua.
+
+----
+
+Uuid: nm13eventoincontri
