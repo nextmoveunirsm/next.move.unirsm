@@ -1,6 +1,7 @@
 <?php
 $image = $page->content()->get('cover')->toFile() ?? $page->image();
-$sections = $page->sections()->toStructure();
+$isWorkshop = strtoupper((string)$page->category()->value()) === 'WORKSHOP';
+$sections = $isWorkshop ? $page->sections()->toStructure() : new \Kirby\Cms\Structure();
 ?>
 <!DOCTYPE html>
 <html lang="it">
@@ -43,9 +44,8 @@ $sections = $page->sections()->toStructure();
       </div>
     </div>
 
-    <div class="nm-purple-strip" aria-hidden="true"></div>
-
-    <?php if ($sections->isNotEmpty()): ?>
+    <?php if ($isWorkshop && $sections->isNotEmpty()): ?>
+      <div class="nm-purple-strip" aria-hidden="true"></div>
       <div class="nm-griglia-testi nm-griglia-testi--purple-light">
         <div class="nm-griglia-testi__grid">
           <?php foreach ($sections as $sec): ?>

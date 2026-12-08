@@ -34,8 +34,10 @@ fields:
     size: medium
     help: Usa **parola** per il grassetto.
   sections:
-    label: Griglia approfondimenti (2x2 su sfondo viola chiaro, facoltativa)
+    label: Griglia approfondimenti Workshop (2x2 su sfondo viola chiaro)
     type: structure
+    when:
+      category: WORKSHOP
     fields:
       title:
         label: Titolo
