@@ -320,6 +320,10 @@ iframe {
   gap: 0.9vw;
 }
 
+.block-text + .block-heading h4 {
+  margin-top: 1.5vw;
+}
+
 .layout-section:has(.block-scopri-di-piu) .layout-grid {
   align-items: end;
 }
@@ -391,6 +395,17 @@ iframe {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.nm-image-box--svg {
+  height: auto;
+  background-color: transparent;
+}
+
+.nm-image-box--svg img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 .block-image img {

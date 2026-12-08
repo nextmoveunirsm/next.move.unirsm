@@ -10,9 +10,10 @@ if ($block->location() == 'web') {
   $alt = $alt->or($image->alt());
   $src = $image->url();
 }
+$isSvg = is_string($src) && str_ends_with(strtolower(parse_url($src, PHP_URL_PATH) ?? $src), '.svg');
 ?>
 <figure class="nm-image-block">
-  <div class="nm-image-box">
+  <div class="nm-image-box<?= $isSvg ? ' nm-image-box--svg' : '' ?>">
     <?php if ($src): ?>
       <?php if ($link->isNotEmpty()): ?>
         <a href="<?= esc($link->toUrl(), 'attr') ?>">
