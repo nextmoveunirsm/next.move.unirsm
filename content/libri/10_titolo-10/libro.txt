@@ -1,4 +1,4 @@
-﻿Title: Titolo 10
+Title: Titolo 10
 
 ----
 
@@ -31,3 +31,7 @@ Pages: 200 pagine
 ----
 
 Dimensions: 14x19 cm
+
+----
+
+Uuid: 4ep5smdgjuhl4wie

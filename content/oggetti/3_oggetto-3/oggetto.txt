@@ -1,4 +1,4 @@
-﻿Title: Oggetto 3
+Title: Oggetto 3
 
 ----
 
@@ -31,3 +31,7 @@ Materials: Ceramica
 ----
 
 Weight: 195 g
+
+----
+
+Uuid: ffsc28m5mehlxoza

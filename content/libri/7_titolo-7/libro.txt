@@ -1,4 +1,4 @@
-﻿Title: Titolo 7
+Title: Titolo 7
 
 ----
 
@@ -31,3 +31,7 @@ Pages: 176 pagine
 ----
 
 Dimensions: 14x19 cm
+
+----
+
+Uuid: cc81it5jov4kbazb

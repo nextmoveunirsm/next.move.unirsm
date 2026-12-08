@@ -1,4 +1,4 @@
-﻿Title: Oggetto 8
+Title: Oggetto 8
 
 ----
 
@@ -31,3 +31,7 @@ Materials: Ceramica
 ----
 
 Weight: 270 g
+
+----
+
+Uuid: mvj6dogsszmmi17m

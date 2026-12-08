@@ -1,4 +1,4 @@
-﻿Title: Oggetto 7
+Title: Oggetto 7
 
 ----
 
@@ -31,3 +31,7 @@ Materials: Ceramica
 ----
 
 Weight: 255 g
+
+----
+
+Uuid: nmmyalzvluik60jz

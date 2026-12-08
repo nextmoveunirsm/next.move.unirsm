@@ -1,4 +1,4 @@
-﻿Title: Titolo 3
+Title: Titolo 3
 
 ----
 
@@ -31,3 +31,7 @@ Pages: 144 pagine
 ----
 
 Dimensions: 14x19 cm
+
+----
+
+Uuid: hfb1soujafqrasbc

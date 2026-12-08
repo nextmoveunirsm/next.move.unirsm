@@ -1,4 +1,4 @@
-﻿Title: Titolo evento 8
+Title: Titolo evento 8
 
 ----
 
@@ -32,3 +32,7 @@ Sections:
 -
   title: Titolo
   text: Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.
+
+----
+
+Uuid: l4prrcrqztkvmme3

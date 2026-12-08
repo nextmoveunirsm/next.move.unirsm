@@ -1,4 +1,4 @@
-﻿Title: Oggetto 12
+Title: Oggetto 12
 
 ----
 
@@ -31,3 +31,7 @@ Materials: Ceramica
 ----
 
 Weight: 330 g
+
+----
+
+Uuid: r1e0mofc6b6ipesq

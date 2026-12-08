@@ -1,4 +1,4 @@
-﻿Title: Oggetto 6
+Title: Oggetto 6
 
 ----
 
@@ -31,3 +31,7 @@ Materials: Ceramica
 ----
 
 Weight: 240 g
+
+----
+
+Uuid: lghkczjeqz4gjh5v

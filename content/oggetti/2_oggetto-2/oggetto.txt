@@ -1,4 +1,4 @@
-﻿Title: Oggetto 2
+Title: Oggetto 2
 
 ----
 
@@ -31,3 +31,7 @@ Materials: Ceramica
 ----
 
 Weight: 180 g
+
+----
+
+Uuid: 00lieq0iufsjcbnd

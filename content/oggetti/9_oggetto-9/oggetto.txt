@@ -1,4 +1,4 @@
-﻿Title: Oggetto 9
+Title: Oggetto 9
 
 ----
 
@@ -31,3 +31,7 @@ Materials: Ceramica
 ----
 
 Weight: 285 g
+
+----
+
+Uuid: qihpgvbewlrcsrye

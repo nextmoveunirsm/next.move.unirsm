@@ -1,4 +1,4 @@
-﻿Title: Titolo 5
+Title: Titolo 5
 
 ----
 
@@ -31,3 +31,7 @@ Pages: 160 pagine
 ----
 
 Dimensions: 14x19 cm
+
+----
+
+Uuid: p1n4p5a0bagsqiii

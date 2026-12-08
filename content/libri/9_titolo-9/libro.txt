@@ -1,4 +1,4 @@
-﻿Title: Titolo 9
+Title: Titolo 9
 
 ----
 
@@ -31,3 +31,7 @@ Pages: 192 pagine
 ----
 
 Dimensions: 14x19 cm
+
+----
+
+Uuid: nbuxwo35nrqplpfd

@@ -1,4 +1,4 @@
-﻿Title: Titolo 6
+Title: Titolo 6
 
 ----
 
@@ -31,3 +31,7 @@ Pages: 168 pagine
 ----
 
 Dimensions: 14x19 cm
+
+----
+
+Uuid: r3dqwkyoqri6eioe

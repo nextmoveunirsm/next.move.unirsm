@@ -1,4 +1,4 @@
-﻿Title: Titolo 2
+Title: Titolo 2
 
 ----
 
@@ -31,3 +31,7 @@ Pages: 136 pagine
 ----
 
 Dimensions: 14x19 cm
+
+----
+
+Uuid: ucgw4xlmwomo6bk2

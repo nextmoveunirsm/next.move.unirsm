@@ -1,4 +1,4 @@
-﻿Title: Titolo 12
+Title: Titolo 12
 
 ----
 
@@ -31,3 +31,7 @@ Pages: 216 pagine
 ----
 
 Dimensions: 14x19 cm
+
+----
+
+Uuid: cf0a5cyzh3rq6klt

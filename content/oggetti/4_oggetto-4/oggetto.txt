@@ -1,4 +1,4 @@
-﻿Title: Oggetto 4
+Title: Oggetto 4
 
 ----
 
@@ -31,3 +31,7 @@ Materials: Ceramica
 ----
 
 Weight: 210 g
+
+----
+
+Uuid: ddmt1rbnag6opmu7

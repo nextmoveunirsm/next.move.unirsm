@@ -1,9 +1,0 @@
-Title: PAGINA SINGOLO OGGETTO
-
-----
-
-Layout: [{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{"author":"Autore","detailsHeading":"Dettagli prodotto","dimensions":"20x15 cm","image":[],"materials":"Ceramica","producer":"Nome Produttore","tag":"PRODOTTI","tagLink":"","text":"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.","title":"NOME OGGETTO","weight":"200 g"},"id":"singolo-oggetto-1","isHidden":false,"type":"singolo-oggetto"}],"id":"col-singolo-oggetto-1","width":"1/1"}],"id":"row-singolo-oggetto-1"},{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":[],"id":"striscia-viola-singolo-oggetto-1","isHidden":false,"type":"striscia-viola"}],"id":"col-striscia-viola-singolo-oggetto-1","width":"1/1"}],"id":"row-striscia-viola-singolo-oggetto-1"},{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{"background":"purple-light","columns":"3","ctaLabel":"","ctaLink":"","heading":"Guarda anche","headingColor":"purple","items":[{"author":"Autore","image":[],"link":"page://obayvuae4p8g7wik","objectName":"Nome oggetto","price":"€ 25,00"},{"author":"Autore","image":[],"link":"page://obayvuae4p8g7wik","objectName":"Nome oggetto","price":"€ 25,00"},{"author":"Autore","image":[],"link":"page://obayvuae4p8g7wik","objectName":"Nome oggetto","price":"€ 25,00"}]},"id":"risma-negozio-guarda-anche","isHidden":false,"type":"risma-negozio"}],"id":"col-risma-negozio-guarda-anche","width":"1/1"}],"id":"row-risma-negozio-guarda-anche"}]
-
-----
-
-Uuid: obayvuae4p8g7wik

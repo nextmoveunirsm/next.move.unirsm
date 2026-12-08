@@ -1,4 +1,4 @@
-﻿Title: Titolo 4
+Title: Titolo 4
 
 ----
 
@@ -31,3 +31,7 @@ Pages: 152 pagine
 ----
 
 Dimensions: 14x19 cm
+
+----
+
+Uuid: 71758ylez7j7k47x

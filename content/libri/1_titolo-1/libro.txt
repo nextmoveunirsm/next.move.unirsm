@@ -1,4 +1,4 @@
-﻿Title: Titolo 1
+Title: Titolo 1
 
 ----
 
@@ -31,3 +31,7 @@ Pages: 128 pagine
 ----
 
 Dimensions: 14x19 cm
+
+----
+
+Uuid: homcokmjlnedecrf

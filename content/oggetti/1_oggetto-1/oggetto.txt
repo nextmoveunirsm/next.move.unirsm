@@ -1,4 +1,4 @@
-﻿Title: Oggetto 1
+Title: Oggetto 1
 
 ----
 
@@ -31,3 +31,7 @@ Materials: Ceramica
 ----
 
 Weight: 165 g
+
+----
+
+Uuid: spxggtrxygfttnhk

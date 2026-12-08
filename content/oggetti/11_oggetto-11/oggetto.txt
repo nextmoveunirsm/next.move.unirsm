@@ -1,4 +1,4 @@
-﻿Title: Oggetto 11
+Title: Oggetto 11
 
 ----
 
@@ -31,3 +31,7 @@ Materials: Ceramica
 ----
 
 Weight: 315 g
+
+----
+
+Uuid: qqmb4fjcswg6isze

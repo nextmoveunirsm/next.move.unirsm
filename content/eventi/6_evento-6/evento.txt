@@ -1,4 +1,4 @@
-﻿Title: Titolo evento 6
+Title: Titolo evento 6
 
 ----
 
@@ -32,3 +32,7 @@ Sections:
 -
   title: Titolo
   text: Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.
+
+----
+
+Uuid: m0ztklo1mpcatrfm

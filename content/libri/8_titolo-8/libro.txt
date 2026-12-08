@@ -1,4 +1,4 @@
-﻿Title: Titolo 8
+Title: Titolo 8
 
 ----
 
@@ -31,3 +31,7 @@ Pages: 184 pagine
 ----
 
 Dimensions: 14x19 cm
+
+----
+
+Uuid: 00nqd4d0bvtfsjew
