@@ -7,6 +7,13 @@ fields:
     type: text
     default: TABELLA MATCH
     required: true
+    width: 1/2
+  autoTheme:
+    label: Colori automatici in base alla data di oggi
+    type: toggle
+    default: true
+    width: 1/2
+    help: Passata = grigio, futura = verde, oggi o fase di passaggio tra grigio e verde = viola.
   items:
     label: Match (4 colonne)
     type: structure
