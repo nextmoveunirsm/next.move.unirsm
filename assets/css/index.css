@@ -2912,6 +2912,23 @@ a.nm-cta-banner__button:hover {
     display: none;
   }
 
+  .block-heading h4,
+  .nm-four-cols__heading,
+  .nm-vetrina__heading--purple,
+  .nm-eventi-archivio__heading,
+  .nm-singolo-evento__heading,
+  .nm-singolo-evento__date,
+  .nm-singolo-libro__heading,
+  .nm-about-contatti__heading,
+  .nm-about-contatti__title,
+  .nm-griglia-testi__title,
+  .nm-title-text__heading,
+  .nm-title-text--hero-purple-light .nm-title-text__heading,
+  .nm-title-text--hero-green-light .nm-title-text__heading,
+  .nm-title-text--hero-white .nm-title-text__heading {
+    font-size: var(--font-size-subtitle);
+  }
+
   .nm-classifica__header {
     row-gap: 10px;
     align-items: center;
