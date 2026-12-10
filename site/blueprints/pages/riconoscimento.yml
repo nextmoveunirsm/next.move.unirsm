@@ -22,13 +22,16 @@ fields:
     default: kill
     options:
       kill: Automatico — Player con più Kill
-      kd: Automatico — Miglior K/D
-      score: Automatico — Score più alto
-      win: Automatico — Più Vittorie (Win)
-      damage: Automatico — Più Damage
-      streak: Automatico — Streak più alta
-      meleKill: Automatico — Più Mele Kill
-      acc: Automatico — Miglior Precisione (Acc.)
+      death: Automatico — Player con più Death
+      kd: Automatico — Player con miglior K/D
+      score: Automatico — Player con Best Score più alto
+      meleKill: Automatico — Player con più Mele Kill
+      avgLife: Automatico — Player con Avg. Life più alta
+      streak: Automatico — Player con Streak più alta
+      damage: Automatico — Player con più Damage
+      acc: Automatico — Player con miglior Acc.
+      critAcc: Automatico — Player con miglior Crit. Acc
+      win: Automatico — Player con più Win
       manual: Scegli manualmente un giocatore dalla Classifica Generale
   player:
     label: Giocatore (dalla Classifica Generale)

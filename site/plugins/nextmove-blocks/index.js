@@ -276,14 +276,17 @@ panel.plugin("nextmove/blocks", {
           liveAwards: [],
           metricWinners: {},
           metricOptions: [
-            { value: "kill", label: "Player con più kill" },
-            { value: "kd", label: "Miglior K/D" },
-            { value: "score", label: "Player con lo score maggiore" },
-            { value: "win", label: "Più vittorie" },
-            { value: "damage", label: "Più danni (Damage)" },
-            { value: "streak", label: "Streak più alta" },
-            { value: "meleKill", label: "Più melee kill" },
-            { value: "acc", label: "Miglior precisione (Acc.)" },
+            { value: "kill", label: "Player con più Kill" },
+            { value: "death", label: "Player con più Death" },
+            { value: "kd", label: "Player con miglior K/D" },
+            { value: "score", label: "Player con Best Score più alto" },
+            { value: "meleKill", label: "Player con più Mele Kill" },
+            { value: "avgLife", label: "Player con Avg. Life più alta" },
+            { value: "streak", label: "Player con Streak più alta" },
+            { value: "damage", label: "Player con più Damage" },
+            { value: "acc", label: "Player con miglior Acc." },
+            { value: "critAcc", label: "Player con miglior Crit. Acc" },
+            { value: "win", label: "Player con più Win" },
             { value: "manual", label: "Personalizzato" }
           ]
         };

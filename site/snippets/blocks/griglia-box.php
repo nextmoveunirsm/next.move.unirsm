@@ -22,14 +22,17 @@ $resolveAward = static function ($award): array {
 };
 
 $metricLabels = [
-  'kill'     => 'Player con più kill',
-  'kd'       => 'Miglior K/D',
-  'score'    => 'Player con lo score maggiore',
-  'win'      => 'Più vittorie',
-  'damage'   => 'Più danni (Damage)',
-  'streak'   => 'Streak più alta',
-  'meleKill' => 'Più melee kill',
-  'acc'      => 'Miglior precisione (Acc.)',
+  'kill'     => 'Player con più Kill',
+  'death'    => 'Player con più Death',
+  'kd'       => 'Player con miglior K/D',
+  'score'    => 'Player con Best Score più alto',
+  'meleKill' => 'Player con più Mele Kill',
+  'avgLife'  => 'Player con Avg. Life più alta',
+  'streak'   => 'Player con Streak più alta',
+  'damage'   => 'Player con più Damage',
+  'acc'      => 'Player con miglior Acc.',
+  'critAcc'  => 'Player con miglior Crit. Acc',
+  'win'      => 'Player con più Win',
 ];
 
 $generale = $site->find('giocatori');

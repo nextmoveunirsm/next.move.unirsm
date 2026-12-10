@@ -103,14 +103,17 @@ class GiocatoriGeneralePage extends Page
       $dmgFormatted   = str_pad(number_format((int)round($avgDmg), 0, '', '.'), 6, '0', STR_PAD_LEFT);
 
       $sortMap = [
+        'kill'     => $avgKill,
+        'death'    => $avgDeath,
         'kd'       => $kdVal,
         'score'    => $avgScore,
-        'kill'     => $avgKill,
-        'win'      => $avgWin,
-        'damage'   => $avgDmg,
-        'streak'   => $avgStreak,
         'meleKill' => $avgMele,
+        'avgLife'  => $avgLife,
+        'streak'   => $avgStreak,
+        'damage'   => $avgDmg,
         'acc'      => $avgAcc,
+        'critAcc'  => $avgCrit,
+        'win'      => $avgWin,
       ];
 
       $items[] = [

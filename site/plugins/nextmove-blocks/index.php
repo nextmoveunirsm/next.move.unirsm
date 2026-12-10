@@ -62,7 +62,7 @@ Kirby::plugin('nextmove/blocks', [
                 'action' => function () {
                     $site = kirby()->site();
                     $ricParent = $site->find('riconoscimenti');
-                    $metricKeys = ['kill', 'kd', 'score', 'win', 'damage', 'streak', 'meleKill', 'acc'];
+                    $metricKeys = ['kill', 'death', 'kd', 'score', 'meleKill', 'avgLife', 'streak', 'damage', 'acc', 'critAcc', 'win'];
                     $metricWinners = [];
                     $generale = $site->find('giocatori');
                     if ($generale && method_exists($generale, 'aggregatePlayers')) {
