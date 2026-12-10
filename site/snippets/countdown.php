@@ -128,7 +128,7 @@ if (preg_match('/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/', $rawDate, $m)) {
     const getBounds = () => {
       const vw = document.documentElement.clientWidth;
       const vh = document.documentElement.clientHeight;
-      const margin = window.innerWidth * (window.innerWidth <= 768 ? 0.0651 : 0.02604);
+      const margin = Math.min(50, Math.max(24, window.innerWidth * 0.0168 + 17.7));
       const headerEl = document.querySelector('.site-header');
       const headerH = headerEl ? headerEl.getBoundingClientRect().height : 74;
       const rect = el.getBoundingClientRect();

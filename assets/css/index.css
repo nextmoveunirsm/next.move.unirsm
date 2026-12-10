@@ -31,7 +31,7 @@
 
   /* Layout */
   --header-height: 80px;
-  --page-margin: 2.604vw;
+  --page-margin: clamp(24px, 1.68vw + 17.7px, 50px);
   --gutter: 24px;
   --section-padding-y: 64px;
   --container-padding-x: var(--page-margin);
@@ -2864,10 +2864,6 @@ a.nm-cta-banner__button:hover {
 }
 
 @media (max-width: 768px) {
-  :root {
-    --page-margin: 6.51vw;
-  }
-
   .nm-hero__meta {
     display: none;
   }
