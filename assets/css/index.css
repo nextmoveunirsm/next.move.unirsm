@@ -2857,6 +2857,27 @@ a.nm-cta-banner__button:hover {
   }
 }
 
+@media (max-width: 768px) {
+  .nm-hero__meta {
+    display: none;
+  }
+
+  .nm-countdown {
+    padding: 8px 10px;
+    gap: 5px;
+    max-width: calc(100vw - 2 * var(--page-margin));
+  }
+
+  .nm-countdown__timer {
+    font-size: 16px;
+  }
+
+  .nm-countdown__cta {
+    font-size: 9px;
+    padding: 5px 8px;
+  }
+}
+
 @media (max-width: 640px) {
   :root {
     --header-height: 64px;
