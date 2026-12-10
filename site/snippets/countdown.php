@@ -12,7 +12,7 @@ if (!$selectedPages->has($page)) {
   return;
 }
 
-$dateSource = $site->countdownDateSource()->or('latest')->value();
+$dateSource = $site->countdownDateSource()->or('tabella-finale')->value();
 $targetTime = trim((string)$site->countdownTime()->or('18:00')->value());
 $ctaLabel   = $site->countdownCtaLabel()->or('ISCRIVITI AL PROSSIMO DEATHMATCH');
 $ctaUrl     = $site->countdownCtaLink()->toUrl() ?: ($site->find('deathmatch')?->url() ?? '');
@@ -20,6 +20,33 @@ $ctaUrl     = $site->countdownCtaLink()->toUrl() ?: ($site->find('deathmatch')?-
 $rawDate = '';
 if ($dateSource === 'custom' && $site->countdownCustomDate()->isNotEmpty()) {
   $rawDate = trim((string)$site->countdownCustomDate()->value());
+} elseif ($dateSource === 'tabella-finale') {
+  $dmPage = $site->find('deathmatch');
+  if ($dmPage && $dmPage->layout()->isNotEmpty()) {
+    foreach ($dmPage->layout()->toLayouts() as $layout) {
+      foreach ($layout->columns() as $col) {
+        foreach ($col->blocks() as $b) {
+          if ($b->type() === 'tabella-match') {
+            $matchItems = $b->items()->toStructure();
+            if ($matchItems->isNotEmpty()) {
+              $finaleItem = null;
+              foreach ($matchItems as $mi) {
+                if (stripos((string)$mi->heading()->value(), 'classifica finale') !== false) {
+                  $finaleItem = $mi;
+                  break;
+                }
+              }
+              $finaleItem = $finaleItem ?? $matchItems->last();
+              if ($finaleItem) {
+                $rawDate = trim((string)$finaleItem->date()->value());
+              }
+            }
+            break 3;
+          }
+        }
+      }
+    }
+  }
 } else {
   $torneiParent = $site->find('tornei');
   if ($torneiParent && $torneiParent->children()->isNotEmpty()) {
@@ -39,9 +66,22 @@ if ($dateSource === 'custom' && $site->countdownCustomDate()->isNotEmpty()) {
 }
 
 $isoTarget = '';
+$hhmm = preg_match('/^\d{1,2}:\d{2}$/', $targetTime) ? $targetTime : '18:00';
 if (preg_match('/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/', $rawDate, $m)) {
-  $hhmm = preg_match('/^\d{1,2}:\d{2}$/', $targetTime) ? $targetTime : '18:00';
-  $isoTarget = sprintf('%04d-%02d-%02dT%s:00', $m[3], $m[2], $m[1], $hhmm);
+  $isoTarget = sprintf('%04d-%02d-%02dT%s:00', (int)$m[3], (int)$m[2], (int)$m[1], $hhmm);
+} elseif (preg_match('/^(\d{1,2})\/(\d{1,2})$/', $rawDate, $m)) {
+  $today = new DateTimeImmutable('today');
+  $currYear = (int)$today->format('Y');
+  $currMonth = (int)$today->format('n');
+  $day = (int)$m[1];
+  $month = (int)$m[2];
+  $year = $currYear;
+  if ($month < $currMonth - 4) {
+    $year = $currYear + 1;
+  } elseif ($month > $currMonth + 6) {
+    $year = $currYear - 1;
+  }
+  $isoTarget = sprintf('%04d-%02d-%02dT%s:00', $year, $month, $day, $hhmm);
 }
 ?>
 <aside class="nm-countdown" data-nm-countdown="<?= esc($isoTarget, 'attr') ?>" aria-label="Countdown prossimo torneo">

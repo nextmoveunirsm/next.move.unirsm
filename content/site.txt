@@ -79,7 +79,7 @@ Countdownenabled: true
 
 ----
 
-Countdowndatesource: latest
+Countdowndatesource: tabella-finale
 
 ----
 
