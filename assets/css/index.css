@@ -2243,6 +2243,9 @@ a.nm-countdown__cta:hover {
   gap: 0;
   z-index: 0;
   isolation: isolate;
+  transform: translateZ(0);
+  contain: layout paint;
+  pointer-events: none;
 }
 
 .nm-cta-banner__slot {
@@ -2283,6 +2286,7 @@ a.nm-countdown__cta:hover {
 .nm-cta-banner__content {
   position: relative;
   z-index: 1;
+  transform: translateZ(0);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2343,7 +2347,7 @@ a.nm-countdown__cta:hover {
   letter-spacing: 0.02em;
   line-height: 1;
   padding: 2.1vw 3.2vw;
-  transition: background-color 0.18s ease, color 0.18s ease;
+  transition: none;
 }
 
 a.nm-cta-banner__button:hover {
