@@ -2934,7 +2934,7 @@ a.nm-cta-banner__button:hover {
 
   .nm-cta-banner__collage {
     grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: 1fr 1.6fr;
+    grid-template-rows: 1.6fr 1fr;
   }
 
   .nm-cta-banner__slot--1,
@@ -2943,18 +2943,18 @@ a.nm-cta-banner__button:hover {
     display: none;
   }
 
+  .nm-cta-banner__slot--6 {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+  }
+
   .nm-cta-banner__slot--2 {
     grid-column: 1;
-    grid-row: 1;
+    grid-row: 2;
   }
 
   .nm-cta-banner__slot--3 {
     grid-column: 2;
-    grid-row: 1;
-  }
-
-  .nm-cta-banner__slot--6 {
-    grid-column: 1 / span 2;
     grid-row: 2;
   }
 
@@ -2968,7 +2968,8 @@ a.nm-cta-banner__button:hover {
   }
 
   .nm-cta-banner__button {
-    font-size: 3.4vw;
-    padding: 3.2vw 4.5vw;
+    font-size: 2.8vw;
+    padding: 2.6vw 3.8vw;
+    white-space: nowrap;
   }
 }
