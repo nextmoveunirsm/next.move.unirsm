@@ -292,7 +292,7 @@ iframe {
 }
 
 .nm-page-breadcrumb ~ section.layout-section:not(.layout-section--hero):first-of-type {
-  padding-top: 7.5vw;
+  padding-top: clamp(72px, 7.5vw, 150px);
 }
 
 .layout-section--gray-light {
@@ -659,7 +659,7 @@ iframe {
   top: 0;
   left: 0;
   width: 100%;
-  height: 7vw;
+  height: max(76px, 7vw);
   min-height: 76px;
   background: linear-gradient(
     to bottom,
@@ -2940,6 +2940,29 @@ a.nm-cta-banner__button:hover {
 @media (max-width: 768px) {
   .nm-hero__meta {
     display: none;
+  }
+
+  .nm-eventi-archivio,
+  .nm-singolo-evento,
+  .nm-singolo-libro,
+  .nm-about-contatti,
+  .nm-title-text--hero-purple-light,
+  .nm-title-text--hero-green-light,
+  .nm-title-text--hero-white {
+    padding-top: clamp(72px, 7.5vw, 150px);
+  }
+
+  .block-heading h2 {
+    font-size: clamp(38px, 11vw, 56px);
+    line-height: 0.95;
+  }
+
+  .layout-column:has(.block-heading h4) {
+    gap: 8px;
+  }
+
+  .block-text + .block-heading h4 {
+    margin-top: calc(var(--page-margin) - 8px);
   }
 
   .block-heading h4,
