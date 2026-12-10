@@ -862,15 +862,20 @@ a.nm-scopri-btn:hover .nm-scopri-btn__arrow {
 }
 
 .nm-classifica__table-wrap {
-  width: 100%;
+  width: calc(100% + 2 * var(--page-margin));
+  margin-inline: calc(-1 * var(--page-margin));
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .nm-classifica__table {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  min-width: 1040px;
+  width: 100%;
+  min-width: calc(1040px + 2 * var(--page-margin));
+  padding-inline: var(--page-margin);
+  box-sizing: border-box;
 }
 
 .nm-classifica__body {
@@ -2787,17 +2792,6 @@ a.nm-cta-banner__button:hover {
 /* ==========================================================================
    Responsive
    ========================================================================== */
-
-@media (max-width: 1140px) {
-  .nm-classifica__table-wrap {
-    width: calc(100% + var(--page-margin));
-    margin-right: calc(-1 * var(--page-margin));
-  }
-
-  .nm-classifica__table {
-    padding-right: var(--page-margin);
-  }
-}
 
 @media (max-width: 1024px) {
   .nm-countdown {
