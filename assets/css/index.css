@@ -26,7 +26,7 @@
   --font-family: "ABC Schengen", sans-serif;
   --font-size-subtitle: calc(var(--hero-title-size, 11.5vw) * 0.3);
   --font-size-description: clamp(15px, 1.05vw, 18px);
-  --line-height-description: 1.45;
+  --line-height-description: 1.22;
   --letter-spacing-description: -0.01em;
 
   /* Layout */
@@ -65,7 +65,7 @@ body {
   font-family: var(--font-family);
   font-weight: 400;
   font-variation-settings: "wdth" 100, "wght" 400, "slnt" 0;
-  line-height: 1.55;
+  line-height: 1.22;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1856,7 +1856,7 @@ a.nm-singolo-libro__tag:hover {
   font-weight: 400;
   font-variation-settings: "wdth" 100, "wght" 400, "slnt" 0;
   font-size: clamp(12px, 0.85vw, 15px);
-  line-height: 1.4;
+  line-height: var(--line-height-description);
   color: var(--color-black);
 }
 
