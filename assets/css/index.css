@@ -2826,6 +2826,11 @@ a.nm-cta-banner__button:hover {
     grid-column: span 12;
   }
 
+  .nm-image-box:not(.nm-image-box--svg) {
+    height: auto;
+    aspect-ratio: 46 / 25;
+  }
+
   .nm-singolo-evento__grid,
   .nm-singolo-libro__grid,
   .nm-griglia-testi__grid,
