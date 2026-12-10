@@ -2205,11 +2205,20 @@ a.nm-singolo-libro__tag:hover {
   letter-spacing: 0.02em;
   padding: 0.55em 0.9em;
   white-space: nowrap;
-  transition: opacity 0.18s ease;
+  transition: none;
 }
 
-a.nm-countdown__cta:hover {
-  opacity: 0.88;
+.nm-countdown:hover {
+  background-color: var(--color-purple);
+}
+
+.nm-countdown:hover .nm-countdown__timer {
+  color: var(--color-green);
+}
+
+.nm-countdown:hover .nm-countdown__cta {
+  background-color: var(--color-green);
+  color: var(--color-purple);
 }
 
 /* Custom Block: Blocco CTA iscrizione */
