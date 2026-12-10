@@ -21,25 +21,71 @@ $resolveAward = static function ($award): array {
   ];
 };
 
+$metricLabels = [
+  'kill'     => 'Player con più kill',
+  'kd'       => 'Miglior K/D',
+  'score'    => 'Player con lo score maggiore',
+  'win'      => 'Più vittorie',
+  'damage'   => 'Più danni (Damage)',
+  'streak'   => 'Streak più alta',
+  'meleKill' => 'Più melee kill',
+  'acc'      => 'Miglior precisione (Acc.)',
+];
+
+$generale = $site->find('giocatori');
+$winnerForMetric = static function (string $metric) use ($generale): string {
+  if ($generale && method_exists($generale, 'aggregatePlayers')) {
+    $rows = $generale->aggregatePlayers($metric);
+    if (!empty($rows[0]['player'])) {
+      return strtoupper($rows[0]['player']);
+    }
+  }
+  return 'PLAYER';
+};
+
 $cards = [];
 $includedSlugs = [];
 
 // 1. Explicit boxes from the block structure
 foreach ($block->items()->toStructure() as $item) {
   $linkedAward = $item->award()->toPage();
+  $metric = trim((string)$item->metric()->value());
+  $customImage = $item->image()->toFile();
+  $customCaption = trim((string)$item->caption()->value());
+
   if ($linkedAward) {
     $resolved = $resolveAward($linkedAward);
     $includedSlugs[] = $resolved['slug'];
+    if ($metric !== '' && $metric !== 'manual' && isset($metricLabels[$metric])) {
+      $cards[] = [
+        'image'   => $customImage ?? $resolved['image'],
+        'title'   => $winnerForMetric($metric),
+        'caption' => $customCaption !== '' ? $customCaption : $metricLabels[$metric],
+      ];
+    } elseif ($metric === 'manual') {
+      $cards[] = [
+        'image'   => $customImage ?? $resolved['image'],
+        'title'   => (string)$item->title()->or($resolved['title'])->value(),
+        'caption' => $customCaption !== '' ? $customCaption : $resolved['caption'],
+      ];
+    } else {
+      $cards[] = [
+        'image'   => $customImage ?? $resolved['image'],
+        'title'   => $resolved['title'],
+        'caption' => $customCaption !== '' ? $customCaption : $resolved['caption'],
+      ];
+    }
+  } elseif ($metric !== '' && $metric !== 'manual' && isset($metricLabels[$metric])) {
     $cards[] = [
-      'image'   => $resolved['image'],
-      'title'   => $resolved['title'],
-      'caption' => $resolved['caption'],
+      'image'   => $customImage,
+      'title'   => $winnerForMetric($metric),
+      'caption' => $customCaption !== '' ? $customCaption : $metricLabels[$metric],
     ];
   } else {
     $cards[] = [
-      'image'   => $item->image()->toFile(),
+      'image'   => $customImage,
       'title'   => (string)$item->title()->or('BABA YAGA')->value(),
-      'caption' => (string)$item->caption()->or('Player con più kill')->value(),
+      'caption' => $customCaption !== '' ? $customCaption : 'Player con più kill',
     ];
   }
 }

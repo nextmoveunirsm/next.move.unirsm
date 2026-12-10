@@ -12,37 +12,53 @@ fields:
     label: Box riconoscimenti (aggiungi, riordina o elimina ogni singolo box)
     type: structure
     columns:
+      metric:
+        label: Tag / Metrica
+        width: 1/3
       award:
         label: Riconoscimento collegato
         width: 1/3
-      title:
-        label: Titolo
-        width: 1/3
       caption:
-        label: Descrizione breve
+        label: Etichetta personalizzata
         width: 1/3
     fields:
+      metric:
+        label: Tag riconoscimento (sceglie automaticamente il vincitore dalla Classifica Generale)
+        type: select
+        default: kill
+        options:
+          kill: Player con più kill
+          kd: Miglior K/D
+          score: Player con lo score maggiore
+          win: Più vittorie
+          damage: Più danni (Damage)
+          streak: Streak più alta
+          meleKill: Più melee kill
+          acc: Miglior precisione (Acc.)
+          manual: Personalizzato (manuale)
       award:
         label: Riconoscimento da Collezioni → Riconoscimenti (facoltativo)
         type: pages
         query: site.find('riconoscimenti').children
         multiple: false
-        help: Se selezioni un riconoscimento, immagine, vincitore e sottotitolo vengono presi in automatico dalla Classifica Generale.
+        help: Se collegato, prende anche l'immagine salvata nella collezione Riconoscimenti.
       image:
-        label: Immagine (facoltativa — se non colleghi un riconoscimento)
+        label: Immagine (facoltativa)
         type: files
         multiple: false
         uploads:
           accept: image/*
       title:
-        label: Titolo nero (es. BABA YAGA — se non colleghi un riconoscimento)
+        label: Titolo nero (solo se Personalizzato)
         type: text
         default: BABA YAGA
         width: 1/2
+        when:
+          metric: manual
       caption:
-        label: Sottotitolo viola (es. Player con più kill — se non colleghi un riconoscimento)
+        label: Etichetta viola personalizzata (facoltativa — se vuota usa il tag scelto sopra)
         type: text
-        default: Player con più kill
+        placeholder: es. Player con più kill
         width: 1/2
   autoRiconoscimenti:
     label: Aggiungi automaticamente i nuovi riconoscimenti da Collezioni → Riconoscimenti

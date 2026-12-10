@@ -273,7 +273,19 @@ panel.plugin("nextmove/blocks", {
     "griglia-box": {
       data() {
         return {
-          liveAwards: []
+          liveAwards: [],
+          metricWinners: {},
+          metricOptions: [
+            { value: "kill", label: "Player con più kill" },
+            { value: "kd", label: "Miglior K/D" },
+            { value: "score", label: "Player con lo score maggiore" },
+            { value: "win", label: "Più vittorie" },
+            { value: "damage", label: "Più danni (Damage)" },
+            { value: "streak", label: "Streak più alta" },
+            { value: "meleKill", label: "Più melee kill" },
+            { value: "acc", label: "Miglior precisione (Acc.)" },
+            { value: "manual", label: "Personalizzato" }
+          ]
         };
       },
       async created() {
@@ -281,6 +293,9 @@ panel.plugin("nextmove/blocks", {
           const data = await this.$api.get("nextmove/riconoscimenti");
           if (data && Array.isArray(data.awards)) {
             this.liveAwards = data.awards;
+          }
+          if (data && data.metricWinners) {
+            this.metricWinners = data.metricWinners;
           }
         } catch (e) {
           // fallback
@@ -302,6 +317,10 @@ panel.plugin("nextmove/blocks", {
           const items = Array.isArray(this.content.items) ? this.content.items : [];
           const cards = [];
           const includedSlugs = new Set();
+          const labelFor = (m) => {
+            const found = this.metricOptions.find((o) => o.value === m);
+            return found ? found.label : "";
+          };
 
           items.forEach((item, index) => {
             let linked = null;
@@ -310,25 +329,35 @@ panel.plugin("nextmove/blocks", {
               const refId = typeof first === "string" ? first : (first && (first.id || first.slug || ""));
               linked = this.liveAwards.find((a) => a.id === refId || a.slug === refId || ("riconoscimenti/" + a.slug) === refId);
             }
+            const metric = item.metric || (linked ? linked.metric : "kill");
+            const img = item.image && item.image[0];
+            const imageUrl = (img ? img.url : null) || (linked ? linked.imageUrl : null);
+
             if (linked) {
               includedSlugs.add(linked.slug);
+            }
+
+            if (metric && metric !== "manual" && labelFor(metric)) {
               cards.push({
-                title: linked.title || "BABA YAGA",
-                caption: linked.caption || "Player con più kill",
-                imageUrl: linked.imageUrl || null,
+                title: this.metricWinners[metric] || (linked ? linked.title : "PLAYER"),
+                caption: item.caption || labelFor(metric),
+                metric: metric,
+                imageUrl: imageUrl,
                 source: "item",
                 itemIndex: index,
-                slug: linked.slug
+                slug: linked ? linked.slug : null,
+                awardId: linked ? linked.id : null
               });
             } else {
-              const img = item.image && item.image[0];
               cards.push({
-                title: item.title || "BABA YAGA",
-                caption: item.caption || "Player con più kill",
-                imageUrl: img ? img.url : null,
+                title: item.title || (linked ? linked.title : "BABA YAGA"),
+                caption: item.caption || (linked ? linked.caption : "Player con più kill"),
+                metric: "manual",
+                imageUrl: imageUrl,
                 source: "item",
                 itemIndex: index,
-                slug: null
+                slug: linked ? linked.slug : null,
+                awardId: linked ? linked.id : null
               });
             }
           });
@@ -340,10 +369,12 @@ panel.plugin("nextmove/blocks", {
                 cards.push({
                   title: a.title || "BABA YAGA",
                   caption: a.caption || "Player con più kill",
+                  metric: a.metric || "kill",
                   imageUrl: a.imageUrl || null,
                   source: "auto",
                   itemIndex: -1,
-                  slug: a.slug
+                  slug: a.slug,
+                  awardId: a.id
                 });
               }
             });
@@ -356,12 +387,41 @@ panel.plugin("nextmove/blocks", {
         addItem() {
           const nextItems = Array.isArray(this.content.items) ? this.content.items.slice() : [];
           nextItems.push({
+            metric: "kill",
             award: [],
             image: [],
             title: "BABA YAGA",
-            caption: "Player con più kill"
+            caption: ""
           });
           this.update({ items: nextItems });
+        },
+        changeMetric(card, newMetric) {
+          const nextItems = Array.isArray(this.content.items) ? this.content.items.slice() : [];
+          const patch = {};
+          if (card.source === "item" && card.itemIndex >= 0 && nextItems[card.itemIndex]) {
+            nextItems[card.itemIndex] = Object.assign({}, nextItems[card.itemIndex], {
+              metric: newMetric,
+              caption: ""
+            });
+            patch.items = nextItems;
+          } else if (card.source === "auto") {
+            nextItems.push({
+              metric: newMetric,
+              award: card.awardId ? [card.awardId] : [],
+              image: [],
+              title: card.title || "BABA YAGA",
+              caption: ""
+            });
+            patch.items = nextItems;
+            if (card.slug) {
+              const nextExcluded = this.excludedList.slice();
+              if (!nextExcluded.includes(card.slug)) {
+                nextExcluded.push(card.slug);
+              }
+              patch.excludedriconoscimenti = nextExcluded;
+            }
+          }
+          this.update(patch);
         },
         removeItem(card) {
           const patch = {};
@@ -396,7 +456,16 @@ panel.plugin("nextmove/blocks", {
                 :style="item.imageUrl ? { backgroundImage: 'url(' + item.imageUrl + ')' } : {}"
               />
               <div class="k-block-type-nm-award-title">{{ item.title || "BABA YAGA" }}</div>
-              <div class="k-block-type-nm-award-caption">{{ item.caption || "Player con più kill" }}</div>
+              <select
+                class="k-block-type-nm-award-select"
+                :value="item.metric"
+                @click.stop
+                @change="changeMetric(item, $event.target.value)"
+              >
+                <option v-for="opt in metricOptions" :key="opt.value" :value="opt.value">
+                  {{ opt.label }}
+                </option>
+              </select>
             </div>
             <button
               type="button"

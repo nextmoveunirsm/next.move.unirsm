@@ -62,6 +62,18 @@ Kirby::plugin('nextmove/blocks', [
                 'action' => function () {
                     $site = kirby()->site();
                     $ricParent = $site->find('riconoscimenti');
+                    $metricKeys = ['kill', 'kd', 'score', 'win', 'damage', 'streak', 'meleKill', 'acc'];
+                    $metricWinners = [];
+                    $generale = $site->find('giocatori');
+                    if ($generale && method_exists($generale, 'aggregatePlayers')) {
+                        foreach ($metricKeys as $mKey) {
+                            $rows = $generale->aggregatePlayers($mKey);
+                            if (!empty($rows[0]['player'])) {
+                                $metricWinners[$mKey] = strtoupper($rows[0]['player']);
+                            }
+                        }
+                    }
+
                     $awards = [];
                     if ($ricParent && $ricParent->children()->isNotEmpty()) {
                         foreach ($ricParent->children() as $award) {
@@ -75,13 +87,17 @@ Kirby::plugin('nextmove/blocks', [
                             $awards[] = [
                                 'slug'     => $award->slug(),
                                 'id'       => $award->id(),
+                                'metric'   => (string)$award->metric()->or('kill')->value(),
                                 'title'    => $nickname,
                                 'caption'  => $label,
                                 'imageUrl' => $img ? $img->url() : null,
                             ];
                         }
                     }
-                    return ['awards' => $awards];
+                    return [
+                        'awards'        => $awards,
+                        'metricWinners' => $metricWinners,
+                    ];
                 },
             ],
         ],

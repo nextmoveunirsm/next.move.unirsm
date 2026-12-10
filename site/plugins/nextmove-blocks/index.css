@@ -431,6 +431,22 @@
   background-color: rgba(157, 0, 255, 0.08);
 }
 
+.k-block-type-nm-award-select {
+  width: 100%;
+  font-size: 0.56rem;
+  font-weight: 500;
+  color: #9D00FF;
+  background-color: rgba(157, 0, 255, 0.1);
+  border: 1px solid rgba(157, 0, 255, 0.35);
+  border-radius: 2px;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+.k-block-type-nm-award-select:focus {
+  outline: 1px solid #9D00FF;
+}
+
 .k-block-type-nm-award-media {
   width: 100%;
   flex: 1 1 auto;
