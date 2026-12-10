@@ -1,9 +1,24 @@
-name: Blocco archivio tornei (6x2)
+name: Blocco archivio tornei
 icon: calendar
 preview: archivio-tornei
 fields:
+  autoTornei:
+    label: Includi automaticamente i tornei da Collezioni → Tornei
+    type: toggle
+    default: true
+    text:
+      - No
+      - Sì
+    width: 1/2
+  minSlots:
+    label: Numero minimo di quadrati (riempie con MTH 0000; 0 = nessuno)
+    type: number
+    default: 12
+    min: 0
+    max: 60
+    width: 1/2
   items:
-    label: Tornei (12 card — 6 colonne x 2 righe)
+    label: Quadrati manuali (aggiungi o rimuovi quadrati)
     type: structure
     columns:
       month:

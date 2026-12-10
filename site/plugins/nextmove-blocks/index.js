@@ -322,8 +322,20 @@ panel.plugin("nextmove/blocks", {
       },
       computed: {
         previewTiles() {
-          const tiles = this.liveTiles.slice();
-          while (tiles.length < 12) {
+          const autoTornei = this.content.autotornei !== false && this.content.autoTornei !== false;
+          const tiles = autoTornei ? this.liveTiles.slice() : [];
+          const manual = Array.isArray(this.content.items) ? this.content.items : [];
+          manual.forEach((item) => {
+            tiles.push({
+              month: (item.month || "MTH").toUpperCase(),
+              year: item.year || "0000"
+            });
+          });
+          const rawMin = this.content.minslots !== undefined ? this.content.minslots : this.content.minSlots;
+          const minSlots = rawMin === "" || rawMin === undefined || rawMin === null
+            ? 12
+            : Math.max(0, parseInt(rawMin, 10) || 0);
+          while (tiles.length < minSlots) {
             tiles.push({ month: "MTH", year: "0000" });
           }
           return tiles;

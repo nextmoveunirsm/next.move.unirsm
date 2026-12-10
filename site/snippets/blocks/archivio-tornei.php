@@ -9,10 +9,13 @@ $monthNames = [
   9 => 'SET', 10 => 'OTT', 11 => 'NOV', 12 => 'DIC',
 ];
 
+$autoTornei = $block->autoTornei()->isNotEmpty() ? $block->autoTornei()->toBool() : true;
+$minSlots = $block->minSlots()->isNotEmpty() ? max(0, $block->minSlots()->toInt()) : 12;
+
 $tiles = [];
 
 // Automatically read all tournaments from Collezioni → Tornei
-if ($torneiParent && $torneiParent->children()->isNotEmpty()) {
+if ($autoTornei && $torneiParent && $torneiParent->children()->isNotEmpty()) {
   foreach ($torneiParent->children() as $torneo) {
     $month = strtoupper($torneo->month()->value());
     $year  = trim((string)$torneo->year()->value());
@@ -36,8 +39,17 @@ if ($torneiParent && $torneiParent->children()->isNotEmpty()) {
   }
 }
 
-// Fill remaining slots up to 12 (6x2 grid) with placeholders
-while (count($tiles) < 12) {
+// Append manual squares added in the block
+foreach ($block->items()->toStructure() as $item) {
+  $tiles[] = [
+    'month' => strtoupper((string)$item->month()->or('MTH')->value()),
+    'year'  => (string)$item->year()->or('0000')->value(),
+    'url'   => $item->link()->isNotEmpty() ? $item->link()->toUrl() : null,
+  ];
+}
+
+// Fill remaining slots up to minSlots with placeholders
+while (count($tiles) < $minSlots) {
   $tiles[] = [
     'month' => 'MTH',
     'year'  => '0000',
