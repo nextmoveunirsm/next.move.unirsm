@@ -32,10 +32,17 @@ fields:
     type: textarea
     size: small
     placeholder: "Unirsm Design - Risma\nVia Eugippo 6, città di San Marino\nCoordinate: 12, 700, 44"
+  video:
+    label: Video di sfondo (MP4 / WebM)
+    type: files
+    multiple: false
+    uploads:
+      accept: video/*
+    help: Facoltativo. Se carichi un video, viene riprodotto automaticamente in loop muto al posto del rettangolo grigio.
   image:
-    label: Immagine di sfondo
+    label: Immagine di sfondo (o copertina video)
     type: files
     multiple: false
     uploads:
       accept: image/*
-    help: Facoltativa. Se non viene caricata un'immagine, viene mostrato il rettangolo grigio chiaro (#D9D9D9).
+    help: Facoltativa. Se non viene caricato né un video né un'immagine, viene mostrato il rettangolo grigio chiaro (#D9D9D9).

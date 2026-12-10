@@ -85,9 +85,16 @@ panel.plugin("nextmove/blocks", {
 
     hero: {
       computed: {
+        videoUrl() {
+          const vid = this.content.video && this.content.video[0];
+          return vid ? vid.url : null;
+        },
         imageUrl() {
           const img = this.content.image && this.content.image[0];
           return img ? img.url : null;
+        },
+        hasMedia() {
+          return !!(this.videoUrl || this.imageUrl);
         },
         titleText() {
           return this.content.title || "DEATHMATCH";
@@ -116,10 +123,20 @@ panel.plugin("nextmove/blocks", {
       template: `
         <div
           class="k-block-type-nm-hero"
-          :class="[{ 'is-has-image': !!imageUrl }, titleColorClass]"
-          :style="imageUrl ? { backgroundImage: 'url(' + imageUrl + ')' } : {}"
+          :class="[{ 'is-has-image': hasMedia }, titleColorClass]"
+          :style="!videoUrl && imageUrl ? { backgroundImage: 'url(' + imageUrl + ')' } : {}"
           @click="open"
         >
+          <video
+            v-if="videoUrl"
+            class="k-block-type-nm-hero-video"
+            :src="videoUrl"
+            :poster="imageUrl || undefined"
+            autoplay
+            muted
+            loop
+            playsinline
+          />
           <div class="k-block-type-nm-hero-titles">
             <div v-if="metaPreviewLines.length" class="k-block-type-nm-hero-meta">
               <div v-for="(line, idx) in metaPreviewLines" :key="idx">{{ line }}</div>

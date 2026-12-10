@@ -1,5 +1,11 @@
 <?php
+$video = $block->video()->toFile();
 $image = $block->image()->toFile();
+if (!$video && $image && $image->type() === 'video') {
+  $video = $image;
+  $image = null;
+}
+$hasMedia = (bool)($video || $image);
 $title = $block->title();
 $date = (string)$block->date()->value();
 $titleColor = $block->titleColor()->or('white')->value();
@@ -52,8 +58,18 @@ if ($rawMeta !== '') {
   }
 }
 ?>
-<div class="nm-hero nm-hero--title-<?= esc($titleColor, 'attr') ?><?= $image ? ' nm-hero--has-image' : '' ?>">
-  <?php if ($image): ?>
+<div class="nm-hero nm-hero--title-<?= esc($titleColor, 'attr') ?><?= $hasMedia ? ' nm-hero--has-image' : '' ?>">
+  <?php if ($video): ?>
+    <video
+      class="nm-hero__video"
+      src="<?= $video->url() ?>"
+      <?= $image ? 'poster="' . esc($image->url(), 'attr') . '"' : '' ?>
+      autoplay
+      muted
+      loop
+      playsinline
+    ></video>
+  <?php elseif ($image): ?>
     <img class="nm-hero__image" src="<?= $image->url() ?>" alt="<?= $image->alt()->or($title)->esc() ?>">
   <?php endif ?>
 
