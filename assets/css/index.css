@@ -2886,6 +2886,25 @@ a.nm-cta-banner__button:hover {
     font-size: clamp(14px, 3.6vw, 22px);
   }
 
+  .nm-box-grid__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nm-box-grid__box {
+    height: auto;
+    aspect-ratio: 3 / 4;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .nm-box-grid__title {
+    font-size: clamp(14px, 4vw, 22px);
+  }
+
+  .nm-box-grid__caption {
+    white-space: normal;
+  }
+
   .nm-singolo-evento__grid,
   .nm-singolo-libro__grid,
   .nm-griglia-testi__grid,
