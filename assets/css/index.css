@@ -24,7 +24,7 @@
 
   /* Typography */
   --font-family: "ABC Schengen", sans-serif;
-  --font-size-subtitle: calc(var(--hero-title-size, 11.5vw) * 0.3);
+  --font-size-subtitle: clamp(22px, 2.75vw + 11.7px, 66px);
   --font-size-description: clamp(12px, 0.55vw + 8.5px, 18px);
   --line-height-description: 1.22;
   --letter-spacing-description: -0.01em;
@@ -773,9 +773,11 @@ iframe {
 .nm-classifica__title-row {
   width: 100%;
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: var(--page-margin);
+  column-gap: var(--page-margin);
+  row-gap: 10px;
   margin-bottom: 0.35em;
 }
 
@@ -786,7 +788,7 @@ iframe {
   font-weight: 700;
   font-variation-settings: "wdth" 112.5, "wght" 700, "slnt" 0;
   font-size: var(--font-size-subtitle);
-  line-height: 0.82;
+  line-height: 0.92;
   text-transform: uppercase;
   color: var(--color-purple);
 }
@@ -802,7 +804,7 @@ iframe {
   font-family: var(--font-family);
   font-weight: 600;
   font-variation-settings: "wdth" 100, "wght" 600, "slnt" 0;
-  font-size: clamp(12px, 0.88vw, 15px);
+  font-size: clamp(9px, 0.4vw + 7.5px, 15px);
   line-height: 1;
   letter-spacing: 0.02em;
   padding: 0.38em 0.45em 0.38em 0.78em;
@@ -2866,6 +2868,17 @@ a.nm-cta-banner__button:hover {
 @media (max-width: 768px) {
   .nm-hero__meta {
     display: none;
+  }
+
+  .nm-classifica__title-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .nm-classifica__subtitle {
+    width: 100%;
   }
 
   .nm-countdown {
