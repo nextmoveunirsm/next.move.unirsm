@@ -243,6 +243,10 @@ iframe {
   padding-top: 0;
 }
 
+.nm-page-breadcrumb ~ section.layout-section:not(.layout-section--hero):first-of-type {
+  padding-top: 7.5vw;
+}
+
 .layout-section--gray-light {
   background-color: var(--color-gray-light);
   color: var(--color-black);
