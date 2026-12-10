@@ -2476,7 +2476,7 @@ a.nm-cta-banner__button:hover {
 .nm-footer__logo-mask {
   display: inline-block;
   width: 100%;
-  max-width: 11vw;
+  max-width: clamp(72px, 11vw, 210px);
   background-color: var(--color-green);
   -webkit-mask-image: var(--logo-url);
   mask-image: var(--logo-url);
@@ -2499,7 +2499,7 @@ a.nm-cta-banner__button:hover {
   font-family: var(--font-family);
   font-weight: 400;
   font-variation-settings: "wdth" 100, "wght" 400, "slnt" 0;
-  font-size: clamp(16px, 1.25vw, 24px);
+  font-size: clamp(13px, 0.7vw + 10.4px, 24px);
   line-height: 1.15;
   color: var(--color-white);
   margin-bottom: 0.55em;
@@ -2512,7 +2512,7 @@ a.nm-cta-banner__button:hover {
   font-family: var(--font-family);
   font-weight: 400;
   font-variation-settings: "wdth" 100, "wght" 400, "slnt" 0;
-  font-size: clamp(12px, 0.85vw, 16px);
+  font-size: clamp(11px, 0.32vw + 9.8px, 16px);
   line-height: 1.35;
   color: var(--color-white);
 }
@@ -2794,6 +2794,11 @@ a.nm-cta-banner__button:hover {
    ========================================================================== */
 
 @media (max-width: 1024px) {
+  .nm-footer__info {
+    grid-column: 3 / 7;
+    flex-wrap: wrap;
+  }
+
   .nm-countdown {
     top: auto;
     bottom: var(--page-margin);
@@ -2971,5 +2976,17 @@ a.nm-cta-banner__button:hover {
     font-size: 2.8vw;
     padding: 2.6vw 3.8vw;
     white-space: nowrap;
+  }
+
+  .nm-footer__grid {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .nm-footer__info {
+    grid-column: 2;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
   }
 }
