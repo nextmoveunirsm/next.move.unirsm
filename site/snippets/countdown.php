@@ -147,6 +147,7 @@ if (preg_match('/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/', $rawDate, $m)) {
       el.style.left = `${clampedLeft}px`;
       el.style.top = `${clampedTop}px`;
       el.style.right = 'auto';
+      el.style.bottom = 'auto';
     };
 
     el.addEventListener('pointerdown', (e) => {

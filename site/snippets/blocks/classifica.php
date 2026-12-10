@@ -119,25 +119,21 @@ $isTableOnly = $subtitle->isEmpty() && $ctaLabel->isEmpty();
 <div class="nm-classifica<?= $isTableOnly ? ' nm-classifica--table-only' : '' ?>">
   <?php if (!$isTableOnly || $date !== ''): ?>
     <div class="nm-classifica__header">
-      <?php if (!$isTableOnly): ?>
-        <div class="nm-classifica__title-row">
-          <?php if ($subtitle->isNotEmpty()): ?>
-            <h3 class="nm-subtitle nm-classifica__subtitle"><?= $subtitle->esc() ?></h3>
-          <?php endif ?>
-          <?php if ($ctaLabel->isNotEmpty()): ?>
-            <?php if ($ctaUrl): ?>
-              <a class="nm-scopri-btn" href="<?= esc($ctaUrl, 'attr') ?>">
-                <span class="nm-scopri-btn__label"><?= $ctaLabel->esc() ?></span>
-                <span class="nm-scopri-btn__arrow" aria-hidden="true">→</span>
-              </a>
-            <?php else: ?>
-              <span class="nm-scopri-btn">
-                <span class="nm-scopri-btn__label"><?= $ctaLabel->esc() ?></span>
-                <span class="nm-scopri-btn__arrow" aria-hidden="true">→</span>
-              </span>
-            <?php endif ?>
-          <?php endif ?>
-        </div>
+      <?php if ($subtitle->isNotEmpty()): ?>
+        <h3 class="nm-subtitle nm-classifica__subtitle"><?= $subtitle->esc() ?></h3>
+      <?php endif ?>
+      <?php if ($ctaLabel->isNotEmpty()): ?>
+        <?php if ($ctaUrl): ?>
+          <a class="nm-scopri-btn nm-classifica__cta" href="<?= esc($ctaUrl, 'attr') ?>">
+            <span class="nm-scopri-btn__label"><?= $ctaLabel->esc() ?></span>
+            <span class="nm-scopri-btn__arrow" aria-hidden="true">→</span>
+          </a>
+        <?php else: ?>
+          <span class="nm-scopri-btn nm-classifica__cta">
+            <span class="nm-scopri-btn__label"><?= $ctaLabel->esc() ?></span>
+            <span class="nm-scopri-btn__arrow" aria-hidden="true">→</span>
+          </span>
+        <?php endif ?>
       <?php endif ?>
       <?php if ($date !== ''): ?>
         <div class="nm-classifica__date"><?= esc($date) ?></div>
