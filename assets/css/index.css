@@ -2926,4 +2926,49 @@ a.nm-cta-banner__button:hover {
     font-size: 9px;
     padding: 5px 8px;
   }
+
+  .nm-cta-banner {
+    height: 75vw;
+    min-height: 280px;
+  }
+
+  .nm-cta-banner__collage {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 1fr 1.6fr;
+  }
+
+  .nm-cta-banner__slot--1,
+  .nm-cta-banner__slot--4,
+  .nm-cta-banner__slot--5 {
+    display: none;
+  }
+
+  .nm-cta-banner__slot--2 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .nm-cta-banner__slot--3 {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .nm-cta-banner__slot--6 {
+    grid-column: 1 / span 2;
+    grid-row: 2;
+  }
+
+  .nm-cta-banner__logo-mask,
+  .nm-cta-banner__logo-mask img {
+    height: 9vw;
+  }
+
+  .nm-cta-banner__logo-fallback {
+    font-size: 9vw;
+  }
+
+  .nm-cta-banner__button {
+    font-size: 3.4vw;
+    padding: 3.2vw 4.5vw;
+  }
 }
