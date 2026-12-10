@@ -271,20 +271,113 @@ panel.plugin("nextmove/blocks", {
     },
 
     "griglia-box": {
+      data() {
+        return {
+          liveAwards: []
+        };
+      },
+      async created() {
+        try {
+          const data = await this.$api.get("nextmove/riconoscimenti");
+          if (data && Array.isArray(data.awards)) {
+            this.liveAwards = data.awards;
+          }
+        } catch (e) {
+          // fallback
+        }
+      },
       computed: {
         subtitleText() {
           return this.content.subtitle || "RICONOSCIMENTI";
         },
+        excludedList() {
+          const raw = this.content.excludedriconoscimenti !== undefined
+            ? this.content.excludedriconoscimenti
+            : this.content.excludedRiconoscimenti;
+          if (Array.isArray(raw)) return raw.map((s) => String(s).trim()).filter(Boolean);
+          if (typeof raw === "string") return raw.split(",").map((s) => s.trim()).filter(Boolean);
+          return [];
+        },
         previewItems() {
-          return Array.isArray(this.content.items) && this.content.items.length
-            ? this.content.items
-            : Array.from({ length: 4 }, () => ({ image: [], title: "BABA YAGA", caption: "Player con più kill" }));
+          const items = Array.isArray(this.content.items) ? this.content.items : [];
+          const cards = [];
+          const includedSlugs = new Set();
+
+          items.forEach((item, index) => {
+            let linked = null;
+            if (Array.isArray(item.award) && item.award.length > 0) {
+              const first = item.award[0];
+              const refId = typeof first === "string" ? first : (first && (first.id || first.slug || ""));
+              linked = this.liveAwards.find((a) => a.id === refId || a.slug === refId || ("riconoscimenti/" + a.slug) === refId);
+            }
+            if (linked) {
+              includedSlugs.add(linked.slug);
+              cards.push({
+                title: linked.title || "BABA YAGA",
+                caption: linked.caption || "Player con più kill",
+                imageUrl: linked.imageUrl || null,
+                source: "item",
+                itemIndex: index,
+                slug: linked.slug
+              });
+            } else {
+              const img = item.image && item.image[0];
+              cards.push({
+                title: item.title || "BABA YAGA",
+                caption: item.caption || "Player con più kill",
+                imageUrl: img ? img.url : null,
+                source: "item",
+                itemIndex: index,
+                slug: null
+              });
+            }
+          });
+
+          const autoAwards = this.content.autoriconoscimenti !== false && this.content.autoRiconoscimenti !== false;
+          if (autoAwards) {
+            this.liveAwards.forEach((a) => {
+              if (!includedSlugs.has(a.slug) && !this.excludedList.includes(a.slug)) {
+                cards.push({
+                  title: a.title || "BABA YAGA",
+                  caption: a.caption || "Player con più kill",
+                  imageUrl: a.imageUrl || null,
+                  source: "auto",
+                  itemIndex: -1,
+                  slug: a.slug
+                });
+              }
+            });
+          }
+
+          return cards;
         }
       },
       methods: {
-        getImageUrl(item) {
-          const img = item.image && item.image[0];
-          return img ? img.url : null;
+        addItem() {
+          const nextItems = Array.isArray(this.content.items) ? this.content.items.slice() : [];
+          nextItems.push({
+            award: [],
+            image: [],
+            title: "BABA YAGA",
+            caption: "Player con più kill"
+          });
+          this.update({ items: nextItems });
+        },
+        removeItem(card) {
+          const patch = {};
+          if (card.source === "item" && card.itemIndex >= 0) {
+            const nextItems = Array.isArray(this.content.items) ? this.content.items.slice() : [];
+            nextItems.splice(card.itemIndex, 1);
+            patch.items = nextItems;
+          }
+          if (card.slug) {
+            const nextExcluded = this.excludedList.slice();
+            if (!nextExcluded.includes(card.slug)) {
+              nextExcluded.push(card.slug);
+            }
+            patch.excludedriconoscimenti = nextExcluded;
+          }
+          this.update(patch);
         }
       },
       template: `
@@ -292,13 +385,27 @@ panel.plugin("nextmove/blocks", {
           <div class="k-block-type-nm-match-grid-subtitle">{{ subtitleText }}</div>
           <div class="k-block-type-nm-match-grid-cols">
             <div v-for="(item, idx) in previewItems" :key="idx" class="k-block-type-nm-award-box">
+              <button
+                type="button"
+                class="k-block-type-nm-archive-remove"
+                title="Elimina questo riconoscimento"
+                @click.stop="removeItem(item)"
+              >×</button>
               <div
                 class="k-block-type-nm-award-media"
-                :style="getImageUrl(item) ? { backgroundImage: 'url(' + getImageUrl(item) + ')' } : {}"
+                :style="item.imageUrl ? { backgroundImage: 'url(' + item.imageUrl + ')' } : {}"
               />
               <div class="k-block-type-nm-award-title">{{ item.title || "BABA YAGA" }}</div>
               <div class="k-block-type-nm-award-caption">{{ item.caption || "Player con più kill" }}</div>
             </div>
+            <button
+              type="button"
+              class="k-block-type-nm-award-box k-block-type-nm-award-add"
+              title="Aggiungi un box riconoscimento"
+              @click.stop="addItem"
+            >
+              <span class="k-block-type-nm-archive-plus">+</span>
+            </button>
           </div>
         </div>
       `

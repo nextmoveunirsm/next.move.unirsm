@@ -57,6 +57,33 @@ Kirby::plugin('nextmove/blocks', [
                     return ['tiles' => $tiles];
                 },
             ],
+            [
+                'pattern' => 'nextmove/riconoscimenti',
+                'action' => function () {
+                    $site = kirby()->site();
+                    $ricParent = $site->find('riconoscimenti');
+                    $awards = [];
+                    if ($ricParent && $ricParent->children()->isNotEmpty()) {
+                        foreach ($ricParent->children() as $award) {
+                            $img = $award->content()->get('image')->toFile() ?? $award->image();
+                            $nickname = method_exists($award, 'winnerNickname')
+                                ? $award->winnerNickname()
+                                : strtoupper((string)$award->title()->value());
+                            $label = method_exists($award, 'awardLabel')
+                                ? $award->awardLabel()
+                                : (string)$award->caption()->or($award->title())->value();
+                            $awards[] = [
+                                'slug'     => $award->slug(),
+                                'id'       => $award->id(),
+                                'title'    => $nickname,
+                                'caption'  => $label,
+                                'imageUrl' => $img ? $img->url() : null,
+                            ];
+                        }
+                    }
+                    return ['awards' => $awards];
+                },
+            ],
         ],
     ],
 ]);

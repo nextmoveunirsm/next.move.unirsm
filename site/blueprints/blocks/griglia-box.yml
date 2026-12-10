@@ -1,43 +1,59 @@
-name: Blocco riconoscimenti (4 box)
+name: Blocco riconoscimenti
 icon: award
 preview: griglia-box
 fields:
-  source:
-    label: Origine dati riconoscimenti
-    type: select
-    default: collection
-    width: 1/2
-    options:
-      collection: Automatico — Collezione Riconoscimenti (nickname dalla Classifica Generale)
-      manual: Inserimento manuale
   subtitle:
     label: Sottotitolo
     type: text
     default: RICONOSCIMENTI
     required: true
-    width: 1/2
+    width: 1/1
   items:
-    label: Riconoscimenti (solo modalità manuale)
+    label: Box riconoscimenti (aggiungi, riordina o elimina ogni singolo box)
     type: structure
-    when:
-      source: manual
     columns:
+      award:
+        label: Riconoscimento collegato
+        width: 1/3
       title:
         label: Titolo
+        width: 1/3
       caption:
         label: Descrizione breve
+        width: 1/3
     fields:
+      award:
+        label: Riconoscimento da Collezioni → Riconoscimenti (facoltativo)
+        type: pages
+        query: site.find('riconoscimenti').children
+        multiple: false
+        help: Se selezioni un riconoscimento, immagine, vincitore e sottotitolo vengono presi in automatico dalla Classifica Generale.
       image:
-        label: Immagine (facoltativa)
+        label: Immagine (facoltativa — se non colleghi un riconoscimento)
         type: files
         multiple: false
         uploads:
           accept: image/*
       title:
-        label: Titolo nero (es. BABA YAGA)
+        label: Titolo nero (es. BABA YAGA — se non colleghi un riconoscimento)
         type: text
         default: BABA YAGA
+        width: 1/2
       caption:
-        label: Sottotitolo viola (1 riga, es. Player con più kill)
+        label: Sottotitolo viola (es. Player con più kill — se non colleghi un riconoscimento)
         type: text
         default: Player con più kill
+        width: 1/2
+  autoRiconoscimenti:
+    label: Aggiungi automaticamente i nuovi riconoscimenti da Collezioni → Riconoscimenti
+    type: toggle
+    default: true
+    text:
+      - No
+      - Sì
+    width: 1/2
+  excludedRiconoscimenti:
+    label: Riconoscimenti automatici esclusi
+    type: tags
+    width: 1/2
+    help: I riconoscimenti eliminati con la × compaiono qui; rimuovi il tag per mostrarli di nuovo.

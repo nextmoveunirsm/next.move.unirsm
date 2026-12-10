@@ -1,45 +1,63 @@
 <?php
 $subtitle = $block->subtitle()->or('RICONOSCIMENTI');
-$source = $block->source()->or('collection')->value();
+$autoAwards = $block->autoRiconoscimenti()->isNotEmpty()
+  ? $block->autoRiconoscimenti()->toBool()
+  : ($block->source()->or('collection')->value() !== 'manual');
+$excludedSlugs = array_filter(array_map('trim', $block->excludedRiconoscimenti()->split(',')));
+
+$resolveAward = static function ($award): array {
+  $nickname = method_exists($award, 'winnerNickname')
+    ? $award->winnerNickname()
+    : strtoupper((string)$award->title()->value());
+  $label = method_exists($award, 'awardLabel')
+    ? $award->awardLabel()
+    : (string)$award->caption()->or($award->title())->value();
+
+  return [
+    'image'   => $award->content()->get('image')->toFile() ?? $award->image(),
+    'title'   => $nickname,
+    'caption' => $label,
+    'slug'    => $award->slug(),
+  ];
+};
 
 $cards = [];
+$includedSlugs = [];
 
-if ($source === 'collection') {
-  $ricParent = $site->find('riconoscimenti');
-  if ($ricParent && $ricParent->children()->isNotEmpty()) {
-    foreach ($ricParent->children() as $award) {
-      $nickname = method_exists($award, 'winnerNickname')
-        ? $award->winnerNickname()
-        : strtoupper($award->title()->value());
-      $label = method_exists($award, 'awardLabel')
-        ? $award->awardLabel()
-        : $award->caption()->or($award->title())->value();
-
-      $cards[] = [
-        'image'   => $award->content()->get('image')->toFile() ?? $award->image(),
-        'title'   => $nickname,
-        'caption' => $label,
-      ];
-    }
+// 1. Explicit boxes from the block structure
+foreach ($block->items()->toStructure() as $item) {
+  $linkedAward = $item->award()->toPage();
+  if ($linkedAward) {
+    $resolved = $resolveAward($linkedAward);
+    $includedSlugs[] = $resolved['slug'];
+    $cards[] = [
+      'image'   => $resolved['image'],
+      'title'   => $resolved['title'],
+      'caption' => $resolved['caption'],
+    ];
+  } else {
+    $cards[] = [
+      'image'   => $item->image()->toFile(),
+      'title'   => (string)$item->title()->or('BABA YAGA')->value(),
+      'caption' => (string)$item->caption()->or('Player con più kill')->value(),
+    ];
   }
 }
 
-if (empty($cards)) {
-  $items = $block->items()->toStructure();
-  if ($items->isNotEmpty()) {
-    foreach ($items as $item) {
+// 2. Automatically append any NEW award from Collezioni → Riconoscimenti not already present or excluded
+if ($autoAwards) {
+  $ricParent = $site->find('riconoscimenti');
+  if ($ricParent && $ricParent->children()->isNotEmpty()) {
+    foreach ($ricParent->children() as $award) {
+      $slug = $award->slug();
+      if (in_array($slug, $includedSlugs, true) || in_array($slug, $excludedSlugs, true)) {
+        continue;
+      }
+      $resolved = $resolveAward($award);
       $cards[] = [
-        'image'   => $item->image()->toFile(),
-        'title'   => $item->title()->or('BABA YAGA')->value(),
-        'caption' => $item->caption()->or('Player con più kill')->value(),
-      ];
-    }
-  } else {
-    for ($i = 0; $i < 4; $i++) {
-      $cards[] = [
-        'image'   => null,
-        'title'   => 'BABA YAGA',
-        'caption' => 'Player con più kill',
+        'image'   => $resolved['image'],
+        'title'   => $resolved['title'],
+        'caption' => $resolved['caption'],
       ];
     }
   }

@@ -403,6 +403,7 @@
 
 /* Award Cards (Riconoscimenti) Preview */
 .k-block-type-nm-award-box {
+  position: relative;
   background-color: #C6FF00;
   padding: 6px;
   border-radius: 2px;
@@ -410,6 +411,24 @@
   flex-direction: column;
   gap: 4px;
   aspect-ratio: 3 / 4;
+}
+
+.k-block-type-nm-award-box:hover .k-block-type-nm-archive-remove {
+  opacity: 1;
+}
+
+.k-block-type-nm-award-add {
+  background-color: transparent;
+  border: 2px dashed #9D00FF;
+  color: #9D00FF;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.k-block-type-nm-award-add:hover {
+  background-color: rgba(157, 0, 255, 0.08);
 }
 
 .k-block-type-nm-award-media {
