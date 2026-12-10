@@ -21,6 +21,13 @@ fields:
     type: text
     default: "2027"
     width: 1/3
+  cover:
+    label: Immagine Hero del torneo (per la pagina Deathmatch Passato)
+    type: files
+    multiple: false
+    uploads:
+      accept: image/*
+    help: Facoltativa. Se caricata, appare come sfondo del blocco Hero quando si apre questo torneo passato.
   players:
     label: Giocatori partecipanti a questo torneo
     type: pagelist

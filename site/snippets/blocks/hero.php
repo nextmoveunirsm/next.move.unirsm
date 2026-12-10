@@ -10,12 +10,19 @@ $title = $block->title();
 $date = (string)$block->date()->value();
 $titleColor = $block->titleColor()->or('white')->value();
 
-// If a specific tournament is requested via ?torneo=slug, automatically show its date
+// If a specific tournament is requested via ?torneo=slug, automatically show its date and cover image
 $requestedSlug = get('torneo');
-if ($requestedSlug && $date !== '') {
+if ($requestedSlug) {
   $torneo = $site->find('tornei/' . $requestedSlug);
-  if ($torneo && $torneo->date()->isNotEmpty()) {
-    $date = (string)$torneo->date()->value();
+  if ($torneo) {
+    if ($date !== '' && $torneo->date()->isNotEmpty()) {
+      $date = (string)$torneo->date()->value();
+    }
+    $torneoCover = $torneo->content()->get('cover')->toFile() ?? $torneo->image();
+    if ($torneoCover) {
+      $image = $torneoCover;
+      $hasMedia = true;
+    }
   }
 }
 
