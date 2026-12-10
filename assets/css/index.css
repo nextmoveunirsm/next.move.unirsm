@@ -30,7 +30,7 @@
   --letter-spacing-description: -0.01em;
 
   /* Layout */
-  --header-height: 80px;
+  --header-height: clamp(54px, 1.68vw + 47.7px, 80px);
   --page-margin: clamp(24px, 1.68vw + 17.7px, 50px);
   --gutter: 24px;
   --section-padding-y: 64px;
@@ -173,7 +173,7 @@ iframe {
 
 .site-logo-mask {
   display: inline-block;
-  height: 44px;
+  height: clamp(24px, 1.3vw + 19.1px, 44px);
   background-color: var(--color-green);
   -webkit-mask-image: var(--logo-url);
   mask-image: var(--logo-url);
@@ -186,7 +186,7 @@ iframe {
 }
 
 .site-logo-mask img {
-  height: 44px;
+  height: clamp(24px, 1.3vw + 19.1px, 44px);
   width: auto;
   opacity: 0;
   pointer-events: none;
@@ -2881,16 +2881,5 @@ a.nm-cta-banner__button:hover {
   .nm-countdown__cta {
     font-size: 9px;
     padding: 5px 8px;
-  }
-}
-
-@media (max-width: 640px) {
-  :root {
-    --header-height: 64px;
-  }
-
-  .site-logo-mask,
-  .site-logo-mask img {
-    height: 32px;
   }
 }
