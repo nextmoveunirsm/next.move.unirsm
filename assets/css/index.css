@@ -2788,6 +2788,17 @@ a.nm-cta-banner__button:hover {
    Responsive
    ========================================================================== */
 
+@media (max-width: 1140px) {
+  .nm-classifica__table-wrap {
+    width: calc(100% + var(--page-margin));
+    margin-right: calc(-1 * var(--page-margin));
+  }
+
+  .nm-classifica__table {
+    padding-right: var(--page-margin);
+  }
+}
+
 @media (max-width: 1024px) {
   .nm-countdown {
     top: auto;
