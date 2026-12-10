@@ -78,17 +78,18 @@ foreach ($block->items()->toStructure() as $item) {
         'caption' => $customCaption !== '' ? $customCaption : $resolved['caption'],
       ];
     }
-  } elseif ($metric !== '' && $metric !== 'manual' && isset($metricLabels[$metric])) {
+  } elseif ($metric !== 'manual') {
+    $effectiveMetric = isset($metricLabels[$metric]) ? $metric : 'kill';
     $cards[] = [
       'image'   => $customImage,
-      'title'   => $winnerForMetric($metric),
-      'caption' => $customCaption !== '' ? $customCaption : $metricLabels[$metric],
+      'title'   => $winnerForMetric($effectiveMetric),
+      'caption' => $customCaption !== '' ? $customCaption : $metricLabels[$effectiveMetric],
     ];
   } else {
     $cards[] = [
       'image'   => $customImage,
       'title'   => (string)$item->title()->or('BABA YAGA')->value(),
-      'caption' => $customCaption !== '' ? $customCaption : 'Player con più kill',
+      'caption' => $customCaption !== '' ? $customCaption : 'Player con più Kill',
     ];
   }
 }
