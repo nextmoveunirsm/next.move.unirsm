@@ -2856,6 +2856,25 @@ a.nm-cta-banner__button:hover {
     aspect-ratio: 46 / 25;
   }
 
+  .nm-match-grid__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .nm-match-grid__item {
+    gap: 10px;
+  }
+
+  .nm-match-grid__box {
+    flex: 1 1 auto;
+    min-height: 48vw;
+    padding: 14px;
+  }
+
+  .nm-match-grid__heading {
+    font-size: clamp(14px, 3.6vw, 22px);
+  }
+
   .nm-singolo-evento__grid,
   .nm-singolo-libro__grid,
   .nm-griglia-testi__grid,
