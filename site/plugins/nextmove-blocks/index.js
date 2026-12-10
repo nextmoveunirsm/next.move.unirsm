@@ -1071,20 +1071,40 @@ panel.plugin("nextmove/blocks", {
         }
       },
       computed: {
+        collageSlots() {
+          const imgs = Array.isArray(this.content.images) ? this.content.images : [];
+          if (!imgs.length) return [];
+          return Array.from({ length: 6 }, (_, i) => (imgs[i] && imgs[i].url ? imgs[i].url : null));
+        },
         bgUrl() {
           const img = this.content.image && this.content.image[0];
           return img ? img.url : null;
         },
+        purpleTint() {
+          const raw = this.content.purpletint !== undefined ? this.content.purpletint : this.content.purpleTint;
+          return raw !== false && raw !== "false";
+        },
         buttonText() {
-          return this.content.buttonLabel || "ISCRIVITI AL PROSSIMO DEATHMATCH";
+          return this.content.buttonLabel || this.content.buttonlabel || "ISCRIVITI AL PROSSIMO DEATHMATCH";
         }
       },
       template: `
         <div
           class="k-block-type-nm-cta-banner"
-          :style="bgUrl ? { backgroundImage: 'url(' + bgUrl + ')' } : {}"
+          :class="{ 'is-purple-tint': purpleTint && (collageSlots.length || bgUrl) }"
+          :style="!collageSlots.length && bgUrl ? { backgroundImage: 'url(' + bgUrl + ')' } : {}"
           @click="open"
         >
+          <div v-if="collageSlots.length" class="k-block-type-nm-cta-banner-collage">
+            <div
+              v-for="(slotUrl, idx) in collageSlots"
+              :key="idx"
+              class="k-block-type-nm-cta-banner-slot"
+              :class="'is-slot-' + (idx + 1)"
+            >
+              <img v-if="slotUrl" :src="slotUrl" alt="" />
+            </div>
+          </div>
           <div class="k-block-type-nm-cta-banner-inner">
             <span
               v-if="logoUrl"

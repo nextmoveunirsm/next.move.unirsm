@@ -7,14 +7,26 @@ fields:
     type: text
     default: ISCRIVITI AL PROSSIMO DEATHMATCH
     required: true
+    width: 1/2
   link:
     label: Link pulsante
     type: link
+    width: 1/2
     help: Facoltativo. Seleziona la pagina o URL di destinazione del pulsante.
-  image:
-    label: Immagine di sfondo
+  images:
+    label: Griglia 6 immagini di sfondo (trascina per riordinare)
     type: files
-    multiple: false
+    multiple: true
+    max: 6
+    layout: cards
     uploads:
       accept: image/*
-    help: Facoltativa. Se vuota viene mostrato lo sfondo grigio chiaro (#D9D9D9).
+    help: 'Ordine: 1 alto-sx, 2 alto-centro, 3 alto-dx, 4 centro-sx, 5 basso-sx, 6 grande basso-dx.'
+  purpleTint:
+    label: Effetto filtro viola sulle immagini
+    type: toggle
+    default: true
+    text:
+      - No
+      - Sì
+    help: Applica automaticamente la tinta viola duotone sopra le foto della griglia.

@@ -2234,6 +2234,52 @@ a.nm-countdown__cta:hover {
   z-index: 0;
 }
 
+.nm-cta-banner__collage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1.15fr 1fr 1fr;
+  gap: 0;
+  z-index: 0;
+  isolation: isolate;
+}
+
+.nm-cta-banner__slot {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-gray-light);
+}
+
+.nm-cta-banner__slot--1 { grid-column: 1; grid-row: 1; }
+.nm-cta-banner__slot--2 { grid-column: 2; grid-row: 1; }
+.nm-cta-banner__slot--3 { grid-column: 3; grid-row: 1; }
+.nm-cta-banner__slot--4 { grid-column: 1; grid-row: 2; }
+.nm-cta-banner__slot--5 { grid-column: 1; grid-row: 3; }
+.nm-cta-banner__slot--6 { grid-column: 2 / span 2; grid-row: 2 / span 2; }
+
+.nm-cta-banner__slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nm-cta-banner--purple-tint .nm-cta-banner__slot img,
+.nm-cta-banner--purple-tint .nm-cta-banner__bg {
+  filter: grayscale(100%) contrast(1.06) brightness(1.08);
+}
+
+.nm-cta-banner--purple-tint .nm-cta-banner__collage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-purple);
+  mix-blend-mode: screen;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
 .nm-cta-banner__content {
   position: relative;
   z-index: 1;
