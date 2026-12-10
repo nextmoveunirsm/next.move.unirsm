@@ -25,7 +25,7 @@
   /* Typography */
   --font-family: "ABC Schengen", sans-serif;
   --font-size-subtitle: calc(var(--hero-title-size, 11.5vw) * 0.3);
-  --font-size-description: clamp(15px, 1.05vw, 18px);
+  --font-size-description: clamp(12px, 0.55vw + 8.5px, 18px);
   --line-height-description: 1.22;
   --letter-spacing-description: -0.01em;
 
@@ -65,6 +65,7 @@ body {
   background-color: var(--color-white);
   color: var(--color-black);
   font-family: var(--font-family);
+  font-size: var(--font-size-description);
   font-weight: 400;
   font-variation-settings: "wdth" 100, "wght" 400, "slnt" 0;
   line-height: 1.22;
