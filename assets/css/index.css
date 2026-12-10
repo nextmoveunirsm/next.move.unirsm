@@ -240,20 +240,20 @@ iframe {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
   flex-shrink: 0;
 }
 
 .site-menu-toggle span {
   display: block;
-  width: 26px;
-  height: 3px;
+  width: 24px;
+  height: 2px;
   background-color: var(--color-green);
   transition: transform 0.18s ease, opacity 0.18s ease;
 }
 
 .site-header.is-menu-open .site-menu-toggle span:nth-child(1) {
-  transform: translateY(9px) rotate(45deg);
+  transform: translateY(7px) rotate(45deg);
 }
 
 .site-header.is-menu-open .site-menu-toggle span:nth-child(2) {
@@ -261,7 +261,7 @@ iframe {
 }
 
 .site-header.is-menu-open .site-menu-toggle span:nth-child(3) {
-  transform: translateY(-9px) rotate(-45deg);
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 /* ==========================================================================
