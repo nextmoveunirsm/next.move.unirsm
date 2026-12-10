@@ -10,51 +10,69 @@ $monthNames = [
 ];
 
 $autoTornei = $block->autoTornei()->isNotEmpty() ? $block->autoTornei()->toBool() : true;
-$minSlots = $block->minSlots()->isNotEmpty() ? max(0, $block->minSlots()->toInt()) : 12;
+$excludedSlugs = array_filter(array_map('trim', $block->excludedTornei()->split(',')));
+
+$resolveTorneo = static function ($torneo) use ($monthNames, $detailBaseUrl): array {
+  $month = strtoupper((string)$torneo->month()->value());
+  $year  = trim((string)$torneo->year()->value());
+  $rawDate = trim((string)$torneo->date()->value());
+
+  if (preg_match('/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/', $rawDate, $m)) {
+    $mNum = (int)$m[2];
+    $month = $monthNames[$mNum] ?? ($month ?: 'MTH');
+    $year  = $m[3];
+  }
+
+  $href = $detailBaseUrl
+    ? $detailBaseUrl . '?torneo=' . rawurlencode($torneo->slug())
+    : null;
+
+  return [
+    'month' => $month ?: 'MTH',
+    'year'  => $year ?: '0000',
+    'url'   => $href,
+    'slug'  => $torneo->slug(),
+  ];
+};
 
 $tiles = [];
+$includedSlugs = [];
 
-// Automatically read all tournaments from Collezioni → Tornei
-if ($autoTornei && $torneiParent && $torneiParent->children()->isNotEmpty()) {
-  foreach ($torneiParent->children() as $torneo) {
-    $month = strtoupper($torneo->month()->value());
-    $year  = trim((string)$torneo->year()->value());
-    $rawDate = trim((string)$torneo->date()->value());
-
-    if (preg_match('/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/', $rawDate, $m)) {
-      $mNum = (int)$m[2];
-      $month = $monthNames[$mNum] ?? ($month ?: 'MTH');
-      $year  = $m[3];
-    }
-
-    $href = $detailBaseUrl
-      ? $detailBaseUrl . '?torneo=' . rawurlencode($torneo->slug())
-      : null;
-
+// 1. Render explicit squares from the block's structure (exact order chosen by user)
+foreach ($block->items()->toStructure() as $item) {
+  $linkedTorneo = $item->torneo()->toPage();
+  if ($linkedTorneo) {
+    $resolved = $resolveTorneo($linkedTorneo);
+    $includedSlugs[] = $resolved['slug'];
+    $customUrl = $item->link()->isNotEmpty() ? $item->link()->toUrl() : null;
     $tiles[] = [
-      'month' => $month ?: 'MTH',
-      'year'  => $year ?: '0000',
-      'url'   => $href,
+      'month' => $resolved['month'],
+      'year'  => $resolved['year'],
+      'url'   => $customUrl ?: $resolved['url'],
+    ];
+  } else {
+    $tiles[] = [
+      'month' => strtoupper((string)$item->month()->or('MTH')->value()),
+      'year'  => (string)$item->year()->or('0000')->value(),
+      'url'   => $item->link()->isNotEmpty() ? $item->link()->toUrl() : null,
     ];
   }
 }
 
-// Append manual squares added in the block
-foreach ($block->items()->toStructure() as $item) {
-  $tiles[] = [
-    'month' => strtoupper((string)$item->month()->or('MTH')->value()),
-    'year'  => (string)$item->year()->or('0000')->value(),
-    'url'   => $item->link()->isNotEmpty() ? $item->link()->toUrl() : null,
-  ];
-}
-
-// Fill remaining slots up to minSlots with placeholders
-while (count($tiles) < $minSlots) {
-  $tiles[] = [
-    'month' => 'MTH',
-    'year'  => '0000',
-    'url'   => null,
-  ];
+// 2. Automatically append any NEW tournament from Collezioni → Tornei not already present or excluded
+if ($autoTornei && $torneiParent && $torneiParent->children()->isNotEmpty()) {
+  foreach ($torneiParent->children() as $torneo) {
+    $slug = $torneo->slug();
+    if (in_array($slug, $includedSlugs, true) || in_array($slug, $excludedSlugs, true)) {
+      continue;
+    }
+    $resolved = $resolveTorneo($torneo);
+    $tiles[] = [
+      'month' => $resolved['month'],
+      'year'  => $resolved['year'],
+      'url'   => $resolved['url'],
+    ];
+  }
 }
 ?>
 <div class="nm-archive-grid">

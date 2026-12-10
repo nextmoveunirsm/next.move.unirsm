@@ -2,47 +2,49 @@ name: Blocco archivio tornei
 icon: calendar
 preview: archivio-tornei
 fields:
-  autoTornei:
-    label: Includi automaticamente i tornei da Collezioni → Tornei
-    type: toggle
-    default: true
-    text:
-      - No
-      - Sì
-    width: 1/2
-  minSlots:
-    label: Numero minimo di quadrati (riempie con MTH 0000; 0 = nessuno)
-    type: number
-    default: 12
-    min: 0
-    max: 60
-    width: 1/2
   items:
-    label: Quadrati manuali (aggiungi o rimuovi quadrati)
+    label: Quadrati tornei (aggiungi, riordina o elimina ogni singolo quadrato)
     type: structure
     columns:
+      torneo:
+        label: Torneo collegato
+        width: 1/3
       month:
         label: Mese
         width: 1/3
       year:
         label: Anno
         width: 1/3
-      link:
-        label: Pagina torneo
-        width: 1/3
     fields:
+      torneo:
+        label: Torneo da Collezioni → Tornei (facoltativo)
+        type: pages
+        query: site.find('tornei').children
+        multiple: false
+        help: Se selezioni un torneo, mese, anno e link al deathmatch passato vengono presi in automatico.
       month:
-        label: Mese (3 lettere, es. GEN)
+        label: Mese (3 lettere, es. GEN — se non colleghi un torneo)
         type: text
         default: MTH
-        required: true
         width: 1/2
       year:
-        label: Anno (es. 2027)
+        label: Anno (es. 2027 — se non colleghi un torneo)
         type: text
         default: "0000"
-        required: true
         width: 1/2
       link:
-        label: Link alla pagina del torneo (facoltativo)
+        label: Link personalizzato (facoltativo)
         type: link
+  autoTornei:
+    label: Aggiungi automaticamente i nuovi tornei da Collezioni → Tornei
+    type: toggle
+    default: true
+    text:
+      - No
+      - Sì
+    width: 1/2
+  excludedTornei:
+    label: Tornei automatici esclusi
+    type: tags
+    width: 1/2
+    help: I tornei eliminati con la × compaiono qui; rimuovi il tag per mostrarli di nuovo.

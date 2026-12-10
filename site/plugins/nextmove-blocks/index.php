@@ -50,6 +50,7 @@ Kirby::plugin('nextmove/blocks', [
                                 'month' => $month ?: 'MTH',
                                 'year'  => $year ?: '0000',
                                 'slug'  => $torneo->slug(),
+                                'id'    => $torneo->id(),
                             ];
                         }
                     }

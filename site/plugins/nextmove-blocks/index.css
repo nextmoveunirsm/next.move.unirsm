@@ -450,6 +450,7 @@
 }
 
 .k-block-type-nm-archive-tile {
+  position: relative;
   background-color: #C6FF00;
   color: #9D00FF;
   aspect-ratio: 1 / 1;
@@ -459,6 +460,49 @@
   justify-content: center;
   gap: 2px;
   border-radius: 2px;
+}
+
+.k-block-type-nm-archive-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 2px;
+  background-color: #9D00FF;
+  color: #C6FF00;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.k-block-type-nm-archive-tile:hover .k-block-type-nm-archive-remove {
+  opacity: 1;
+}
+
+.k-block-type-nm-archive-add {
+  background-color: transparent;
+  border: 2px dashed #9D00FF;
+  color: #9D00FF;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.k-block-type-nm-archive-add:hover {
+  background-color: rgba(157, 0, 255, 0.08);
+}
+
+.k-block-type-nm-archive-plus {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .k-block-type-nm-archive-month {

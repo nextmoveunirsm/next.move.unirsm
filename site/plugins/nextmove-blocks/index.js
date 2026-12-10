@@ -321,33 +321,113 @@ panel.plugin("nextmove/blocks", {
         }
       },
       computed: {
+        excludedList() {
+          const raw = this.content.excludedtornei !== undefined
+            ? this.content.excludedtornei
+            : this.content.excludedTornei;
+          if (Array.isArray(raw)) return raw.map((s) => String(s).trim()).filter(Boolean);
+          if (typeof raw === "string") return raw.split(",").map((s) => s.trim()).filter(Boolean);
+          return [];
+        },
         previewTiles() {
-          const autoTornei = this.content.autotornei !== false && this.content.autoTornei !== false;
-          const tiles = autoTornei ? this.liveTiles.slice() : [];
-          const manual = Array.isArray(this.content.items) ? this.content.items : [];
-          manual.forEach((item) => {
-            tiles.push({
-              month: (item.month || "MTH").toUpperCase(),
-              year: item.year || "0000"
-            });
+          const items = Array.isArray(this.content.items) ? this.content.items : [];
+          const tiles = [];
+          const includedSlugs = new Set();
+
+          items.forEach((item, index) => {
+            let linked = null;
+            if (Array.isArray(item.torneo) && item.torneo.length > 0) {
+              const first = item.torneo[0];
+              const refId = typeof first === "string" ? first : (first && (first.id || first.slug || ""));
+              linked = this.liveTiles.find((t) => t.id === refId || t.slug === refId || ("tornei/" + t.slug) === refId);
+            }
+            if (linked) {
+              includedSlugs.add(linked.slug);
+              tiles.push({
+                month: linked.month || "MTH",
+                year: linked.year || "0000",
+                source: "item",
+                itemIndex: index,
+                slug: linked.slug
+              });
+            } else {
+              tiles.push({
+                month: (item.month || "MTH").toUpperCase(),
+                year: item.year || "0000",
+                source: "item",
+                itemIndex: index,
+                slug: null
+              });
+            }
           });
-          const rawMin = this.content.minslots !== undefined ? this.content.minslots : this.content.minSlots;
-          const minSlots = rawMin === "" || rawMin === undefined || rawMin === null
-            ? 12
-            : Math.max(0, parseInt(rawMin, 10) || 0);
-          while (tiles.length < minSlots) {
-            tiles.push({ month: "MTH", year: "0000" });
+
+          const autoTornei = this.content.autotornei !== false && this.content.autoTornei !== false;
+          if (autoTornei) {
+            this.liveTiles.forEach((t) => {
+              if (!includedSlugs.has(t.slug) && !this.excludedList.includes(t.slug)) {
+                tiles.push({
+                  month: t.month || "MTH",
+                  year: t.year || "0000",
+                  source: "auto",
+                  itemIndex: -1,
+                  slug: t.slug
+                });
+              }
+            });
           }
+
           return tiles;
+        }
+      },
+      methods: {
+        addTile() {
+          const nextItems = Array.isArray(this.content.items) ? this.content.items.slice() : [];
+          nextItems.push({
+            torneo: [],
+            month: "MTH",
+            year: "0000",
+            link: ""
+          });
+          this.update({ items: nextItems });
+        },
+        removeTile(tile) {
+          const patch = {};
+          if (tile.source === "item" && tile.itemIndex >= 0) {
+            const nextItems = Array.isArray(this.content.items) ? this.content.items.slice() : [];
+            nextItems.splice(tile.itemIndex, 1);
+            patch.items = nextItems;
+          }
+          if (tile.slug) {
+            const nextExcluded = this.excludedList.slice();
+            if (!nextExcluded.includes(tile.slug)) {
+              nextExcluded.push(tile.slug);
+            }
+            patch.excludedtornei = nextExcluded;
+          }
+          this.update(patch);
         }
       },
       template: `
         <div class="k-block-type-nm-archive-grid" @click="open">
           <div class="k-block-type-nm-archive-cols">
             <div v-for="(tile, idx) in previewTiles" :key="idx" class="k-block-type-nm-archive-tile">
+              <button
+                type="button"
+                class="k-block-type-nm-archive-remove"
+                title="Elimina questo quadrato"
+                @click.stop="removeTile(tile)"
+              >×</button>
               <div class="k-block-type-nm-archive-month">{{ tile.month || "MTH" }}</div>
               <div class="k-block-type-nm-archive-year">{{ tile.year || "0000" }}</div>
             </div>
+            <button
+              type="button"
+              class="k-block-type-nm-archive-tile k-block-type-nm-archive-add"
+              title="Aggiungi un quadrato"
+              @click.stop="addTile"
+            >
+              <span class="k-block-type-nm-archive-plus">+</span>
+            </button>
           </div>
         </div>
       `
