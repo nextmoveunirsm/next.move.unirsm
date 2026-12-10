@@ -272,7 +272,6 @@ iframe {
 .site-main {
   margin: 0;
   padding: 0;
-  min-height: calc(100vh - var(--header-height));
   max-width: 100%;
   overflow-x: clip;
 }
@@ -2794,6 +2793,18 @@ a.nm-cta-banner__button:hover {
    ========================================================================== */
 
 @media (max-width: 1024px) {
+  .nm-archive-grid__cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .nm-archive-grid__month {
+    font-size: clamp(28px, 5.5vw, 48px);
+  }
+
+  .nm-archive-grid__year {
+    font-size: clamp(20px, 3.8vw, 34px);
+  }
+
   .nm-footer__info {
     grid-column: 3 / 7;
     flex-wrap: wrap;
@@ -2951,6 +2962,18 @@ a.nm-cta-banner__button:hover {
     grid-row: 2;
     justify-self: end;
     align-self: center;
+  }
+
+  .nm-archive-grid__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nm-archive-grid__month {
+    font-size: clamp(28px, 10vw, 44px);
+  }
+
+  .nm-archive-grid__year {
+    font-size: clamp(20px, 7vw, 32px);
   }
 
   .nm-countdown {
