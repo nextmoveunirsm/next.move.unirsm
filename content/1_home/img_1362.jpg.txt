@@ -1,0 +1,5 @@
+Uuid: samxwnhy0w0goyty
+
+----
+
+Template: blocks/image

@@ -14,4 +14,8 @@ Year: 2027
 
 ----
 
+Cover: - 'file://gaofwphnnr6zihu0'
+
+----
+
 Uuid: bdosvzevpcqpwshf
