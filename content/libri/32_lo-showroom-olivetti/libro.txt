@@ -1,0 +1,37 @@
+Title: Lo Showroom Olivetti
+
+----
+
+Author: AA.VV.
+
+----
+
+Price: € 20,00
+
+----
+
+Category: ARCHITETTURA
+
+----
+
+Text: Volume dedicato alla celebre architettura degli spazi espositivi Olivetti (come il negozio di Piazza San Marco a Venezia progettato da Carlo Scarpa o lo showroom di New York), capolavori di sintesi tra architettura, arte e cultura d'impresa.
+
+----
+
+Publisher: Edizioni di Comunità (o Humboldt Books)
+
+----
+
+Language: Italiano
+
+----
+
+Pages: Non specificato
+
+----
+
+Dimensions: Non specificato
+
+----
+
+Uuid: nmlibro320a9e624

@@ -1,0 +1,37 @@
+Title: Vitamine C
+
+----
+
+Author: AA.VV.
+
+----
+
+Price: € 20,00
+
+----
+
+Category: ARTE
+
+----
+
+Text: Pubblicazione indipendente incentrata su arte visiva, grafica e cultura contemporanea.
+
+----
+
+Publisher: Non specificato
+
+----
+
+Language: Francese / Inglese
+
+----
+
+Pages: Non specificato
+
+----
+
+Dimensions: Non specificato
+
+----
+
+Uuid: nmlibro472427635

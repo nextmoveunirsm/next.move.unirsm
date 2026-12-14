@@ -1,0 +1,37 @@
+Title: Charles e Rey Eames
+
+----
+
+Author: AA.VV.
+
+----
+
+Price: € 20,00
+
+----
+
+Category: DESIGN
+
+----
+
+Text: Volume della collana "La biblioteca dell'amatore" dedicato alla coppia più celebre del design americano del Novecento, pionieri nell'uso del compensato curvato, della fibra di vetro e della plastica.
+
+----
+
+Publisher: Johan & Levi
+
+----
+
+Language: Italiano
+
+----
+
+Pages: 168
+
+----
+
+Dimensions: 14 × 19 cm
+
+----
+
+Uuid: nmlibro25e6ebb54

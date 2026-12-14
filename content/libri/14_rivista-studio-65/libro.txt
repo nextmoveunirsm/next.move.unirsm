@@ -1,0 +1,37 @@
+Title: Rivista Studio №65
+
+----
+
+Author: AA.VV.
+
+----
+
+Price: € 10,00
+
+----
+
+Category: LETTERATURA
+
+----
+
+Text: Periodico italiano di attualità, cultura, costume, arte e società contemporanea con approfondimenti giornalistici, reportage e interviste.
+
+----
+
+Publisher: Most Media Group
+
+----
+
+Language: Italiano
+
+----
+
+Pages: Non specificato
+
+----
+
+Dimensions: Non specificato
+
+----
+
+Uuid: nmlibro14239df7d

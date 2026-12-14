@@ -1,0 +1,37 @@
+Title: Noia №4
+
+----
+
+Author: AA.VV.
+
+----
+
+Price: € 25,00
+
+----
+
+Category: ARTE
+
+----
+
+Text: Quarto numero del magazine indipendente italiano incentrato su ricerca visiva, fotografia contemporanea e sperimentazione grafica.
+
+----
+
+Publisher: Non specificato
+
+----
+
+Language: Italiano / Inglese
+
+----
+
+Pages: Non specificato
+
+----
+
+Dimensions: Non specificato
+
+----
+
+Uuid: nmlibro425b19d1e

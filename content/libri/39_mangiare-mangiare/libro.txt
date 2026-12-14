@@ -1,0 +1,37 @@
+Title: Mangiare Mangiare №1
+
+----
+
+Author: AA.VV.
+
+----
+
+Price: € 15,00
+
+----
+
+Category: ARTE
+
+----
+
+Text: Direttamente dal nostro attico in collina al vostro bilocale umido. Un viaggio goloso e scanzonato nelle tradizioni culinarie e nella cultura gastronomica del Belpaese.
+
+----
+
+Publisher: Non specificato
+
+----
+
+Language: Italiano
+
+----
+
+Pages: Non specificato
+
+----
+
+Dimensions: Non specificato
+
+----
+
+Uuid: nmlibro39c5a1d11

@@ -1,0 +1,37 @@
+Title: Noia №2
+
+----
+
+Author: AA.VV.
+
+----
+
+Price: € 25,00
+
+----
+
+Category: ARTE
+
+----
+
+Text: Secondo numero della rivista indipendente italiana dedicata all'arte visiva, alla fotografia e alla cultura contemporanea.
+
+----
+
+Publisher: Non specificato
+
+----
+
+Language: Italiano / Inglese
+
+----
+
+Pages: Non specificato
+
+----
+
+Dimensions: Non specificato
+
+----
+
+Uuid: nmlibro41ff44906

@@ -1,0 +1,37 @@
+Title: The Jenson Roman
+
+----
+
+Author: Riccardo Olocco
+
+----
+
+Price: € 36,00
+
+----
+
+Category: DESIGN
+
+----
+
+Text: This book is about the roman type used in Venice by Nicolas Jenson, one of the most successful 15th-century printers. Un'analisi storica e tipografica rigorosa sull'origine dei caratteri romani rinascimentali.
+
+----
+
+Publisher: Lazy Dog Press
+
+----
+
+Language: Inglese
+
+----
+
+Pages: 120
+
+----
+
+Dimensions: Non specificato
+
+----
+
+Uuid: nmlibro4404a6f1d

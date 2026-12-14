@@ -1,0 +1,37 @@
+Title: Mangiare Mangiare №2
+
+----
+
+Author: AA.VV.
+
+----
+
+Price: € 15,00
+
+----
+
+Category: ARTE
+
+----
+
+Text: Secondo numero della rivista indipendente dedicata alla cultura del cibo, tra illustrazione, fotografia e racconti gastronomici italiani.
+
+----
+
+Publisher: Non specificato
+
+----
+
+Language: Italiano
+
+----
+
+Pages: Non specificato
+
+----
+
+Dimensions: Non specificato
+
+----
+
+Uuid: nmlibro409bb1905
