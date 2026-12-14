@@ -14,7 +14,7 @@ Category: DESIGN
 
 ----
 
-Text: The Paris journal that devotes every issue to one essay on one graphic design subject. Number 52 is Manon Bruet's essay on 3D computer imagery, its look and its economics, entered through the humble screensaver.
+Text: Nel cinquantaduesimo numero della rivista parigina Revue Faire, la ricercatrice e designer Manon Bruet dedica un saggio denso e originale all'immaginario tridimensionale digitale, analizzandone l'estetica, la storia tecnica e le implicazioni economiche. Prendendo le mosse da un oggetto apparentemente umile e nostalgico come lo screensaver dei primi personal computer, l'autrice ricostruisce l'evoluzione della grafica 3D dagli ambienti scientifici e militari fino alla cultura pop, ai videogiochi, all'architettura e al design contemporaneo. Il testo interroga il modo in cui i software di modellazione e rendering hanno trasformato la nostra percezione dello spazio, della materia e della luce, svelando come dietro ogni superficie sintetica si celino precise scelte ideologiche, standard industriali e nuovi regimi della visione.
 
 ----
 

@@ -14,7 +14,7 @@ Category: LETTERATURA
 
 ----
 
-Text: Periodico italiano di attualità, cultura, costume, arte e società contemporanea con approfondimenti giornalistici, reportage e interviste.
+Text: Periodico italiano dedicato all'attualità culturale, al costume, alla politica, all'arte e alle trasformazioni della società contemporanea, Rivista Studio propone un giornalismo narrativo e analitico capace di cogliere lo spirito del tempo. Nel numero 65, reportage approfonditi, interviste a protagonisti della cultura internazionale, saggi brevi e servizi fotografici d'autore si alternano per raccontare i mutamenti del presente con uno sguardo critico e cosmopolita. Dalle dinamiche urbane alle nuove tendenze della letteratura, del cinema e della moda, la rivista offre al lettore uno spazio di riflessione lento e meditato in contrapposizione alla velocità effimera dell'informazione digitale.
 
 ----
 

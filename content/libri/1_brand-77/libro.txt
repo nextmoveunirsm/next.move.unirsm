@@ -1,4 +1,4 @@
-Title: BranD №77
+Title: Brand 77
 
 ----
 
@@ -14,7 +14,11 @@ Category: DESIGN
 
 ----
 
-Text: Each themed edition of BranD showcases brand work and design. An excellent resource for graphic designers and creative directors.
+Cover: 
+
+----
+
+Text: Ogni numero tematico di BranD esplora il mondo della progettazione visiva, dell'identità di marca e della direzione creativa internazionale attraverso un taglio analitico e fortemente curato. Concepite come vere e proprie piattaforme di ricerca per graphic designer, art director e studi di comunicazione, le pagine della rivista alternano casi studio approfonditi, interviste ai protagonisti della scena contemporanea e analisi sulle nuove tendenze tipografiche ed editoriali. Il numero 77 prosegue questa indagine esaminando il modo in cui i linguaggi visivi dialogano con i cambiamenti culturali e tecnologici odierni, offrendo una panoramica ricca di spunti progettuali, sperimentazioni cartotecniche e soluzioni grafiche capaci di ridefinire il rapporto tra estetica, narrazione e comunicazione contemporanea.
 
 ----
 

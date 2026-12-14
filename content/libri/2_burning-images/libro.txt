@@ -14,7 +14,11 @@ Category: ARTE
 
 ----
 
-Text: Effigy hanging and burning is a widespread political protest practice that has a long history across the globe. The book delves deeply into the different practices, iconologies, rituals, protest and media strategies, as well as into politics.
+Cover: 
+
+----
+
+Text: L'impiccagione e il rogo di effigi, una specifica forma teatrale di protesta politica, hanno acquisito sempre maggiore visibilità nei media, in particolare nelle proteste contro le operazioni militari statunitensi in Afghanistan e Iraq, nella politica interna americana e nella Primavera araba. Prendendo questi eventi come punto di partenza, Florian Göttke indaga le condizioni di questo genere visivo di protesta, le sue radici e genealogie in diversi paesi, la sua estetica e la sua dimensione politica. Le proteste con le effigi comunicano l'indignazione collettiva per un'ingiustizia percepita: una pratica arcaica e ritualistica che viene tuttavia efficacemente mediata e diffusa a livello transnazionale attraverso i media globali e i social network. Il libro contiene due narrazioni interagenti: un testo articolato in sette capitoli e un montaggio parallelo di immagini, concludendosi con una riflessione su come tali gesti agiscano da sintomo di conflitti fondamentali ai limiti della democrazia liberale contemporanea.
 
 ----
 

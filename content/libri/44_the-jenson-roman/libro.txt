@@ -14,7 +14,7 @@ Category: DESIGN
 
 ----
 
-Text: This book is about the roman type used in Venice by Nicolas Jenson, one of the most successful 15th-century printers. Un'analisi storica e tipografica rigorosa sull'origine dei caratteri romani rinascimentali.
+Text: Frutto di una rigorosa ricerca storica e paleografica condotta dal type designer e storico della tipografia Riccardo Olocco, The Jenson Roman analizza in profondità il celebre carattere romano inciso e utilizzato a Venezia nel 1470 da Nicolas Jenson, uno dei più grandi stampatori del Rinascimento. Attraverso ingrandimenti ad altissima risoluzione degli stampati originali, confronti tra matrici e analisi delle tecniche di punzonatura quattrocentesche, l'autore sfata molti miti consolidati e svela i segreti costruttivi di un carattere che ha definito per sempre i canoni della leggibilità e dell'armonia tipografica occidentale.
 
 ----
 
