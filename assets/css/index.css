@@ -3036,6 +3036,51 @@ a.nm-cta-banner__button:hover {
     grid-column: 1;
   }
 
+  .site-main:has(#about-next) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #about-next,
+  #about-move,
+  #about-next .layout-grid,
+  #about-move .layout-grid {
+    display: contents;
+  }
+
+  #about-next .layout-column,
+  #about-move .layout-column {
+    padding-inline: var(--page-margin);
+    margin-bottom: var(--page-margin);
+  }
+
+  #about-next .layout-column:nth-child(2) {
+    order: 1;
+    padding-top: var(--page-margin);
+  }
+
+  #about-next .layout-column:nth-child(3) {
+    order: 2;
+  }
+
+  #about-move .layout-column:nth-child(1) {
+    order: 3;
+  }
+
+  #about-move .layout-column:nth-child(2) {
+    order: 4;
+  }
+
+  #about-next .layout-column:nth-child(1) {
+    order: 5;
+    margin-bottom: 10px;
+  }
+
+  #about-move .layout-column:nth-child(3) {
+    order: 6;
+    margin-bottom: var(--page-margin);
+  }
+
   .nm-about-contatti__cell--r1c1,
   .nm-about-contatti__cell--r1c2,
   .nm-about-contatti__cell--r2c1,
