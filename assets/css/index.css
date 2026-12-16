@@ -1561,6 +1561,14 @@ a.nm-archive-grid__tile:hover {
   color: var(--color-black);
 }
 
+.nm-bookshop__card .nm-vetrina__title,
+.nm-bookshop__card .nm-vetrina__detail {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .nm-bookshop__frame {
   width: 100%;
   height: 16.4vw;
