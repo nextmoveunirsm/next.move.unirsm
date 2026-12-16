@@ -677,13 +677,15 @@ iframe {
   position: absolute;
   top: var(--page-margin);
   left: var(--page-margin);
+  max-width: calc(100% - 2 * var(--page-margin));
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.7vw;
+  gap: clamp(5px, 0.7vw, 14px);
   font-family: var(--font-family);
   font-weight: 600;
   font-variation-settings: "wdth" 100, "wght" 600, "slnt" 0;
-  font-size: clamp(14px, 1vw, 18px);
+  font-size: clamp(9px, 0.58vw + 6.8px, 18px);
   line-height: 1;
   text-transform: uppercase;
   letter-spacing: 0.02em;

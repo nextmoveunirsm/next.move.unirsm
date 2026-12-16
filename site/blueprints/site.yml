@@ -150,9 +150,9 @@ tabs:
         default: true
         width: 1/3
       breadcrumbHomeLabel:
-        label: Etichetta primo livello (es. HOME)
+        label: Etichetta primo livello (es. NEXT MOVE)
         type: text
-        default: HOME
+        default: NEXT MOVE
         width: 1/3
       countdownHeadline:
         label: Widget Countdown (fisso in alto a destra)

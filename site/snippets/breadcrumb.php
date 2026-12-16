@@ -15,7 +15,7 @@ $showGradient = $site->breadcrumbGradientEnabled()->isNotEmpty()
   ? $site->breadcrumbGradientEnabled()->toBool()
   : true;
 
-$homeLabel = $site->breadcrumbHomeLabel()->or('HOME')->value();
+$homeLabel = $site->breadcrumbHomeLabel()->or('NEXT MOVE')->value();
 
 $slug = $page->slug();
 $tpl = $page->intendedTemplate()->name();

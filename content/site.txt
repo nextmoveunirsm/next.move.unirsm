@@ -71,7 +71,7 @@ Breadcrumbgradientenabled: true
 
 ----
 
-Breadcrumbhomelabel: HOME
+Breadcrumbhomelabel: NEXT MOVE
 
 ----
 
