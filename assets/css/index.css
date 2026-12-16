@@ -2887,6 +2887,20 @@ a.nm-cta-banner__button:hover {
    ========================================================================== */
 
 @media (max-width: 1024px) {
+  .nm-bookshop-archivio .nm-bookshop__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--page-margin);
+  }
+
+  .nm-bookshop-archivio .nm-bookshop__card {
+    width: 100%;
+  }
+
+  .nm-bookshop-archivio .nm-bookshop__frame {
+    height: auto;
+    aspect-ratio: 12.6 / 16.4;
+  }
+
   .nm-negozio-archivio .nm-negozio__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -3058,6 +3072,15 @@ a.nm-cta-banner__button:hover {
 
   .nm-negozio-archivio .nm-negozio__grid {
     grid-template-columns: 1fr;
+  }
+
+  .nm-bookshop-archivio .nm-bookshop__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--page-margin);
+  }
+
+  .nm-bookshop-archivio .nm-bookshop__frame {
+    padding: 3.5vw;
   }
 
   .block-heading h2 {
