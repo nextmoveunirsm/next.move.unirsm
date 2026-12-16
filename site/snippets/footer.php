@@ -37,9 +37,17 @@ $socialLines = array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $social
       <div class="nm-footer__col">
         <div class="nm-footer__heading"><?= $locationTitle->esc() ?></div>
         <div class="nm-footer__lines">
-          <?php foreach ($addressLines as $line): ?>
-            <span><?= esc($line) ?></span>
-          <?php endforeach ?>
+          <?php $mapsQuery = implode(' ', $addressLines); ?>
+          <a
+            class="nm-footer__address-link"
+            href="<?= esc('https://www.google.com/maps/search/?api=1&query=' . rawurlencode($mapsQuery), 'attr') ?>"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <?php foreach ($addressLines as $line): ?>
+              <span><?= esc($line) ?></span>
+            <?php endforeach ?>
+          </a>
         </div>
       </div>
 
@@ -47,7 +55,35 @@ $socialLines = array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $social
         <div class="nm-footer__heading"><?= $socialTitle->esc() ?></div>
         <div class="nm-footer__lines">
           <?php foreach ($socialLines as $line): ?>
-            <span><?= esc($line) ?></span>
+            <?php
+            $label = $line;
+            $href = '';
+            if (str_contains($line, '|')) {
+              [$labelPart, $urlPart] = array_map('trim', explode('|', $line, 2));
+              $label = $labelPart;
+              $href = $urlPart;
+            } else {
+              $handle = '';
+              if (preg_match('/@([^\s].*)$/', $line, $hm)) {
+                $handle = trim($hm[1]);
+              }
+              $compact = preg_replace('/\s+/', '', $handle);
+              if (preg_match('/^(IG|Instagram)\b/i', $line) && $compact !== '') {
+                $href = 'https://www.instagram.com/' . rawurlencode($compact) . '/';
+              } elseif (preg_match('/^(FB|Facebook)\b/i', $line) && $compact !== '') {
+                $href = 'https://www.facebook.com/' . rawurlencode($compact);
+              } elseif (preg_match('/^(YT|YouTube)\b/i', $line) && $compact !== '') {
+                $href = 'https://www.youtube.com/@' . rawurlencode($compact);
+              } elseif (preg_match('/^(TT|TikTok|Tik\s*Tok)\b/i', $line) && $compact !== '') {
+                $href = 'https://www.tiktok.com/@' . rawurlencode($compact);
+              }
+            }
+            ?>
+            <?php if ($href !== ''): ?>
+              <a href="<?= esc($href, 'attr') ?>" target="_blank" rel="noopener noreferrer"><?= esc($label) ?></a>
+            <?php else: ?>
+              <span><?= esc($label) ?></span>
+            <?php endif ?>
           <?php endforeach ?>
         </div>
       </div>

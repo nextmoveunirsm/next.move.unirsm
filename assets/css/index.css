@@ -2522,11 +2522,18 @@ a.nm-cta-banner__button:hover {
   text-decoration: none;
   font-weight: inherit;
   font-variation-settings: inherit;
+  transition: color 0.16s ease;
+}
+
+.nm-footer__address-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05em;
 }
 
 .nm-footer__lines a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: var(--color-green);
+  text-decoration: none;
 }
 
 .nm-hero {
