@@ -2874,6 +2874,10 @@ a.nm-cta-banner__button:hover {
     grid-column: span 12;
   }
 
+  .layout-column:first-child:has(.nm-image-box:not(.nm-image-box--svg)) {
+    order: 2;
+  }
+
   .nm-image-box:not(.nm-image-box--svg) {
     height: auto;
     aspect-ratio: 46 / 25;
