@@ -3047,6 +3047,80 @@ a.nm-cta-banner__button:hover {
     font-size: clamp(18px, 5vw, 24px);
   }
 
+  /* RISMA / Eventi / Bookshop / Negozio swipeable carousels on mobile */
+  .nm-vetrina .nm-vetrina__grid,
+  .nm-bookshop .nm-bookshop__grid,
+  .nm-negozio .nm-negozio__grid {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: flex-start;
+    width: calc(100% + 2 * var(--page-margin));
+    margin-inline: calc(-1 * var(--page-margin));
+    padding-inline: var(--page-margin);
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .nm-vetrina--carousel .nm-vetrina__grid--carousel,
+  .nm-eventi-archivio--carousel .nm-vetrina__grid--carousel {
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  .nm-vetrina .nm-vetrina__grid::-webkit-scrollbar,
+  .nm-bookshop .nm-bookshop__grid::-webkit-scrollbar,
+  .nm-negozio .nm-negozio__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Eventi: 2.5 immagini visibili */
+  .nm-vetrina .nm-vetrina__grid,
+  .nm-eventi-archivio .nm-vetrina__grid {
+    gap: 14px;
+  }
+
+  .nm-vetrina .nm-vetrina__card,
+  .nm-eventi-archivio .nm-vetrina__card {
+    flex: 0 0 34.5vw;
+    width: 34.5vw;
+  }
+
+  .nm-vetrina .nm-vetrina__poster,
+  .nm-eventi-archivio .nm-vetrina__poster {
+    height: auto;
+    aspect-ratio: 17.7 / 30.5;
+  }
+
+  /* Bookshop: 3.5 immagini visibili */
+  .nm-bookshop .nm-bookshop__grid {
+    gap: 12px;
+  }
+
+  .nm-bookshop .nm-bookshop__card {
+    flex: 0 0 24vw;
+    width: 24vw;
+  }
+
+  .nm-bookshop .nm-bookshop__frame {
+    height: auto;
+    aspect-ratio: 12.6 / 16.4;
+    padding: 2.4vw;
+  }
+
+  /* Negozio: 1.5 immagini visibili */
+  .nm-negozio .nm-negozio__grid {
+    gap: 16px;
+  }
+
+  .nm-negozio .nm-negozio__card {
+    flex: 0 0 59.5vw;
+    width: 59.5vw;
+  }
+
   .nm-countdown {
     padding: 8px 10px;
     gap: 5px;
