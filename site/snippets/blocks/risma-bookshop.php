@@ -6,6 +6,7 @@ $ctaLabel = $block->ctaLabel();
 $ctaUrl = $block->ctaLink()->toUrl();
 $source = $block->source()->or('collection')->value();
 $limit = $block->limit()->isNotEmpty() ? $block->limit()->toInt() : 6;
+$isCarousel = $block->carousel()->toBool();
 
 $cards = [];
 
@@ -41,7 +42,7 @@ if (empty($cards)) {
   }
 }
 ?>
-<div class="nm-bookshop nm-vetrina--<?= esc($bg, 'attr') ?>">
+<div class="nm-bookshop nm-vetrina--<?= esc($bg, 'attr') ?><?= $isCarousel ? ' nm-bookshop--carousel' : '' ?>">
   <div class="nm-vetrina__header">
     <h3 class="nm-vetrina__heading<?= $headingColor === 'purple' ? ' nm-vetrina__heading--purple' : '' ?>"><?= $heading->esc() ?></h3>
 
@@ -60,14 +61,14 @@ if (empty($cards)) {
     <?php endif ?>
   </div>
 
-  <div class="nm-bookshop__grid">
+  <div class="nm-bookshop__grid<?= $isCarousel ? ' nm-bookshop__grid--carousel' : '' ?>"<?= $isCarousel ? ' data-nm-drag-scroll' : '' ?>>
     <?php foreach ($cards as $card): ?>
       <?php $tag = $card['url'] ? 'a' : 'article'; ?>
-      <<?= $tag ?> class="nm-bookshop__card" <?= $card['url'] ? 'href="' . esc($card['url'], 'attr') . '"' : '' ?>>
+      <<?= $tag ?> class="nm-bookshop__card"<?= $card['url'] ? ' href="' . esc($card['url'], 'attr') . '"' : '' ?><?= $isCarousel ? ' draggable="false"' : '' ?>>
         <div class="nm-bookshop__frame">
           <div class="nm-bookshop__cover">
             <?php if ($card['image']): ?>
-              <img src="<?= $card['image']->url() ?>" alt="<?= $card['image']->alt()->or($card['bookTitle'])->esc() ?>">
+              <img src="<?= $card['image']->url() ?>" alt="<?= $card['image']->alt()->or($card['bookTitle'])->esc() ?>"<?= $isCarousel ? ' draggable="false"' : '' ?>>
             <?php endif ?>
           </div>
         </div>
@@ -85,3 +86,34 @@ if (empty($cards)) {
     <?php endforeach ?>
   </div>
 </div>
+<?php if ($isCarousel): ?>
+<script>
+(() => {
+  document.querySelectorAll('[data-nm-drag-scroll]').forEach((track) => {
+    if (track.dataset.nmDragBound) return;
+    track.dataset.nmDragBound = '1';
+    let isDown = false, startX = 0, startScrollLeft = 0, moved = false, blockClickUntil = 0;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      isDown = true; moved = false; startX = e.clientX; startScrollLeft = track.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!isDown) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 6) { moved = true; track.classList.add('is-dragging'); }
+      if (moved) { e.preventDefault(); track.scrollLeft = startScrollLeft - dx; }
+    });
+    const endDrag = () => {
+      if (!isDown) return;
+      isDown = false; track.classList.remove('is-dragging');
+      if (moved) blockClickUntil = Date.now() + 250;
+    };
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+    track.addEventListener('click', (e) => {
+      if (Date.now() < blockClickUntil) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+  });
+})();
+</script>
+<?php endif ?>

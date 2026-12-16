@@ -1516,6 +1516,43 @@ a.nm-archive-grid__tile:hover {
   gap: 1.302vw;
 }
 
+.nm-bookshop--carousel {
+  padding-inline: 0;
+}
+
+.nm-bookshop--carousel .nm-vetrina__header {
+  padding-inline: var(--page-margin);
+}
+
+.nm-bookshop__grid--carousel {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: max(1.302vw, calc((100% - 75.6vw) / 5));
+  padding-inline: var(--page-margin);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nm-bookshop__grid--carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.nm-bookshop__grid--carousel.is-dragging {
+  cursor: grabbing;
+}
+
+.nm-bookshop__grid--carousel .nm-bookshop__card {
+  flex: 0 0 12.6vw;
+  width: 12.6vw;
+}
+
 .nm-bookshop__card {
   display: flex;
   flex-direction: column;
@@ -1560,6 +1597,43 @@ a.nm-archive-grid__tile:hover {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--page-margin);
   align-items: start;
+}
+
+.nm-negozio--carousel {
+  padding-inline: 0;
+}
+
+.nm-negozio--carousel .nm-vetrina__header {
+  padding-inline: var(--page-margin);
+}
+
+.nm-negozio__grid--carousel {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: var(--page-margin);
+  padding-inline: var(--page-margin);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nm-negozio__grid--carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.nm-negozio__grid--carousel.is-dragging {
+  cursor: grabbing;
+}
+
+.nm-negozio__grid--carousel .nm-negozio__card {
+  flex: 0 0 calc((100% - 3 * var(--page-margin)) / 4);
+  width: calc((100% - 3 * var(--page-margin)) / 4);
 }
 
 .nm-negozio__grid--3 {
@@ -3066,6 +3140,8 @@ a.nm-cta-banner__button:hover {
   }
 
   .nm-vetrina--carousel .nm-vetrina__grid--carousel,
+  .nm-bookshop--carousel .nm-bookshop__grid--carousel,
+  .nm-negozio--carousel .nm-negozio__grid--carousel,
   .nm-eventi-archivio--carousel .nm-vetrina__grid--carousel {
     width: 100%;
     margin-inline: 0;
