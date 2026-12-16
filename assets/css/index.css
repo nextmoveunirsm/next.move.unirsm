@@ -3007,15 +3007,28 @@ a.nm-cta-banner__button:hover {
   }
 
   .nm-archive-grid__cols {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 
   .nm-archive-grid__month {
-    font-size: clamp(28px, 10vw, 44px);
+    font-size: clamp(44px, 16vw, 72px);
   }
 
   .nm-archive-grid__year {
-    font-size: clamp(20px, 7vw, 32px);
+    font-size: clamp(30px, 11vw, 52px);
+  }
+
+  .nm-match-grid__cols {
+    grid-template-columns: 1fr;
+  }
+
+  .nm-match-grid__box {
+    min-height: auto;
+    padding: 18px;
+  }
+
+  .nm-match-grid__heading {
+    font-size: clamp(18px, 5vw, 24px);
   }
 
   .nm-countdown {
