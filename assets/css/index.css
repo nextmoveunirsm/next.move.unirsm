@@ -173,7 +173,7 @@ iframe {
 
 .site-logo-mask {
   display: inline-block;
-  height: clamp(24px, 1.3vw + 19.1px, 44px);
+  height: clamp(16px, 1.8vw + 9.2px, 44px);
   background-color: var(--color-green);
   -webkit-mask-image: var(--logo-url);
   mask-image: var(--logo-url);
@@ -186,7 +186,7 @@ iframe {
 }
 
 .site-logo-mask img {
-  height: clamp(24px, 1.3vw + 19.1px, 44px);
+  height: clamp(16px, 1.8vw + 9.2px, 44px);
   width: auto;
   opacity: 0;
   pointer-events: none;
