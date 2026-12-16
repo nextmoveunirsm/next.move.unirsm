@@ -3083,6 +3083,11 @@ a.nm-cta-banner__button:hover {
     padding: 3.5vw;
   }
 
+  .nm-title-text__grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
   .block-heading h2 {
     font-size: clamp(38px, 11vw, 56px);
     line-height: 0.95;
