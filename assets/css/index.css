@@ -2509,8 +2509,8 @@ a.nm-cta-banner__button:hover {
   flex-direction: column;
   gap: 0.05em;
   font-family: var(--font-family);
-  font-weight: 400;
-  font-variation-settings: "wdth" 100, "wght" 400, "slnt" 0;
+  font-weight: 350;
+  font-variation-settings: "wdth" 100, "wght" 350, "slnt" 0;
   font-size: var(--font-size-description);
   line-height: 1.15;
   letter-spacing: var(--letter-spacing-description);
@@ -2520,6 +2520,8 @@ a.nm-cta-banner__button:hover {
 .nm-footer__lines a {
   color: var(--color-white);
   text-decoration: none;
+  font-weight: inherit;
+  font-variation-settings: inherit;
 }
 
 .nm-footer__lines a:hover {
