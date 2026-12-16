@@ -2878,8 +2878,8 @@ a.nm-cta-banner__button:hover {
 
   .nm-match-grid__box {
     flex: 1 1 auto;
-    min-height: 48vw;
-    padding: 14px;
+    min-height: auto;
+    padding: 18px;
   }
 
   .nm-match-grid__heading {
