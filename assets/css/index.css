@@ -2507,12 +2507,13 @@ a.nm-cta-banner__button:hover {
 .nm-footer__lines {
   display: flex;
   flex-direction: column;
-  gap: 0.25em;
+  gap: 0.05em;
   font-family: var(--font-family);
   font-weight: 400;
   font-variation-settings: "wdth" 100, "wght" 400, "slnt" 0;
-  font-size: clamp(11px, 0.32vw + 9.8px, 16px);
-  line-height: 1.35;
+  font-size: var(--font-size-description);
+  line-height: 1.15;
+  letter-spacing: var(--letter-spacing-description);
   color: var(--color-white);
 }
 
