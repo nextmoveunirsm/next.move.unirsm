@@ -69,6 +69,7 @@ body {
   font-weight: 400;
   font-variation-settings: "wdth" 100, "wght" 400, "slnt" 0;
   line-height: 1.22;
+  text-wrap: pretty;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
   max-width: 100%;
@@ -127,6 +128,7 @@ h4 {
 
 p {
   margin: 0 0 1em;
+  text-wrap: pretty;
 }
 
 p:last-child {
