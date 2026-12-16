@@ -25,7 +25,7 @@
   /* Typography */
   --font-family: "ABC Schengen", sans-serif;
   --font-size-subtitle: clamp(22px, 2.75vw + 11.7px, 66px);
-  --font-size-description: clamp(12px, 0.55vw + 8.5px, 18px);
+  --font-size-description: clamp(14px, 0.55vw + 10.5px, 20px);
   --line-height-description: 1.22;
   --letter-spacing-description: -0.01em;
 
