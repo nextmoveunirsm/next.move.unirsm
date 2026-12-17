@@ -1995,7 +1995,7 @@ a.nm-singolo-libro__tag:hover {
   font-family: var(--font-family);
   font-weight: 600;
   font-variation-settings: "wdth" 100, "wght" 600, "slnt" 0;
-  font-size: clamp(16px, 0.7vw + 13px, 22px);
+  font-size: clamp(14px, 1vw, 18px);
   line-height: 1.2;
   color: var(--color-purple);
 }
@@ -2007,7 +2007,7 @@ a.nm-singolo-libro__tag:hover {
   font-family: var(--font-family);
   font-weight: 400;
   font-variation-settings: "wdth" 100, "wght" 400, "slnt" 0;
-  font-size: clamp(15px, 0.55vw + 11.5px, 20px);
+  font-size: clamp(13px, 0.95vw, 17px);
   line-height: var(--line-height-description);
   color: var(--color-black);
 }
