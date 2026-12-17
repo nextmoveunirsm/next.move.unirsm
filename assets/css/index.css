@@ -423,6 +423,17 @@ iframe {
   color: var(--color-green);
 }
 
+#about-contatti .block-text a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.16s ease;
+}
+
+#about-contatti .block-text a:hover {
+  color: var(--color-purple);
+  text-decoration: none;
+}
+
 .block-list ul,
 .block-list ol {
   margin: 0;
