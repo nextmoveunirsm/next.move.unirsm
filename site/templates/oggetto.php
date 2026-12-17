@@ -53,27 +53,45 @@ $related = $oggettiParent
             <?php endif ?>
           </div>
 
-          <div class="nm-singolo-libro__details">
-            <div class="nm-singolo-libro__details-heading">Dettagli prodotto</div>
-            <div class="nm-singolo-libro__details-grid">
-              <div class="nm-singolo-libro__details-col">
-                <?php if ($page->producer()->isNotEmpty()): ?>
-                  <div><strong>Produttore:</strong> <?= $page->producer()->esc() ?></div>
+          <?php
+          $isFilled = static function ($field): bool {
+            $val = trim((string)$field->value());
+            return $val !== '' && strcasecmp($val, 'non specificato') !== 0 && $val !== '-';
+          };
+          $hasProducer   = $isFilled($page->producer());
+          $hasDimensions = $isFilled($page->dimensions());
+          $hasMaterials  = $isFilled($page->materials());
+          $hasWeight     = $isFilled($page->weight());
+          $hasCol1       = $hasProducer || $hasDimensions;
+          $hasCol2       = $hasMaterials || $hasWeight;
+          ?>
+          <?php if ($hasCol1 || $hasCol2): ?>
+            <div class="nm-singolo-libro__details">
+              <div class="nm-singolo-libro__details-heading">Dettagli prodotto</div>
+              <div class="nm-singolo-libro__details-grid">
+                <?php if ($hasCol1): ?>
+                  <div class="nm-singolo-libro__details-col">
+                    <?php if ($hasProducer): ?>
+                      <div><strong>Produttore:</strong> <?= $page->producer()->esc() ?></div>
+                    <?php endif ?>
+                    <?php if ($hasDimensions): ?>
+                      <div><strong>Dimensioni:</strong> <?= $page->dimensions()->esc() ?></div>
+                    <?php endif ?>
+                  </div>
                 <?php endif ?>
-                <?php if ($page->dimensions()->isNotEmpty()): ?>
-                  <div><strong>Dimensioni:</strong> <?= $page->dimensions()->esc() ?></div>
-                <?php endif ?>
-              </div>
-              <div class="nm-singolo-libro__details-col">
-                <?php if ($page->materials()->isNotEmpty()): ?>
-                  <div><strong>Materiali:</strong> <?= $page->materials()->esc() ?></div>
-                <?php endif ?>
-                <?php if ($page->weight()->isNotEmpty()): ?>
-                  <div><strong>Peso:</strong> <?= $page->weight()->esc() ?></div>
+                <?php if ($hasCol2): ?>
+                  <div class="nm-singolo-libro__details-col">
+                    <?php if ($hasMaterials): ?>
+                      <div><strong>Materiali:</strong> <?= $page->materials()->esc() ?></div>
+                    <?php endif ?>
+                    <?php if ($hasWeight): ?>
+                      <div><strong>Peso:</strong> <?= $page->weight()->esc() ?></div>
+                    <?php endif ?>
+                  </div>
                 <?php endif ?>
               </div>
             </div>
-          </div>
+          <?php endif ?>
         </div>
       </div>
     </div>
