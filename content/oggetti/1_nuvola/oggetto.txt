@@ -1,0 +1,37 @@
+Title: Nuvola
+
+----
+
+Author: Giorgio Camuffo, Ceramiche Barbò
+
+----
+
+Price: € 30,00
+
+----
+
+Category: PRODOTTI
+
+----
+
+Text: Salvadanaio realizzato nel 2008 per la campagna di comunicazione “Design Sopra le nuvole”.
+
+----
+
+Producer: Ceramiche Barbò
+
+----
+
+Dimensions: Non specificato
+
+----
+
+Materials: Ceramica
+
+----
+
+Weight: Non specificato
+
+----
+
+Uuid: nmoggetto01a1b2c

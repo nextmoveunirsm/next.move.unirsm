@@ -1,0 +1,37 @@
+Title: T-Shirt Micio
+
+----
+
+Author: Orsetta Rocchetto, Giulia Ciasca
+
+----
+
+Price: € 15,00
+
+----
+
+Category: ABBIGLIAMENTO
+
+----
+
+Text: Risma/UnirsmDesign/Collab-01-2026. Illustrazione “Micio” di Giulia Ciasca, serigrafia di Orsetta Rocchetto. Lavare a 30°C al rovescio, non asciugare in asciugatrice, non stirare direttamente sulla stampa, non lavare a secco. “No cats were harmed in the making of these t-shirts.”
+
+----
+
+Producer: Orsetta Rocchetto (serigrafia)
+
+----
+
+Dimensions: Non specificato
+
+----
+
+Materials: Non specificato
+
+----
+
+Weight: Non specificato
+
+----
+
+Uuid: nmoggetto12a1b2c

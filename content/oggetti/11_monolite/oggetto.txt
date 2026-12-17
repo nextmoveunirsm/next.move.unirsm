@@ -1,0 +1,37 @@
+Title: Monolite
+
+----
+
+Author: Collab-01-2026
+
+----
+
+Price: € 15,00
+
+----
+
+Category: PRODOTTI
+
+----
+
+Text: 
+
+----
+
+Producer: Non specificato
+
+----
+
+Dimensions: Non specificato
+
+----
+
+Materials: Non specificato
+
+----
+
+Weight: Non specificato
+
+----
+
+Uuid: nmoggetto11a1b2c

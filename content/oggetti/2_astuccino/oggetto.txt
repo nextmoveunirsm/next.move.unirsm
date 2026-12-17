@@ -1,0 +1,37 @@
+Title: Astuccino
+
+----
+
+Author: Francesco Mancuso
+
+----
+
+Price: € 5,00
+
+----
+
+Category: PRODOTTI
+
+----
+
+Text: Questo astuccio è stato realizzato utilizzando i banner in PVC utilizzati per gli Open Days di UNIRSM.
+
+----
+
+Producer: Francesco Mancuso
+
+----
+
+Dimensions: Non specificato
+
+----
+
+Materials: PVC (banner riciclati)
+
+----
+
+Weight: Non specificato
+
+----
+
+Uuid: nmoggetto02a1b2c

@@ -1,0 +1,37 @@
+Title: T-Shirt Traliccio
+
+----
+
+Author: Collab-01-2026
+
+----
+
+Price: € 15,00
+
+----
+
+Category: ABBIGLIAMENTO
+
+----
+
+Text: 
+
+----
+
+Producer: Non specificato
+
+----
+
+Dimensions: Non specificato
+
+----
+
+Materials: Non specificato
+
+----
+
+Weight: Non specificato
+
+----
+
+Uuid: nmoggetto10a1b2c

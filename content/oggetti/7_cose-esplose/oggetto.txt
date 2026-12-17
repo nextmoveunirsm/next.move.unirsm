@@ -1,0 +1,37 @@
+Title: Cose esplose
+
+----
+
+Author: Orsetta Rocchetto e studenti
+
+----
+
+Price: € 15,00
+
+----
+
+Category: PRODOTTI
+
+----
+
+Text: 
+
+----
+
+Producer: Non specificato
+
+----
+
+Dimensions: Non specificato
+
+----
+
+Materials: Non specificato
+
+----
+
+Weight: Non specificato
+
+----
+
+Uuid: nmoggetto07a1b2c

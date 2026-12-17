@@ -1,0 +1,37 @@
+Title: Appoggino
+
+----
+
+Author: Francesco Mancuso
+
+----
+
+Price: € 5,00
+
+----
+
+Category: PRODOTTI
+
+----
+
+Text: Questo porta oggetti è stato realizzato utilizzando i legni di scarto dell'officina Modelli di UNIRSM Design.
+
+----
+
+Producer: Francesco Mancuso
+
+----
+
+Dimensions: Non specificato
+
+----
+
+Materials: Legno di scarto
+
+----
+
+Weight: Non specificato
+
+----
+
+Uuid: nmoggetto03a1b2c

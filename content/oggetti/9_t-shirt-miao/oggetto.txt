@@ -1,0 +1,37 @@
+Title: T-Shirt Miao
+
+----
+
+Author: Orsetta Rocchetto
+
+----
+
+Price: € 15,00
+
+----
+
+Category: ABBIGLIAMENTO
+
+----
+
+Text: 
+
+----
+
+Producer: Non specificato
+
+----
+
+Dimensions: Non specificato
+
+----
+
+Materials: Non specificato
+
+----
+
+Weight: Non specificato
+
+----
+
+Uuid: nmoggetto09a1b2c

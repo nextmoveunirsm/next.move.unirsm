@@ -1,0 +1,37 @@
+Title: Segnino
+
+----
+
+Author: Tommaso Lucinato
+
+----
+
+Price: € 10,00
+
+----
+
+Category: PRODOTTI
+
+----
+
+Text: Questo segnalibro è stato realizzato utilizzando essenze di legno dell'officina Modelli di UNIRSM Design.
+
+----
+
+Producer: Tommaso Lucinato
+
+----
+
+Dimensions: Non specificato
+
+----
+
+Materials: Legno (varie essenze)
+
+----
+
+Weight: Non specificato
+
+----
+
+Uuid: nmoggetto08a1b2c

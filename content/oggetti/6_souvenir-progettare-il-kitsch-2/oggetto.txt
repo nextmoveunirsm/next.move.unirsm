@@ -1,0 +1,37 @@
+Title: Souvenir: progettare il kitsch
+
+----
+
+Author: T. Lucinato, F. Mancuso e studenti
+
+----
+
+Price: € 10,00
+
+----
+
+Category: PRODOTTI
+
+----
+
+Text: Prodotti realizzati tramite taglio laser durante i workshop strumentali (luglio 2023).
+
+----
+
+Producer: Francesco Mancuso
+
+----
+
+Dimensions: Non specificato
+
+----
+
+Materials: Legno tagliato al laser
+
+----
+
+Weight: Non specificato
+
+----
+
+Uuid: nmoggetto06a1b2c
