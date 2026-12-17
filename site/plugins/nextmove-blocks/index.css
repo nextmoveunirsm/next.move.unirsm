@@ -1286,6 +1286,26 @@
   color: #9D00FF;
 }
 
+/* Live Twitch 16:9 Block Preview */
+.k-block-type-nm-twitch-live {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 280px;
+  background-color: #D9D9D9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  cursor: pointer;
+}
+
+.k-block-type-nm-twitch-live-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #606060;
+  text-align: center;
+}
+
 /* Button Block Preview */
 .k-block-type-nm-button {
   display: flex;

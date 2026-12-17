@@ -1457,6 +1457,20 @@ panel.plugin("nextmove/blocks", {
       `
     },
 
+    "twitch-live": {
+      computed: {
+        channelLabel() {
+          const ch = (this.content.channel || "").trim();
+          return ch ? "Twitch Live: " + ch : "Live Twitch (1920 × 1080) — clicca per inserire il canale";
+        }
+      },
+      template: `
+        <div class="k-block-type-nm-twitch-live" @click="open">
+          <span class="k-block-type-nm-twitch-live-label">{{ channelLabel }}</span>
+        </div>
+      `
+    },
+
     button: {
       computed: {
         btnStyle() {

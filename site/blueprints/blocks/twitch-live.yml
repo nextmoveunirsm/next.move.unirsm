@@ -1,0 +1,9 @@
+name: Live Twitch (16:9)
+icon: video
+preview: twitch-live
+fields:
+  channel:
+    label: Canale o link Twitch
+    type: text
+    placeholder: es. nextmoveunirsm oppure https://www.twitch.tv/nextmoveunirsm
+    help: Lascia vuoto per mostrare il rettangolo grigio segnaposto 1920×1080 (16:9).
