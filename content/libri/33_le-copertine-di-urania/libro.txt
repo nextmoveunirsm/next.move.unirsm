@@ -14,6 +14,10 @@ Category: DESIGN
 
 ----
 
+Cover: 
+
+----
+
 Text: Curato dallo scrittore e collezionista Michele Mari, questo volume illustrato celebra l'immaginario visivo della storica collana editoriale Urania, che fin dal 1952 ha fatto conoscere la grande fantascienza ai lettori italiani. Attraverso una ricca selezione delle copertine più iconiche — dal celebre cerchio rosso e bianco ideato da Carlo Jacono fino alle visioni oniriche e surrealiste di Karel Thole e alle interpretazioni contemporanee di Franco Brambilla — il libro ripercorre decenni di storia dell'illustrazione, della grafica editoriale e della cultura popolare. Un viaggio affascinante tra astronavi, mondi alieni e inquietudini futuribili che hanno formato l'immaginario di intere generazioni.
 
 ----

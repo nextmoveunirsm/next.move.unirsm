@@ -14,6 +14,10 @@ Category: ARTE
 
 ----
 
+Cover: - 'file://0cejbvy31oe8dkei'
+
+----
+
 Text: Nata da uno sguardo ironico, goloso e profondamente affettuoso verso la cultura gastronomica italiana, Mangiare Mangiare №1 è una rivista indipendente che racconta il cibo ben oltre le mode patinate dell'alta cucina. Tra illustrazioni originali, reportage fotografici, ricette di famiglia, storie di trattorie di provincia e riflessioni scanzonate sulle abitudini a tavola del Belpaese, il primo numero celebra la dimensione conviviale, popolare e identitaria del mangiare insieme. Un magazine fresco e autoironico che restituisce tutta la vitalità della cultura culinaria quotidiana.
 
 ----

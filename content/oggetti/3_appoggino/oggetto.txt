@@ -14,6 +14,10 @@ Category: PRODOTTI
 
 ----
 
+Cover: - 'file://0iohig5rlisudsni'
+
+----
+
 Text: Questo porta oggetti è stato realizzato utilizzando i legni di scarto dell'officina Modelli di UNIRSM Design.
 
 ----

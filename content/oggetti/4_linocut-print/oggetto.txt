@@ -14,6 +14,10 @@ Category: STAMPA
 
 ----
 
+Cover: - 'file://gri8d0htvdvfxiou'
+
+----
+
 Text: Stampa linoleografica su carta Hahnemühle realizzata durante i workshop strumentali (luglio 2021).
 
 ----

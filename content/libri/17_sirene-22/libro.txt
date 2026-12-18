@@ -14,6 +14,10 @@ Category: ARTE
 
 ----
 
+Cover: - 'file://6c57zdojbpusfvce'
+
+----
+
 Text: Stampata su carta riciclata e concepita come un giornale lento da sfogliare e conservare, Sirene è una pubblicazione indipendente dedicata a chi sente il richiamo del mare anche quando ne è lontano. Il numero 22 intreccia reportage fotografici, racconti letterari, approfondimenti scientifici e storie di viaggio per esplorare il rapporto millenario tra l'essere umano e gli ecosistemi marini. Dalla tutela della biodiversità alle culture costiere, dalle rotte oceaniche alle sfide del cambiamento climatico, ogni contributo invita a riscoprire il mare non solo come paesaggio estetico, ma come spazio vitale, fragile e ricco di memoria che chiede di essere ascoltato e protetto.
 
 ----

@@ -14,7 +14,7 @@ Category: ARTE
 
 ----
 
-Cover: 
+Cover: - 'file://bgifud9jimie0dbg'
 
 ----
 

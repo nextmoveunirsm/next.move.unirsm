@@ -14,6 +14,10 @@ Category: ARTE
 
 ----
 
+Cover: - 'file://fqpxejxjqcq94wyp'
+
+----
+
 Text: Realizzato da Mattia Micheli e Nicolò Panzeri per Emergenze Publishing, Yes to All è un progetto fotografico e di ricerca visiva che indaga il nostro rapporto sempre più pervasivo con gli ambienti digitali, le interfacce tecnologiche e l'iper-connessione contemporanea. Prendendo il titolo dalla formula automatica con cui accettiamo condizioni, cookie e flussi di dati senza quasi rendercene conto, il volume esplora l'estetica dei dispositivi, le tracce fisiche delle infrastrutture digitali e le trasformazioni percettive prodotte dagli schermi nella vita quotidiana. Un libro visivamente rigoroso che invita a fermarsi e osservare criticamente le architetture invisibili del presente.
 
 ----

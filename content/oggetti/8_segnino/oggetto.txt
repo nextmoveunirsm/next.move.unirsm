@@ -14,6 +14,10 @@ Category: PRODOTTI
 
 ----
 
+Cover: - 'file://o7veamhqgyxr54kg'
+
+----
+
 Text: Questo segnalibro è stato realizzato utilizzando essenze di legno dell'officina Modelli di UNIRSM Design.
 
 ----

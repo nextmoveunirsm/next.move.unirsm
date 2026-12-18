@@ -14,7 +14,7 @@ Category: DESIGN
 
 ----
 
-Cover: 
+Cover: - 'file://leyt1xq9oocrk7ng'
 
 ----
 

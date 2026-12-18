@@ -14,6 +14,10 @@ Category: PRODOTTI
 
 ----
 
+Cover: - 'file://mbkjdau6db2lfem5'
+
+----
+
 Text: Questo astuccio è stato realizzato utilizzando i banner in PVC utilizzati per gli Open Days di UNIRSM.
 
 ----

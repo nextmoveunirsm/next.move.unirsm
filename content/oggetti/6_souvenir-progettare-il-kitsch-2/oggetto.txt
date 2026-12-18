@@ -14,6 +14,10 @@ Category: PRODOTTI
 
 ----
 
+Cover: - 'file://m95vybgqjtnivlji'
+
+----
+
 Text: Prodotti realizzati tramite taglio laser durante i workshop strumentali (luglio 2023).
 
 ----

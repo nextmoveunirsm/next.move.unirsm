@@ -14,6 +14,10 @@ Category: DESIGN
 
 ----
 
+Cover: - 'file://mr5cm4bdpxkkfmgo'
+
+----
+
 Text: Frutto di una rigorosa ricerca storica e paleografica condotta dal type designer e storico della tipografia Riccardo Olocco, The Jenson Roman analizza in profondità il celebre carattere romano inciso e utilizzato a Venezia nel 1470 da Nicolas Jenson, uno dei più grandi stampatori del Rinascimento. Attraverso ingrandimenti ad altissima risoluzione degli stampati originali, confronti tra matrici e analisi delle tecniche di punzonatura quattrocentesche, l'autore sfata molti miti consolidati e svela i segreti costruttivi di un carattere che ha definito per sempre i canoni della leggibilità e dell'armonia tipografica occidentale.
 
 ----

@@ -14,6 +14,10 @@ Category: ARTE
 
 ----
 
+Cover: - 'file://a0bonx9pwqlx6xq1'
+
+----
+
 Text: A partire dall'esplorazione di Active Worlds — una delle prime piattaforme di mondi virtuali in 3D nate negli anni Novanta — Andrea Belosi e Joana Rafael conducono una vera e propria escursione archeologica dentro le origini del metaverso. Accanto a un atlante dettagliato di 495 mondi pubblici e privati, il libro analizza l'architettura tecnica, le regole sociali, le forme di lavoro e le utopie comunitarie che animavano quell'internet pionieristico. Lost Zone traccia così un ponte critico tra le rovine digitali del nostro recente passato e il presente ibrido contemporaneo, mostrando come le promesse, i fallimenti e le estetiche dei primi ambienti virtuali continuino a influenzare in profondità il modo in cui abitiamo e progettiamo gli spazi online di oggi.
 
 ----

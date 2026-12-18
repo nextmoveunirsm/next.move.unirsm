@@ -14,6 +14,10 @@ Category: ARTE
 
 ----
 
+Cover: - 'file://swu7oyqruuwjqtsc'
+
+----
+
 Text: Fondata a Milano nel 2006, Mousse è una delle riviste bilingue di riferimento nel panorama internazionale dell'arte contemporanea. Ogni numero offre una mappatura accurata delle ricerche artistiche, curatoriali e teoriche più rilevanti del momento, attraverso lunghe interviste, saggi critici, conversazioni tra artisti e approfondimenti sulle principali esposizioni globali. Il numero 95 prosegue questo percorso con un impianto grafico rigoroso e una ricca selezione di contributi visivi, esplorando le tensioni politiche, poetiche e materiali che attraversano le pratiche artistiche attuali. Un osservatorio privilegiato per comprendere le voci emergenti e i maestri consolidati della scena artistica mondiale.
 
 ----

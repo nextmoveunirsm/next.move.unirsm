@@ -14,6 +14,10 @@ Category: LETTERATURA
 
 ----
 
+Cover: - 'file://bvsxluqqrj6itukq'
+
+----
+
 Text: Volume della collana Scritture private di Emergenze Publishing, Scrivo Come Viene di Giorgio Staccivarius riunisce una serie di testi liberi, appunti di giornata, divagazioni poetiche e prose brevi caratterizzate da un tono immediato, autentico e anticonformista. Rifiutando ogni posa letteraria artificiosa, l'autore affida alla pagina osservazioni sulla vita di provincia, incontri fugaci, malinconie e lampi di ironia quotidiana. Un piccolo libro agile e sincero che celebra la scrittura come gesto naturale di libertà, resistenza e ascolto del proprio tempo interiore.
 
 ----

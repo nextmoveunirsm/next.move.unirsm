@@ -14,6 +14,10 @@ Category: DESIGN
 
 ----
 
+Cover: - 'file://hftdmy9xhybof9dk'
+
+----
+
 Text: Curato da Henriëtte Waal e Clemens Driessen, Water Works è un'esplorazione interdisciplinare dedicata al ruolo del design ecosociale nella gestione e nella percezione delle risorse idriche. Attraverso i contributi di designer, artisti, antropologi, attivisti e scienziati, il volume ripensa il nostro rapporto storico, politico e materiale con l'acqua, superando una visione puramente ingegneristica ed estrattiva. Dalla riqualificazione dei bacini fluviali alle infrastrutture urbane adattive, fino alle pratiche comunitarie di cura dei territori umidi, il libro presenta progetti concreti e riflessioni teoriche che mostrano come il design possa contribuire a costruire alleanze più giuste e sostenibili tra comunità umane e cicli naturali dell'acqua.
 
 ----
